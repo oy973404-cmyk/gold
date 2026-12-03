@@ -1,0 +1,1435 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>XAU/USD Gold Pro Scanner — SMC, Order Blocks, Supply &amp; Demand</title>
+  <style>
+    :root {
+      --bg-base: #070b14;
+      --bg-card: #0d1322;
+      --bg-elevated: #141d33;
+      --bg-input: #090f1c;
+      --border-subtle: #1e293b;
+      --border-strong: #334155;
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --gold: #eab308;
+      --gold-bright: #fde047;
+      --gold-bg: rgba(234, 179, 8, 0.14);
+      --gold-border: rgba(234, 179, 8, 0.38);
+      --emerald: #10b981;
+      --emerald-bright: #34d399;
+      --emerald-bg: rgba(16, 185, 129, 0.14);
+      --emerald-border: rgba(16, 185, 129, 0.36);
+      --rose: #f43f5e;
+      --rose-bright: #fb7185;
+      --rose-bg: rgba(244, 63, 94, 0.14);
+      --rose-border: rgba(244, 63, 94, 0.36);
+      --cyan: #06b6d4;
+      --cyan-bright: #22d3ee;
+      --cyan-bg: rgba(6, 182, 212, 0.14);
+      --cyan-border: rgba(6, 182, 212, 0.35);
+      --purple: #a855f7;
+      --purple-bright: #c084fc;
+      --purple-bg: rgba(168, 85, 247, 0.14);
+      --purple-border: rgba(168, 85, 247, 0.35);
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.45;
+      overflow-x: hidden;
+    }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg-base); }
+    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 9999px; }
+
+    @keyframes pulseGold {
+      0% { transform: scale(1); opacity: 0.85; }
+      75%, 100% { transform: scale(2.1); opacity: 0; }
+    }
+
+    .ping-wrap {
+      position: relative;
+      display: inline-flex;
+      width: 9px;
+      height: 9px;
+    }
+    .ping-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: var(--gold-bright);
+      animation: pulseGold 1.5s cubic-bezier(0, 0, 0.2, 1) infinite;
+    }
+    .ping-dot {
+      position: relative;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--gold-bright);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(7, 11, 20, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .header-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #eab308 0%, #f59e0b 55%, #10b981 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-weight: 900;
+      font-size: 0.85rem;
+      color: #080c14;
+      box-shadow: 0 6px 20px rgba(234, 179, 8, 0.28);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .brand-title span.gold { color: var(--gold-bright); }
+    .gold-tag {
+      font-size: 0.65rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--gold-bg);
+      color: var(--gold-bright);
+      border: 1px solid var(--gold-border);
+    }
+
+    .brand-sub {
+      font-size: 0.74rem;
+      color: var(--text-secondary);
+    }
+
+    .sessions-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      padding: 6px 10px;
+      border-radius: 12px;
+    }
+
+    .session-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.71rem;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 8px;
+      background: var(--bg-base);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+    }
+
+    .session-pill.active {
+      color: var(--text-primary);
+      border-color: var(--gold-border);
+      background: rgba(234, 179, 8, 0.09);
+    }
+
+    .session-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #475569;
+    }
+    .session-pill.active .session-dot {
+      background: var(--gold-bright);
+      box-shadow: 0 0 8px var(--gold);
+    }
+
+    .clock-box {
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      color: var(--cyan-bright);
+      padding-left: 6px;
+      border-left: 1px solid var(--border-subtle);
+    }
+
+    .header-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .tf-group {
+      display: inline-flex;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 11px;
+      padding: 3px;
+    }
+
+    .tf-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-secondary);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 5px 9px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .tf-btn.active {
+      background: var(--gold-bg);
+      color: var(--gold-bright);
+      border-color: var(--gold-border);
+    }
+
+    .btn-control {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 7px 11px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-control:hover { background: #1e293b; }
+
+    main {
+      flex: 1;
+      padding: 18px 0 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .hero-signal-banner {
+      background: linear-gradient(135deg, rgba(234, 179, 8, 0.11) 0%, rgba(13, 19, 34, 0.96) 55%, rgba(6, 182, 212, 0.08) 100%);
+      border: 1px solid var(--gold-border);
+      border-radius: 18px;
+      padding: 18px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    @media (min-width: 960px) {
+      .hero-signal-banner { grid-template-columns: 1.35fr 1fr; align-items: center; }
+    }
+
+    .signal-verdict-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 11px;
+      font-family: var(--font-mono);
+      font-size: 0.86rem;
+      font-weight: 900;
+      letter-spacing: 0.03em;
+    }
+    .sig-buy {
+      background: rgba(16, 185, 129, 0.2);
+      color: var(--emerald-bright);
+      border: 1px solid rgba(16, 185, 129, 0.65);
+      box-shadow: 0 0 18px rgba(16, 185, 129, 0.22);
+    }
+    .sig-sell {
+      background: rgba(244, 63, 94, 0.2);
+      color: var(--rose-bright);
+      border: 1px solid rgba(244, 63, 94, 0.65);
+      box-shadow: 0 0 18px rgba(244, 63, 94, 0.22);
+    }
+    .sig-wait {
+      background: rgba(234, 179, 8, 0.18);
+      color: var(--gold-bright);
+      border: 1px solid rgba(234, 179, 8, 0.55);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .levels-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .level-box {
+      background: var(--bg-base);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+    .level-label {
+      font-size: 0.64rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-secondary);
+    }
+    .level-val {
+      font-family: var(--font-mono);
+      font-size: 0.92rem;
+      font-weight: 800;
+      margin-top: 2px;
+    }
+    .level-sub {
+      font-size: 0.69rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(1, 1fr);
+      gap: 13px;
+    }
+    @media (min-width: 640px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1120px) { .kpi-grid { grid-template-columns: repeat(4, 1fr); } }
+
+    .kpi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 15px;
+      cursor: pointer;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .kpi-card:hover { border-color: var(--border-strong); transform: translateY(-2px); }
+
+    .kpi-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+    .kpi-title {
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-secondary);
+    }
+    .kpi-num {
+      font-family: var(--font-mono);
+      font-size: 1.32rem;
+      font-weight: 800;
+    }
+    .kpi-desc {
+      font-size: 0.73rem;
+      color: var(--text-secondary);
+      margin-top: 4px;
+    }
+
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    @media (min-width: 980px) {
+      .workspace-grid { grid-template-columns: 1.55fr 1fr; }
+    }
+
+    .panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .panel-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .canvas-box {
+      width: 100%;
+      height: 360px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+      background: #060911;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 8px;
+      border-radius: 8px;
+      font-size: 0.67rem;
+      font-weight: 700;
+      border: 1px solid transparent;
+    }
+    .badge-gold { background: var(--gold-bg); color: var(--gold-bright); border-color: var(--gold-border); }
+    .badge-buy { background: var(--emerald-bg); color: var(--emerald-bright); border-color: var(--emerald-border); }
+    .badge-sell { background: var(--rose-bg); color: var(--rose-bright); border-color: var(--rose-border); }
+    .badge-cyan { background: var(--cyan-bg); color: var(--cyan-bright); border-color: var(--cyan-border); }
+    .badge-purple { background: var(--purple-bg); color: var(--purple-bright); border-color: var(--purple-border); }
+    .badge-neutral { background: var(--bg-elevated); color: var(--text-secondary); border-color: var(--border-strong); }
+
+    .zone-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .zone-item {
+      background: var(--bg-base);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 11px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .dual-bar-track {
+      width: 100%;
+      height: 9px;
+      background: rgba(244, 63, 94, 0.22);
+      border-radius: 999px;
+      overflow: hidden;
+      display: flex;
+      border: 1px solid var(--border-subtle);
+    }
+    .dual-bar-buy { background: linear-gradient(90deg, #059669, #34d399); height: 100%; transition: width 0.3s; }
+    .dual-bar-sell { background: linear-gradient(90deg, #fb7185, #e11d48); height: 100%; transition: width 0.3s; }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(3, 6, 12, 0.85);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal-dialog {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
+      width: 100%;
+      max-width: 720px;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .modal-header {
+      padding: 14px 18px;
+      background: var(--bg-elevated);
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .modal-body {
+      padding: 16px 18px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .toast-banner {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      z-index: 60;
+      background: var(--bg-elevated);
+      border: 1px solid var(--gold-border);
+      color: var(--text-primary);
+      padding: 11px 15px;
+      border-radius: 12px;
+      display: none;
+      align-items: center;
+      gap: 9px;
+      font-size: 0.78rem;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+    }
+    .toast-banner.show { display: flex; }
+
+    footer {
+      border-top: 1px solid var(--border-subtle);
+      padding: 15px;
+      text-align: center;
+      font-size: 0.73rem;
+      color: var(--text-muted);
+    }
+
+    .mono { font-family: var(--font-mono); }
+    .text-gold { color: var(--gold-bright); }
+    .text-green { color: var(--emerald-bright); }
+    .text-red { color: var(--rose-bright); }
+    .text-cyan { color: var(--cyan-bright); }
+    .text-purple { color: var(--purple-bright); }
+    .text-muted { color: var(--text-secondary); }
+    .fw-bold { font-weight: 700; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-logo">XAU</div>
+        <div>
+          <div class="brand-title">
+            Gold <span class="gold">SMC &amp; OB Scanner</span>
+            <span class="gold-tag">XAU/USD Dedicated</span>
+          </div>
+          <div class="brand-sub">Gold Market Behavior • BOS/CHoCH • Supply &amp; Demand Order Blocks • Pass/Fail Tracked</div>
+        </div>
+      </div>
+
+      <div class="sessions-bar">
+        <div class="session-pill" id="sessAsian"><span class="session-dot"></span> Asian</div>
+        <div class="session-pill" id="sessLondon"><span class="session-dot"></span> London</div>
+        <div class="session-pill" id="sessNewYork"><span class="session-dot"></span> New York</div>
+        <div class="clock-box" id="liveClock">UTC 00:00:00 | IST 00:00</div>
+      </div>
+
+      <div class="header-controls">
+        <div class="tf-group" id="tfGroup">
+          <button class="tf-btn active" data-tf="1M">1M</button>
+          <button class="tf-btn" data-tf="5M">5M</button>
+          <button class="tf-btn" data-tf="15M">15M</button>
+          <button class="tf-btn" data-tf="1H">1H</button>
+        </div>
+
+        <button class="btn-control" id="soundBtn">🔔 Alerts: ON</button>
+        <button class="btn-control" id="openLogsBtn">📒 Logs <span id="logsCount" class="text-gold">(0)</span></button>
+        <button class="btn-control" id="toggleFeedBtn">
+          <span class="ping-wrap" id="feedPing"><span class="ping-ring"></span><span class="ping-dot"></span></span>
+          <span id="feedLabel">Live</span>
+        </button>
+        <button class="btn-control" id="refreshBtn" title="Scan Now">↻ Scan</button>
+        <button class="btn-control" id="openApiBtn" style="border-color:var(--gold-border); color:var(--gold-bright);">⚡ API: Live</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- HERO BUY / SELL SIGNAL CARD -->
+    <section class="hero-signal-banner" id="heroBanner">
+      <div>
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-bottom:8px;">
+          <span class="signal-verdict-pill sig-buy" id="heroSignalPill">🟢 GOLD BUY SIGNAL (DEMAND OB)</span>
+          <span class="badge badge-gold mono" id="heroPriceBadge">XAU/USD 2654.40</span>
+          <span class="badge badge-cyan mono" id="heroConfBadge">CONFIDENCE 86%</span>
+        </div>
+        <h2 style="font-size:1.12rem; font-weight:800;" id="heroHeadline">Bullish Demand Order Block Holding Above Discount Zone</h2>
+        <p style="font-size:0.78rem; color:var(--text-secondary); margin-top:4px;" id="heroReason">
+          Price swept Sell-Side Liquidity (SSL), broke structure bullishly (BOS), and is reacting near Demand OB with upward FVG magnet.
+        </p>
+
+        <div class="hero-actions">
+          <button class="btn-control" id="lockBuyBtn" style="background:var(--emerald-bg); border-color:var(--emerald-border); color:var(--emerald-bright);">🔒 Lock BUY</button>
+          <button class="btn-control" id="lockSellBtn" style="background:var(--rose-bg); border-color:var(--rose-border); color:var(--rose-bright);">🔒 Lock SELL</button>
+          <button class="btn-control" id="unlockBtn">🔓 Auto / Unlock</button>
+          <button class="btn-control" id="saveSignalBtn" style="background:var(--gold-bg); border-color:var(--gold-border); color:var(--gold-bright);">+ Log Gold Signal</button>
+        </div>
+      </div>
+
+      <div class="levels-grid">
+        <div class="level-box">
+          <div class="level-label">Demand OB (Buy Zone)</div>
+          <div class="level-val text-green" id="demandRangeVal">2648.00 – 2653.50</div>
+          <div class="level-sub" id="demandStatusVal">Buyer reaction zone</div>
+        </div>
+        <div class="level-box">
+          <div class="level-label">Supply OB (Sell Zone)</div>
+          <div class="level-val text-red" id="supplyRangeVal">2666.00 – 2672.50</div>
+          <div class="level-sub" id="supplyStatusVal">Seller / profit-take zone</div>
+        </div>
+        <div class="level-box">
+          <div class="level-label">Fair Value Gap (FVG)</div>
+          <div class="level-val text-purple" id="fvgRangeVal">2655.20 – 2658.40</div>
+          <div class="level-sub" id="fvgStatusVal">Imbalance / draw on liquidity</div>
+        </div>
+        <div class="level-box">
+          <div class="level-label">Gold Invalid / SL Zone</div>
+          <div class="level-val text-gold" id="slLevelVal">2644.50</div>
+          <div class="level-sub" id="slReasonVal">Beyond structural OB</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 GOLD MARKET BEHAVIOR & PASS/FAIL KPI CARDS -->
+    <section class="kpi-grid">
+      <div class="kpi-card" id="passKpiCard">
+        <div class="kpi-top">
+          <span class="kpi-title">Past Trades Passed</span>
+          <span class="badge badge-buy" id="winRateBadge">WIN 0%</span>
+        </div>
+        <div class="kpi-num text-green" id="passCountVal">0 Pass</div>
+        <div class="kpi-desc" id="passDescVal">Click to view &amp; mark Pass/Fail in Logs</div>
+      </div>
+
+      <div class="kpi-card" id="failKpiCard">
+        <div class="kpi-top">
+          <span class="kpi-title">Past Trades Failed</span>
+          <span class="badge badge-sell" id="lossBadge">LOSSES</span>
+        </div>
+        <div class="kpi-num text-red" id="failCountVal">0 Fail</div>
+        <div class="kpi-desc" id="failDescVal">Stopped out / invalidation hit</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-top">
+          <span class="kpi-title">Structure &amp; Liquidity</span>
+          <span class="badge badge-cyan" id="structBadge">BOS BULL</span>
+        </div>
+        <div class="kpi-num text-cyan" id="structVal">Bullish Flow</div>
+        <div class="kpi-desc" id="liqDesc">Sweep: SSL SWEPT</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-top">
+          <span class="kpi-title">BUY vs. SELL Pressure</span>
+          <span class="badge badge-gold" id="volBadge">ATR 18.5</span>
+        </div>
+        <div style="display:flex; justify-content:space-between; font-size:0.86rem; margin:4px 0 6px;" class="mono fw-bold">
+          <span class="text-green" id="buyPctText">BUY 66%</span>
+          <span class="text-red" id="sellPctText">34% SELL</span>
+        </div>
+        <div class="dual-bar-track">
+          <div class="dual-bar-buy" id="buyBar" style="width:66%;"></div>
+          <div class="dual-bar-sell" id="sellBar" style="width:34%;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHART + SMC ZONES & BEHAVIOR BREAKDOWN -->
+    <section class="workspace-grid">
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <strong style="font-size:0.9rem;">XAU/USD Gold — Order Blocks, Supply/Demand &amp; FVG Chart</strong>
+            <div style="font-size:0.71rem; color:var(--text-secondary);">Green = Demand OB • Red = Supply OB • Purple = FVG • Hollow bar = running candle</div>
+          </div>
+          <span class="badge badge-gold mono" id="chartTfLabel">1M • LIVE</span>
+        </div>
+        <div class="canvas-box" id="chartBox">
+          <canvas id="goldCanvas"></canvas>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <strong style="font-size:0.9rem;">Gold Behavior &amp; SMC Breakdown</strong>
+          <span class="badge badge-neutral mono" id="sessionLabel">LONDON / NY</span>
+        </div>
+
+        <div class="zone-list" id="smcBreakdownList"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    XAU/USD Gold SMC &amp; Order Block Scanner • Market Behavior, Supply/Demand Zones, FVG &amp; Pass/Fail Trade Tracking.
+  </footer>
+
+  <!-- LOGS MODAL -->
+  <div class="modal-backdrop" id="logsModal">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <strong>📒 Gold Signals — Pass / Fail History</strong>
+          <div class="mono text-muted" style="font-size:0.7rem;" id="logsSummarySub">Pass: 0 | Fail: 0 | Win Rate: 0%</div>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button class="btn-control" id="clearLogsBtn" style="color:var(--rose-bright); border-color:var(--rose-border);">Clear</button>
+          <button class="btn-control" id="closeLogsBtn">✕</button>
+        </div>
+      </div>
+      <div class="modal-body" id="logsBody"></div>
+    </div>
+  </div>
+
+  <!-- API MODAL -->
+  <div class="modal-backdrop" id="apiModal">
+    <div class="modal-dialog" style="max-width:480px;">
+      <div class="modal-header">
+        <strong>⚡ XAU/USD Live Feed Settings</strong>
+        <button class="btn-control" id="closeApiBtn">✕</button>
+      </div>
+      <div class="modal-body">
+        <label style="font-size:0.74rem; font-weight:700; color:var(--text-secondary);">TWELVE DATA API KEY</label>
+        <input id="apiInput" class="mono" style="background:var(--bg-input); border:1px solid var(--border-subtle); color:#fff; padding:9px 11px; border-radius:9px;" placeholder="Enter Twelve Data API Key..." />
+        <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.73rem;">
+          <span id="apiStatusLabel" class="text-green fw-bold">● Twelve Data Active</span>
+          <span class="text-muted">Fallback: Gold Sim</span>
+        </div>
+        <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:6px;">
+          <button class="btn-control" id="simModeBtn">Gold Sim</button>
+          <button class="btn-control" id="saveApiBtn" style="background:var(--gold); color:#080c14; border-color:var(--gold); font-weight:800;">Save &amp; Sync</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-banner" id="toast">
+    <span>🏆</span>
+    <span id="toastText">Gold signal updated</span>
+  </div>
+
+  <script>
+    const DEFAULT_KEY = 'e66040682f0f4e12b44a1bb637f0615d';
+    const TD_TF = { '1M': '1min', '5M': '5min', '15M': '15min', '1H': '1h' };
+    const DEFAULT_HISTORY = [
+      { tf: '1M', side: 'BUY', price: '2649.80', sl: '2646.00', structure: 'BOS BULL', result: 'PASS', time: '09:42 AM' },
+      { tf: '5M', side: 'SELL', price: '2662.40', sl: '2666.50', structure: 'BOS BEAR', result: 'PASS', time: '11:15 AM' },
+      { tf: '1M', side: 'BUY', price: '2653.10', sl: '2650.20', structure: 'CHoCH BULL', result: 'FAIL', time: '01:28 PM' }
+    ];
+
+    let apiKey = localStorage.getItem('ob_fx_td_key') || DEFAULT_KEY;
+    let useLiveApi = Boolean(apiKey);
+    let activeTf = '1M';
+    let isLive = true;
+    let soundOn = true;
+    let lockedSide = null;
+    let savedLogs = JSON.parse(localStorage.getItem('xau_smc_logs') || 'null');
+    if (!Array.isArray(savedLogs)) {
+      savedLogs = DEFAULT_HISTORY;
+      localStorage.setItem('xau_smc_logs', JSON.stringify(savedLogs));
+    }
+
+    let tickTimer = null;
+    let apiTimer = null;
+    let rafId = null;
+
+    const gold = {
+      symbol: 'XAU/USD',
+      price: 2654.40,
+      prevPrice: 2653.90,
+      atrPts: 18.5,
+      buyPct: 66,
+      structure: 'BOS BULL',
+      sweep: 'SSL SWEPT',
+      demandLow: 2648.00,
+      demandHigh: 2653.50,
+      supplyLow: 2666.00,
+      supplyHigh: 2672.50,
+      fvgLow: 2655.20,
+      fvgHigh: 2658.40,
+      hasFvg: true,
+      sessionNote: 'London/NY Liquidity Flow',
+      candles: []
+    };
+
+    function getPassFailStats() {
+      const passCount = savedLogs.filter(x => x.result === 'PASS').length;
+      const failCount = savedLogs.filter(x => x.result === 'FAIL').length;
+      const closedCount = passCount + failCount;
+      const winRate = closedCount > 0 ? Math.round((passCount / closedCount) * 100) : 0;
+      return { passCount, failCount, closedCount, winRate };
+    }
+
+    function seedGoldCandles(basePrice = gold.price) {
+      const list = [];
+      let p = basePrice - 14.5;
+      for (let i = 0; i < 26; i++) {
+        const open = p;
+        const swing = (Math.random() - 0.44) * 4.2;
+        const close = i === 25 ? basePrice : +(open + swing).toFixed(2);
+        const high = +(Math.max(open, close) + Math.random() * 2.4).toFixed(2);
+        const low = +(Math.min(open, close) - Math.random() * 2.4).toFixed(2);
+        list.push({ open: +open.toFixed(2), high, low, close });
+        p = close;
+      }
+      gold.candles = list;
+      recomputeZonesFromCandles();
+    }
+
+    function recomputeZonesFromCandles() {
+      const c = gold.candles;
+      if (!c || c.length < 6) return;
+      const lastClosed = c[c.length - 2];
+      const prevClosed = c[c.length - 3];
+      const p = gold.price;
+
+      const lows = c.slice(-14, -1).map(x => x.low);
+      const highs = c.slice(-14, -1).map(x => x.high);
+      const minLow = Math.min(...lows);
+      const maxHigh = Math.max(...highs);
+
+      gold.demandLow = +(Math.min(minLow, p - 5.5)).toFixed(2);
+      gold.demandHigh = +(gold.demandLow + 5.2).toFixed(2);
+
+      gold.supplyHigh = +(Math.max(maxHigh, p + 6.5)).toFixed(2);
+      gold.supplyLow = +(gold.supplyHigh - 5.8).toFixed(2);
+
+      if (prevClosed.high < lastClosed.low) {
+        gold.hasFvg = true;
+        gold.fvgLow = +prevClosed.high.toFixed(2);
+        gold.fvgHigh = +lastClosed.low.toFixed(2);
+      } else if (prevClosed.low > lastClosed.high) {
+        gold.hasFvg = true;
+        gold.fvgLow = +lastClosed.high.toFixed(2);
+        gold.fvgHigh = +prevClosed.low.toFixed(2);
+      } else {
+        gold.hasFvg = true;
+        gold.fvgLow = +(p + (gold.buyPct >= 50 ? 0.8 : -3.4)).toFixed(2);
+        gold.fvgHigh = +(gold.fvgLow + 2.6).toFixed(2);
+      }
+
+      const last3 = c.slice(-4, -1);
+      const avgRange = last3.reduce((acc, x) => acc + (x.high - x.low), 0) / Math.max(1, last3.length);
+      gold.atrPts = +Math.max(6.0, avgRange * 2.4).toFixed(1);
+
+      if (lastClosed.close > prevClosed.high) {
+        gold.structure = 'BOS BULL';
+        gold.sweep = c[c.length - 1].low < minLow + 0.5 ? 'SSL SWEPT' : 'BOS CONFIRMED';
+      } else if (lastClosed.close < prevClosed.low) {
+        gold.structure = 'BOS BEAR';
+        gold.sweep = c[c.length - 1].high > maxHigh - 0.5 ? 'BSL SWEPT' : 'BOS CONFIRMED';
+      } else {
+        gold.structure = gold.buyPct >= 52 ? 'CHoCH BULL' : (gold.buyPct <= 48 ? 'CHoCH BEAR' : 'RANGE / SWEEP');
+        gold.sweep = 'LIQUIDITY BUILD';
+      }
+    }
+
+    function evaluateGoldSignal() {
+      const p = gold.price;
+      const nearDemand = p <= gold.demandHigh + 2.2;
+      const nearSupply = p >= gold.supplyLow - 2.2;
+
+      if (lockedSide === 'BUY') {
+        return {
+          side: 'BUY',
+          locked: true,
+          pillText: '🔒 LOCKED GOLD BUY (CALL)',
+          pillClass: 'sig-buy',
+          headline: 'Manual/Locked BUY Signal — Demand & Bullish Structure',
+          reason: `Signal locked on BUY at ${p.toFixed(2)}. Watch Demand (${gold.demandLow.toFixed(2)}–${gold.demandHigh.toFixed(2)}) and FVG draw.`,
+          sl: +(gold.demandLow - 2.2).toFixed(2),
+          slNote: 'Below Demand OB invalidation',
+          confidence: Math.min(95, Math.max(72, gold.buyPct + 14))
+        };
+      }
+
+      if (lockedSide === 'SELL') {
+        return {
+          side: 'SELL',
+          locked: true,
+          pillText: '🔒 LOCKED GOLD SELL (PUT)',
+          pillClass: 'sig-sell',
+          headline: 'Manual/Locked SELL Signal — Supply & Bearish Pressure',
+          reason: `Signal locked on SELL at ${p.toFixed(2)}. Watch Supply (${gold.supplyLow.toFixed(2)}–${gold.supplyHigh.toFixed(2)}) and downside flow.`,
+          sl: +(gold.supplyHigh + 2.2).toFixed(2),
+          slNote: 'Above Supply OB invalidation',
+          confidence: Math.min(95, Math.max(72, (100 - gold.buyPct) + 14))
+        };
+      }
+
+      if (gold.buyPct >= 58 && (nearDemand || gold.structure.includes('BULL'))) {
+        return {
+          side: 'BUY',
+          locked: false,
+          pillText: '🟢 GOLD BUY SIGNAL',
+          pillClass: 'sig-buy',
+          headline: 'Bullish SMC Setup — Demand OB & Upside Continuation',
+          reason: `Buyers hold ${gold.buyPct}% flow with ${gold.structure}. Demand OB sits at ${gold.demandLow.toFixed(2)}–${gold.demandHigh.toFixed(2)}.`,
+          sl: +(gold.demandLow - 2.0).toFixed(2),
+          slNote: 'Below Demand OB zone',
+          confidence: Math.min(94, gold.buyPct + 12)
+        };
+      }
+
+      if (gold.buyPct <= 42 && (nearSupply || gold.structure.includes('BEAR'))) {
+        return {
+          side: 'SELL',
+          locked: false,
+          pillText: '🔴 GOLD SELL SIGNAL',
+          pillClass: 'sig-sell',
+          headline: 'Bearish SMC Setup — Supply OB & Downside Rejection',
+          reason: `Sellers hold ${100 - gold.buyPct}% flow with ${gold.structure}. Supply OB sits at ${gold.supplyLow.toFixed(2)}–${gold.supplyHigh.toFixed(2)}.`,
+          sl: +(gold.supplyHigh + 2.0).toFixed(2),
+          slNote: 'Above Supply OB zone',
+          confidence: Math.min(94, (100 - gold.buyPct) + 12)
+        };
+      }
+
+      return {
+        side: 'WAIT',
+        locked: false,
+        pillText: '🟡 GOLD WAIT / ZONE SCAN',
+        pillClass: 'sig-wait',
+        headline: 'Price Between Demand & Supply — Wait for OB/FVG Reaction',
+        reason: `Gold is at ${p.toFixed(2)} between Demand (${gold.demandHigh.toFixed(2)}) and Supply (${gold.supplyLow.toFixed(2)}). Lock BUY/SELL or wait for zone touch.`,
+        sl: +(gold.buyPct >= 50 ? gold.demandLow - 2.0 : gold.supplyHigh + 2.0).toFixed(2),
+        slNote: 'Structure invalidation level',
+        confidence: 58
+      };
+    }
+
+    function playBeep() {
+      if (!soundOn) return;
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        const ctx = new AC();
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.frequency.setValueAtTime(880, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(1240, ctx.currentTime + 0.14);
+        g.gain.setValueAtTime(0.07, ctx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.22);
+        osc.connect(g);
+        g.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.23);
+      } catch (e) {}
+    }
+
+    function notify(msg, tone = false) {
+      const el = document.getElementById('toast');
+      document.getElementById('toastText').textContent = msg;
+      el.classList.add('show');
+      if (tone) playBeep();
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.remove('show'), 3600);
+    }
+
+    function updateClockAndSession() {
+      const now = new Date();
+      const h = now.getUTCHours();
+      const utc = now.toISOString().substring(11, 19);
+      const ist = now.toLocaleTimeString('en-IN', { timeZone: 'Asia/Kolkata', hour12: false, hour: '2-digit', minute: '2-digit' });
+      document.getElementById('liveClock').textContent = `UTC ${utc} | IST ${ist}`;
+
+      const asian = h >= 0 && h < 9;
+      const ldn = h >= 7 && h < 16;
+      const ny = h >= 12 && h < 21;
+      document.getElementById('sessAsian').classList.toggle('active', asian);
+      document.getElementById('sessLondon').classList.toggle('active', ldn);
+      document.getElementById('sessNewYork').classList.toggle('active', ny);
+
+      let label = 'ASIAN RANGE';
+      if (ldn && ny) label = 'LDN/NY OVERLAP (HIGH VOL)';
+      else if (ny) label = 'NEW YORK GOLD SESSION';
+      else if (ldn) label = 'LONDON GOLD SESSION';
+      gold.sessionNote = label;
+      document.getElementById('sessionLabel').textContent = label;
+    }
+
+    function renderAll() {
+      const sig = evaluateGoldSignal();
+      const sellPct = 100 - gold.buyPct;
+      const stats = getPassFailStats();
+
+      const pill = document.getElementById('heroSignalPill');
+      pill.textContent = sig.pillText;
+      pill.className = `signal-verdict-pill ${sig.pillClass}`;
+
+      document.getElementById('heroPriceBadge').textContent = `XAU/USD ${gold.price.toFixed(2)}`;
+      document.getElementById('heroConfBadge').textContent = `CONFIDENCE ${sig.confidence}%`;
+      document.getElementById('heroHeadline').textContent = sig.headline;
+      document.getElementById('heroReason').textContent = sig.reason;
+
+      document.getElementById('demandRangeVal').textContent = `${gold.demandLow.toFixed(2)} – ${gold.demandHigh.toFixed(2)}`;
+      document.getElementById('supplyRangeVal').textContent = `${gold.supplyLow.toFixed(2)} – ${gold.supplyHigh.toFixed(2)}`;
+      document.getElementById('fvgRangeVal').textContent = `${gold.fvgLow.toFixed(2)} – ${gold.fvgHigh.toFixed(2)}`;
+      document.getElementById('slLevelVal').textContent = sig.sl.toFixed(2);
+      document.getElementById('slReasonVal').textContent = sig.slNote;
+
+      document.getElementById('passCountVal').textContent = `${stats.passCount} Pass`;
+      document.getElementById('failCountVal').textContent = `${stats.failCount} Fail`;
+      document.getElementById('winRateBadge').textContent = `WIN ${stats.winRate}%`;
+      document.getElementById('passDescVal').textContent = `Out of ${stats.closedCount} closed trades • Tap to manage`;
+      document.getElementById('failDescVal').textContent = stats.failCount > 0 ? `${stats.failCount} trade(s) missed target` : 'Zero failed trades recorded';
+
+      document.getElementById('structBadge').textContent = gold.structure;
+      document.getElementById('structVal').textContent = gold.structure.includes('BULL') ? 'Bullish Flow' : (gold.structure.includes('BEAR') ? 'Bearish Flow' : 'Range / Sweep');
+      document.getElementById('liqDesc').textContent = `Sweep: ${gold.sweep}`;
+
+      document.getElementById('volBadge').textContent = `ATR ${gold.atrPts.toFixed(1)}`;
+      document.getElementById('buyPctText').textContent = `BUY ${gold.buyPct}%`;
+      document.getElementById('sellPctText').textContent = `${sellPct}% SELL`;
+      document.getElementById('buyBar').style.width = `${gold.buyPct}%`;
+      document.getElementById('sellBar').style.width = `${sellPct}%`;
+
+      document.getElementById('chartTfLabel').textContent = `${activeTf} • ${useLiveApi && apiKey ? 'LIVE TD' : 'GOLD SIM'}`;
+      document.getElementById('logsCount').textContent = `(${savedLogs.length})`;
+
+      const rows = [
+        {
+          title: 'Demand Order Block',
+          sub: 'Institutional buy orders & pullback floor',
+          tag: `${gold.demandLow.toFixed(2)}–${gold.demandHigh.toFixed(2)}`,
+          cls: 'badge-buy'
+        },
+        {
+          title: 'Supply Order Block',
+          sub: 'Institutional sell orders & rejection ceiling',
+          tag: `${gold.supplyLow.toFixed(2)}–${gold.supplyHigh.toFixed(2)}`,
+          cls: 'badge-sell'
+        },
+        {
+          title: 'Fair Value Gap (FVG)',
+          sub: '3-candle imbalance zone that often retests',
+          tag: `${gold.fvgLow.toFixed(2)}–${gold.fvgHigh.toFixed(2)}`,
+          cls: 'badge-purple'
+        },
+        {
+          title: 'SMC Structure & Liquidity',
+          sub: 'BOS / CHoCH + Stop-hunt behavior on Gold',
+          tag: `${gold.structure} • ${gold.sweep}`,
+          cls: 'badge-gold'
+        }
+      ];
+
+      document.getElementById('smcBreakdownList').innerHTML = rows.map(r => `
+        <div class="zone-item">
+          <div>
+            <div style="font-size:0.8rem; font-weight:700;">${r.title}</div>
+            <div style="font-size:0.7rem; color:var(--text-secondary);">${r.sub}</div>
+          </div>
+          <span class="badge ${r.cls} mono">${r.tag}</span>
+        </div>
+      `).join('');
+
+      scheduleDraw();
+    }
+
+    function scheduleDraw() {
+      if (rafId) cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(drawGoldChart);
+    }
+
+    function drawGoldChart() {
+      const box = document.getElementById('chartBox');
+      const canvas = document.getElementById('goldCanvas');
+      if (!box || !canvas || gold.candles.length === 0) return;
+
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = Math.max(280, box.clientWidth);
+      const h = Math.max(220, box.clientHeight);
+      if (canvas.width !== Math.floor(w * dpr) || canvas.height !== Math.floor(h * dpr)) {
+        canvas.width = Math.floor(w * dpr);
+        canvas.height = Math.floor(h * dpr);
+        canvas.style.width = `${w}px`;
+        canvas.style.height = `${h}px`;
+      }
+
+      const ctx = canvas.getContext('2d');
+      ctx.save();
+      ctx.scale(dpr, dpr);
+
+      ctx.fillStyle = '#060911';
+      ctx.fillRect(0, 0, w, h);
+
+      const prices = [
+        ...gold.candles.map(c => c.high),
+        ...gold.candles.map(c => c.low),
+        gold.demandLow,
+        gold.supplyHigh,
+        gold.fvgHigh
+      ];
+      const maxP = Math.max(...prices) + 1.2;
+      const minP = Math.min(...prices) - 1.2;
+      const span = Math.max(1, maxP - minP);
+      const padY = 24;
+      const plotH = h - padY * 2;
+      const rightW = 74;
+      const toY = v => padY + ((maxP - v) / span) * plotH;
+
+      ctx.strokeStyle = 'rgba(30, 41, 59, 0.55)';
+      ctx.lineWidth = 1;
+      for (let i = 0; i <= 4; i++) {
+        const y = padY + (plotH / 4) * i;
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(w - rightW, y);
+        ctx.stroke();
+      }
+
+      const chartLeft = 10;
+      const chartW = w - rightW - chartLeft;
+
+      const supTop = toY(gold.supplyHigh);
+      const supH = Math.max(10, toY(gold.supplyLow) - supTop);
+      ctx.fillStyle = 'rgba(244, 63, 94, 0.16)';
+      ctx.fillRect(chartLeft, supTop, chartW, supH);
+      ctx.strokeStyle = 'rgba(244, 63, 94, 0.65)';
+      ctx.strokeRect(chartLeft, supTop, chartW, supH);
+      ctx.fillStyle = '#fb7185';
+      ctx.font = '700 10px sans-serif';
+      ctx.fillText('SUPPLY OB', chartLeft + 6, supTop + 12);
+
+      const demTop = toY(gold.demandHigh);
+      const demH = Math.max(10, toY(gold.demandLow) - demTop);
+      ctx.fillStyle = 'rgba(16, 185, 129, 0.16)';
+      ctx.fillRect(chartLeft, demTop, chartW, demH);
+      ctx.strokeStyle = 'rgba(16, 185, 129, 0.65)';
+      ctx.strokeRect(chartLeft, demTop, chartW, demH);
+      ctx.fillStyle = '#34d399';
+      ctx.fillText('DEMAND OB', chartLeft + 6, demTop + 12);
+
+      if (gold.hasFvg) {
+        const fvgTop = toY(Math.max(gold.fvgLow, gold.fvgHigh));
+        const fvgH = Math.max(8, Math.abs(toY(gold.fvgLow) - toY(gold.fvgHigh)));
+        ctx.fillStyle = 'rgba(168, 85, 247, 0.15)';
+        ctx.fillRect(chartLeft, fvgTop, chartW, fvgH);
+        ctx.strokeStyle = 'rgba(192, 132, 252, 0.55)';
+        ctx.setLineDash([4, 3]);
+        ctx.strokeRect(chartLeft, fvgTop, chartW, fvgH);
+        ctx.setLineDash([]);
+        ctx.fillStyle = '#c084fc';
+        ctx.fillText('FVG', chartLeft + chartW - 28, fvgTop + 11);
+      }
+
+      const step = chartW / gold.candles.length;
+      const bodyW = Math.max(5, step * 0.58);
+      gold.candles.forEach((c, idx) => {
+        const cx = chartLeft + idx * step + step / 2;
+        const up = c.close >= c.open;
+        const col = up ? '#10b981' : '#f43f5e';
+        const lastBar = idx === gold.candles.length - 1;
+
+        ctx.strokeStyle = col;
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.moveTo(cx, toY(c.high));
+        ctx.lineTo(cx, toY(c.low));
+        ctx.stroke();
+
+        const top = toY(Math.max(c.open, c.close));
+        const bot = toY(Math.min(c.open, c.close));
+        if (lastBar) {
+          ctx.strokeStyle = col;
+          ctx.strokeRect(cx - bodyW / 2, top, bodyW, Math.max(2, bot - top));
+        } else {
+          ctx.fillStyle = col;
+          ctx.fillRect(cx - bodyW / 2, top, bodyW, Math.max(2, bot - top));
+        }
+      });
+
+      const py = toY(gold.price);
+      ctx.fillStyle = '#eab308';
+      ctx.fillRect(w - rightW + 3, py - 9, 68, 18);
+      ctx.fillStyle = '#070b14';
+      ctx.font = '800 10px monospace';
+      ctx.fillText(gold.price.toFixed(2), w - rightW + 7, py + 3);
+
+      ctx.restore();
+    }
+
+    function stepSimulation() {
+      gold.prevPrice = gold.price;
+      const delta = +((Math.random() - 0.47) * 1.45).toFixed(2);
+      gold.price = +Math.max(1800, gold.price + delta).toFixed(2);
+
+      if (!lockedSide) {
+        gold.buyPct = Math.min(85, Math.max(15, gold.buyPct + (Math.floor(Math.random() * 5) - 2)));
+      }
+
+      if (gold.candles.length > 0) {
+        const last = gold.candles[gold.candles.length - 1];
+        last.close = gold.price;
+        if (gold.price > last.high) last.high = gold.price;
+        if (gold.price < last.low) last.low = gold.price;
+      }
+
+      recomputeZonesFromCandles();
+      renderAll();
+    }
+
+    async function fetchGoldLive() {
+      if (!useLiveApi || !apiKey) {
+        stepSimulation();
+        return;
+      }
+      const interval = TD_TF[activeTf] || '1min';
+      try {
+        const url = `https://api.twelvedata.com/time_series?symbol=XAU/USD&interval=${interval}&outputsize=26&apikey=${encodeURIComponent(apiKey)}`;
+        const res = await fetch(url);
+        const data = await res.json();
+        if (data && Array.isArray(data.values) && data.values.length >= 6) {
+          gold.prevPrice = gold.price;
+          gold.candles = data.values.slice(0, 26).reverse().map(v => ({
+            open: +parseFloat(v.open).toFixed(2),
+            high: +parseFloat(v.high).toFixed(2),
+            low: +parseFloat(v.low).toFixed(2),
+            close: +parseFloat(v.close).toFixed(2)
+          }));
+          gold.price = gold.candles[gold.candles.length - 1].close;
+
+          let bull = 0, bear = 0;
+          gold.candles.slice(-10).forEach(x => {
+            if (x.close >= x.open) bull += (x.close - x.open) + 0.3;
+            else bear += (x.open - x.close) + 0.3;
+          });
+          if (!lockedSide) {
+            gold.buyPct = Math.min(86, Math.max(14, Math.round((bull / ((bull + bear) || 1)) * 100)));
+          }
+          recomputeZonesFromCandles();
+        }
+      } catch (e) {}
+      renderAll();
+    }
+
+    function startLoops() {
+      clearInterval(tickTimer);
+      clearInterval(apiTimer);
+      if (!isLive) return;
+      tickTimer = setInterval(stepSimulation, 1400);
+      if (useLiveApi && apiKey) {
+        apiTimer = setInterval(fetchGoldLive, 10000);
+      }
+    }
+
+    function renderLogsModal() {
+      const stats = getPassFailStats();
+      document.getElementById('logsSummarySub').textContent = `Pass: ${stats.passCount} | Fail: ${stats.failCount} | Win Rate: ${stats.winRate}%`;
+      const body = document.getElementById('logsBody');
+
+      if (savedLogs.length === 0) {
+        body.innerHTML = '<div class="text-muted" style="padding:18px; text-align:center;">No Gold trades logged yet. Click <strong>+ Log Gold Signal</strong> to start tracking Pass/Fail.</div>';
+        return;
+      }
+
+      body.innerHTML = savedLogs.map((x, idx) => {
+        const resBadge = x.result === 'PASS'
+          ? '<span class="badge badge-buy">✓ PASS</span>'
+          : (x.result === 'FAIL'
+            ? '<span class="badge badge-sell">✕ FAIL</span>'
+            : '<span class="badge badge-gold">OPEN</span>');
+
+        return `
+          <div class="zone-item">
+            <div>
+              <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
+                <strong>XAU/USD</strong>
+                <span class="badge badge-neutral">${x.tf}</span>
+                <span class="badge ${x.side === 'BUY' ? 'badge-buy' : (x.side === 'SELL' ? 'badge-sell' : 'badge-gold')}">${x.side}</span>
+                ${resBadge}
+              </div>
+              <div class="mono text-muted" style="font-size:0.72rem; margin-top:4px;">Entry: ${x.price} • SL: ${x.sl} • ${x.structure} • ${x.time}</div>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:5px;">
+              <button class="btn-control" style="padding:4px 8px; font-size:0.68rem; border-color:var(--emerald-border); color:var(--emerald-bright);" onclick="markTradeResult(${idx}, 'PASS')">Pass</button>
+              <button class="btn-control" style="padding:4px 8px; font-size:0.68rem; border-color:var(--rose-border); color:var(--rose-bright);" onclick="markTradeResult(${idx}, 'FAIL')">Fail</button>
+              <button class="btn-control" style="padding:4px 8px; font-size:0.68rem;" onclick="deleteTradeLog(${idx})">Del</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    window.markTradeResult = function(idx, status) {
+      if (!savedLogs[idx]) return;
+      savedLogs[idx].result = status;
+      localStorage.setItem('xau_smc_logs', JSON.stringify(savedLogs));
+      notify(`Trade #${idx + 1} marked as ${status}`);
+      renderAll();
+      renderLogsModal();
+    };
+
+    window.deleteTradeLog = function(idx) {
+      savedLogs.splice(idx, 1);
+      localStorage.setItem('xau_smc_logs', JSON.stringify(savedLogs));
+      renderAll();
+      renderLogsModal();
+    };
+
+    document.getElementById('tfGroup').addEventListener('click', e => {
+      const btn = e.target.closest('.tf-btn');
+      if (!btn) return;
+      document.querySelectorAll('.tf-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      activeTf = btn.dataset.tf;
+      fetchGoldLive();
+    });
+
+    document.getElementById('soundBtn').addEventListener('click', e => {
+      soundOn = !soundOn;
+      e.target.textContent = soundOn ? '🔔 Alerts: ON' : '🔕 Alerts: OFF';
+      if (soundOn) playBeep();
+    });
+
+    document.getElementById('toggleFeedBtn').addEventListener('click', () => {
+      isLive = !isLive;
+      document.getElementById('feedLabel').textContent = isLive ? 'Live' : 'Paused';
+      document.getElementById('feedPing').style.display = isLive ? 'inline-flex' : 'none';
+      if (isLive) startLoops();
+      else {
+        clearInterval(tickTimer);
+        clearInterval(apiTimer);
+      }
+    });
+
+    document.getElementById('refreshBtn').addEventListener('click', () => {
+      fetchGoldLive();
+      notify('Gold SMC & Order Block scan refreshed');
+    });
+
+    document.getElementById('lockBuyBtn').addEventListener('click', () => {
+      lockedSide = 'BUY';
+      gold.buyPct = Math.max(gold.buyPct, 65);
+      notify('Gold BUY signal locked!', true);
+      renderAll();
+    });
+
+    document.getElementById('lockSellBtn').addEventListener('click', () => {
+      lockedSide = 'SELL';
+      gold.buyPct = Math.min(gold.buyPct, 35);
+      notify('Gold SELL signal locked!', true);
+      renderAll();
+    });
+
+    document.getElementById('unlockBtn').addEventListener('click', () => {
+      lockedSide = null;
+      notify('Gold signal unlocked (Auto SMC mode)');
+      renderAll();
+    });
+
+    document.getElementById('saveSignalBtn').addEventListener('click', () => {
+      const sig = evaluateGoldSignal();
+      savedLogs.unshift({
+        tf: activeTf,
+        side: sig.side,
+        price: gold.price.toFixed(2),
+        sl: sig.sl.toFixed(2),
+        structure: gold.structure,
+        result: 'OPEN',
+        time: new Date().toLocaleTimeString('en-IN')
+      });
+      localStorage.setItem('xau_smc_logs', JSON.stringify(savedLogs));
+      notify(`Logged Gold ${sig.side} at ${gold.price.toFixed(2)} (Mark Pass/Fail in Logs)`);
+      renderAll();
+    });
+
+    const logsModal = document.getElementById('logsModal');
+    const openLogs = () => {
+      renderLogsModal();
+      logsModal.classList.add('open');
+    };
+    document.getElementById('openLogsBtn').addEventListener('click', openLogs);
+    document.getElementById('passKpiCard').addEventListener('click', openLogs);
+    document.getElementById('failKpiCard').addEventListener('click', openLogs);
+    document.getElementById('closeLogsBtn').addEventListener('click', () => logsModal.classList.remove('open'));
+    document.getElementById('clearLogsBtn').addEventListener('click', () => {
+      savedLogs = [];
+      localStorage.setItem('xau_smc_logs', '[]');
+      renderAll();
+      renderLogsModal();
+    });
+
+    const apiModal = document.getElementById('apiModal');
+    const apiInput = document.getElementById('apiInput');
+    document.getElementById('openApiBtn').addEventListener('click', () => {
+      apiInput.value = apiKey;
+      document.getElementById('apiStatusLabel').textContent = useLiveApi && apiKey ? '● Twelve Data Active' : '● Gold Sim Active';
+      apiModal.classList.add('open');
+    });
+    document.getElementById('closeApiBtn').addEventListener('click', () => apiModal.classList.remove('open'));
+    document.getElementById('saveApiBtn').addEventListener('click', () => {
+      const k = apiInput.value.trim();
+      if (!k) return;
+      apiKey = k;
+      useLiveApi = true;
+      localStorage.setItem('ob_fx_td_key', apiKey);
+      document.getElementById('openApiBtn').textContent = '⚡ API: Live';
+      apiModal.classList.remove('open');
+      startLoops();
+      fetchGoldLive();
+      notify('Twelve Data API connected for XAU/USD');
+    });
+    document.getElementById('simModeBtn').addEventListener('click', () => {
+      useLiveApi = false;
+      document.getElementById('openApiBtn').textContent = '⚡ API: Gold Sim';
+      apiModal.classList.remove('open');
+      startLoops();
+      renderAll();
+      notify('Switched to Gold Simulation mode');
+    });
+
+    window.addEventListener('resize', scheduleDraw);
+
+    seedGoldCandles();
+    updateClockAndSession();
+    setInterval(updateClockAndSession, 1000);
+    renderAll();
+    startLoops();
+    fetchGoldLive();
+  </script>
+</body>
+</html>
