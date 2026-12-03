@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>XAU/USD Gold Pro Scanner — Persistent TP/SL Levels &amp; Pass/Fail Tracker</title>
+  <title>XAU/USD Gold Pro Scanner v2 — Discount/Premium, A+ Filter &amp; Pinned TP/SL</title>
   <style>
     :root {
       --bg-base: #070b14;
@@ -252,6 +252,11 @@
       transition: all 0.2s;
     }
     .btn-control:hover { background: #1e293b; }
+    .btn-control.active-filter {
+      background: var(--cyan-bg);
+      border-color: var(--cyan-border);
+      color: var(--cyan-bright);
+    }
 
     main {
       flex: 1;
@@ -563,9 +568,9 @@
         <div>
           <div class="brand-title">
             Gold <span class="gold">SMC &amp; OB Scanner</span>
-            <span class="gold-tag">Pinned TP/SL • Pass/Fail</span>
+            <span class="gold-tag">A+ Filter • Eq 50% • Pinned TP/SL</span>
           </div>
-          <div class="brand-sub">Signals &amp; TP1/TP2/SL stay on chart until deleted • Track every Pass &amp; Fail</div>
+          <div class="brand-sub">Discount/Premium (50% Eq) • Spike/Momentum Confluence • Pinned TP1/TP2/SL • Pass/Fail Tracker</div>
         </div>
       </div>
 
@@ -584,6 +589,7 @@
           <button class="tf-btn" data-tf="1H">1H</button>
         </div>
 
+        <button class="btn-control active-filter" id="aplusFilterBtn">★ A+ Only: ON</button>
         <button class="btn-control" id="autoPinBtn">📌 Auto-Pin: ON</button>
         <button class="btn-control" id="soundBtn">🔔 Alerts: ON</button>
         <button class="btn-control" id="openLogsBtn">📒 Logs <span id="logsCount" class="text-gold">(0)</span></button>
@@ -599,17 +605,18 @@
 
   <main class="container">
 
-    <!-- HERO BUY / SELL SIGNAL CARD WITH TP1, TP2 & SL -->
+    <!-- HERO BUY / SELL SIGNAL CARD WITH TP1, TP2, SL & CONFLUENCE -->
     <section class="hero-signal-banner" id="heroBanner">
       <div>
-        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-bottom:8px;">
-          <span class="signal-verdict-pill sig-buy" id="heroSignalPill">🟢 GOLD BUY SIGNAL (DEMAND OB)</span>
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-bottom:8px;">
+          <span class="signal-verdict-pill sig-buy" id="heroSignalPill">🟢 A+ GOLD BUY SIGNAL</span>
           <span class="badge badge-gold mono" id="heroPriceBadge">XAU/USD 2654.40</span>
-          <span class="badge badge-cyan mono" id="heroConfBadge">CONFIDENCE 86%</span>
+          <span class="badge badge-cyan mono" id="heroEqBadge">DISCOUNT (&lt;50% EQ)</span>
+          <span class="badge badge-purple mono" id="heroConfBadge">GRADE A+ • 88%</span>
         </div>
-        <h2 style="font-size:1.12rem; font-weight:800;" id="heroHeadline">Bullish Demand Order Block Holding Above Discount Zone</h2>
+        <h2 style="font-size:1.12rem; font-weight:800;" id="heroHeadline">Discount Demand OB + Bullish BOS + Momentum Confluence</h2>
         <p style="font-size:0.78rem; color:var(--text-secondary); margin-top:4px;" id="heroReason">
-          Price swept Sell-Side Liquidity (SSL), broke structure bullishly (BOS), and is reacting near Demand OB with upward FVG magnet.
+          Price is in Discount zone below 50% equilibrium with bullish structure and clean candle momentum—filtered for higher-quality Gold entries.
         </p>
 
         <div class="hero-actions">
@@ -637,19 +644,19 @@
           <div class="level-sub" id="slReasonVal">Invalidation level</div>
         </div>
         <div class="level-box">
-          <div class="level-label">Demand OB</div>
-          <div class="level-val text-cyan" id="demandRangeVal">2648.00 – 2653.50</div>
-          <div class="level-sub">Buyer reaction zone</div>
+          <div class="level-label">50% Equilibrium</div>
+          <div class="level-val text-cyan" id="eqLevelVal">2659.20</div>
+          <div class="level-sub" id="eqZoneDesc">Below = Discount • Above = Premium</div>
         </div>
         <div class="level-box">
-          <div class="level-label">Supply OB</div>
-          <div class="level-val text-red" id="supplyRangeVal">2666.00 – 2672.50</div>
-          <div class="level-sub">Seller rejection zone</div>
+          <div class="level-label">Demand / Supply OB</div>
+          <div class="level-val text-gold" id="obSummaryVal">D 2653.5 • S 2666.0</div>
+          <div class="level-sub">Institutional reaction zones</div>
         </div>
         <div class="level-box">
-          <div class="level-label">Fair Value Gap</div>
-          <div class="level-val text-purple" id="fvgRangeVal">2655.20 – 2658.40</div>
-          <div class="level-sub">Imbalance zone</div>
+          <div class="level-label">Spike / Wick Guard</div>
+          <div class="level-val text-purple" id="spikeGuardVal">CLEAN</div>
+          <div class="level-sub" id="spikeGuardSub">Filters erratic Gold spikes</div>
         </div>
       </div>
     </section>
@@ -699,13 +706,13 @@
       </div>
     </section>
 
-    <!-- CHART + PERSISTENT PINNED SIGNALS & PASS/FAIL CONTROLS -->
+    <!-- CHART + PERSISTENT PINNED SIGNALS & LIVE TP/SL HIT STATUS -->
     <section class="workspace-grid">
       <div class="panel">
         <div class="panel-head">
           <div>
-            <strong style="font-size:0.9rem;">XAU/USD Gold — Persistent TP1 / TP2 / SL Levels on Chart</strong>
-            <div style="font-size:0.71rem; color:var(--text-secondary);">Pinned TP1, TP2 &amp; SL stay on chart until you delete them • Compare price against each signal</div>
+            <strong style="font-size:0.9rem;">XAU/USD Gold — Persistent TP1 / TP2 / SL &amp; 50% Eq Chart</strong>
+            <div style="font-size:0.71rem; color:var(--text-secondary);">Pinned TP1, TP2 &amp; SL stay on chart until deleted • Auto-checks TP1/TP2/SL touch vs live price</div>
           </div>
           <span class="badge badge-gold mono" id="pinnedCountBadge">0 PINNED</span>
         </div>
@@ -716,7 +723,7 @@
 
       <div class="panel">
         <div class="panel-head">
-          <strong style="font-size:0.9rem;">Pinned Signals — Mark Pass / Fail or Delete</strong>
+          <strong style="font-size:0.9rem;">Pinned Signals — TP/SL Hit Check &amp; Pass/Fail</strong>
           <span class="badge badge-neutral mono" id="sessionLabel">LONDON / NY</span>
         </div>
 
@@ -727,7 +734,7 @@
   </main>
 
   <footer>
-    XAU/USD Gold SMC &amp; Order Block Scanner • Persistent TP1 / TP2 / SL Levels &amp; Pass/Fail Trade History.
+    XAU/USD Gold SMC &amp; Order Block Scanner v2 • Discount/Premium 50% Eq, Spike Filter, Persistent TP/SL &amp; Pass/Fail History.
   </footer>
 
   <!-- LOGS MODAL -->
@@ -787,6 +794,7 @@
     let useLiveApi = Boolean(apiKey);
     let activeTf = '1M';
     let isLive = true;
+    let aplusOnly = true;
     let autoPin = true;
     let soundOn = true;
     let lockedSide = null;
@@ -816,7 +824,9 @@
       supplyHigh: 2672.50,
       fvgLow: 2655.20,
       fvgHigh: 2658.40,
-      hasFvg: true,
+      eq50: 2658.00,
+      isDiscount: true,
+      hasExtremeSpike: false,
       sessionNote: 'London/NY Liquidity Flow',
       candles: []
     };
@@ -837,6 +847,23 @@
       return savedLogs.filter(x => x.pinned !== false);
     }
 
+    function getLiveTargetStatus(item) {
+      const p = gold.price;
+      const tp1 = parseFloat(item.tp1);
+      const tp2 = parseFloat(item.tp2);
+      const sl = parseFloat(item.sl);
+      if (item.side === 'BUY') {
+        if (!Number.isNaN(tp2) && p >= tp2) return { label: 'TP2 REACHED', cls: 'badge-buy' };
+        if (!Number.isNaN(tp1) && p >= tp1) return { label: 'TP1 REACHED', cls: 'badge-buy' };
+        if (!Number.isNaN(sl) && p <= sl) return { label: 'SL HIT', cls: 'badge-sell' };
+      } else if (item.side === 'SELL') {
+        if (!Number.isNaN(tp2) && p <= tp2) return { label: 'TP2 REACHED', cls: 'badge-buy' };
+        if (!Number.isNaN(tp1) && p <= tp1) return { label: 'TP1 REACHED', cls: 'badge-buy' };
+        if (!Number.isNaN(sl) && p >= sl) return { label: 'SL HIT', cls: 'badge-sell' };
+      }
+      return { label: 'RUNNING', cls: 'badge-gold' };
+    }
+
     function pinCurrentSignal(reasonPrefix = '') {
       const sig = evaluateGoldSignal();
       if (sig.side === 'WAIT' && !reasonPrefix) return;
@@ -846,7 +873,6 @@
       const tp2Str = sig.tp2.toFixed(2);
       const slStr = sig.sl.toFixed(2);
 
-      // Avoid duplicate identical pin right at top
       const top = savedLogs[0];
       if (top && top.side === sig.side && top.tp1 === tp1Str && top.sl === slStr && top.pinned !== false) {
         return;
@@ -860,14 +886,14 @@
         tp1: tp1Str,
         tp2: tp2Str,
         sl: slStr,
-        structure: gold.structure,
+        structure: `${gold.structure} • ${sig.grade}`,
         result: 'OPEN',
         pinned: true,
         time: new Date().toLocaleTimeString('en-IN')
       });
       persistLogs();
       if (reasonPrefix) {
-        notify(`${reasonPrefix} ${sig.side} pinned • TP1 ${tp1Str} • TP2 ${tp2Str} • SL ${slStr}`, true);
+        notify(`${reasonPrefix} ${sig.side} [${sig.grade}] pinned • TP1 ${tp1Str} • TP2 ${tp2Str} • SL ${slStr}`, true);
       }
     }
 
@@ -899,6 +925,9 @@
       const minLow = Math.min(...lows);
       const maxHigh = Math.max(...highs);
 
+      gold.eq50 = +((maxHigh + minLow) / 2).toFixed(2);
+      gold.isDiscount = p <= gold.eq50;
+
       gold.demandLow = +(Math.min(minLow, p - 5.5)).toFixed(2);
       gold.demandHigh = +(gold.demandLow + 5.2).toFixed(2);
 
@@ -906,22 +935,21 @@
       gold.supplyLow = +(gold.supplyHigh - 5.8).toFixed(2);
 
       if (prevClosed.high < lastClosed.low) {
-        gold.hasFvg = true;
         gold.fvgLow = +prevClosed.high.toFixed(2);
         gold.fvgHigh = +lastClosed.low.toFixed(2);
       } else if (prevClosed.low > lastClosed.high) {
-        gold.hasFvg = true;
         gold.fvgLow = +lastClosed.high.toFixed(2);
         gold.fvgHigh = +prevClosed.low.toFixed(2);
       } else {
-        gold.hasFvg = true;
         gold.fvgLow = +(p + (gold.buyPct >= 50 ? 0.8 : -3.4)).toFixed(2);
         gold.fvgHigh = +(gold.fvgLow + 2.6).toFixed(2);
       }
 
-      const last3 = c.slice(-4, -1);
-      const avgRange = last3.reduce((acc, x) => acc + (x.high - x.low), 0) / Math.max(1, last3.length);
+      const ranges = c.slice(-6, -1).map(x => x.high - x.low);
+      const avgRange = ranges.reduce((acc, x) => acc + x, 0) / Math.max(1, ranges.length);
       gold.atrPts = +Math.max(6.0, avgRange * 2.4).toFixed(1);
+      const lastRange = lastClosed.high - lastClosed.low;
+      gold.hasExtremeSpike = lastRange > avgRange * 2.15;
 
       if (lastClosed.close > prevClosed.high) {
         gold.structure = 'BOS BULL';
@@ -937,8 +965,6 @@
 
     function evaluateGoldSignal() {
       const p = gold.price;
-      const nearDemand = p <= gold.demandHigh + 2.2;
-      const nearSupply = p >= gold.supplyLow - 2.2;
       const stepUnit = Math.max(2.2, +(gold.atrPts * 0.22).toFixed(2));
 
       const makeBuyTargets = () => {
@@ -963,18 +989,17 @@
         const t = makeBuyTargets();
         return {
           side: 'BUY',
+          grade: 'LOCKED A+',
           locked: true,
-          pillText: '🔒 LOCKED GOLD BUY (CALL)',
+          pillText: '🔒 LOCKED GOLD BUY',
           pillClass: 'sig-buy',
-          headline: 'Manual/Locked BUY Signal — Demand & Bullish Structure',
-          reason: `Locked BUY at ${p.toFixed(2)} • SL ${t.sl.toFixed(2)} • TP1 ${t.tp1.toFixed(2)} • TP2 ${t.tp2.toFixed(2)}.`,
-          sl: t.sl,
-          tp1: t.tp1,
-          tp2: t.tp2,
+          headline: 'Locked BUY Signal — Tracking TP1, TP2 & SL',
+          reason: `Locked BUY at ${p.toFixed(2)} • Eq 50% ${gold.eq50.toFixed(2)} • TP1 ${t.tp1.toFixed(2)} • TP2 ${t.tp2.toFixed(2)} • SL ${t.sl.toFixed(2)}.`,
+          ...t,
           slNote: 'Below Demand OB invalidation',
           tp1Note: 'First target / FVG zone',
-          tp2Note: 'Supply OB / extended target',
-          confidence: Math.min(95, Math.max(72, gold.buyPct + 14))
+          tp2Note: 'Supply OB / main target',
+          confidence: 90
         };
       }
 
@@ -982,74 +1007,112 @@
         const t = makeSellTargets();
         return {
           side: 'SELL',
+          grade: 'LOCKED A+',
           locked: true,
-          pillText: '🔒 LOCKED GOLD SELL (PUT)',
+          pillText: '🔒 LOCKED GOLD SELL',
           pillClass: 'sig-sell',
-          headline: 'Manual/Locked SELL Signal — Supply & Bearish Pressure',
-          reason: `Locked SELL at ${p.toFixed(2)} • SL ${t.sl.toFixed(2)} • TP1 ${t.tp1.toFixed(2)} • TP2 ${t.tp2.toFixed(2)}.`,
-          sl: t.sl,
-          tp1: t.tp1,
-          tp2: t.tp2,
+          headline: 'Locked SELL Signal — Tracking TP1, TP2 & SL',
+          reason: `Locked SELL at ${p.toFixed(2)} • Eq 50% ${gold.eq50.toFixed(2)} • TP1 ${t.tp1.toFixed(2)} • TP2 ${t.tp2.toFixed(2)} • SL ${t.sl.toFixed(2)}.`,
+          ...t,
           slNote: 'Above Supply OB invalidation',
           tp1Note: 'First target / FVG zone',
-          tp2Note: 'Demand OB / extended target',
-          confidence: Math.min(95, Math.max(72, (100 - gold.buyPct) + 14))
+          tp2Note: 'Demand OB / main target',
+          confidence: 90
         };
       }
 
-      if (gold.buyPct >= 58 && (nearDemand || gold.structure.includes('BULL'))) {
+      const buyConfluence = gold.buyPct >= 60 && gold.structure.includes('BULL') && gold.isDiscount && !gold.hasExtremeSpike;
+      const sellConfluence = gold.buyPct <= 40 && gold.structure.includes('BEAR') && !gold.isDiscount && !gold.hasExtremeSpike;
+
+      if (buyConfluence) {
         const t = makeBuyTargets();
         return {
           side: 'BUY',
+          grade: 'A+ SETUP',
           locked: false,
-          pillText: '🟢 GOLD BUY SIGNAL',
+          pillText: '🟢 A+ GOLD BUY SIGNAL',
           pillClass: 'sig-buy',
-          headline: 'Bullish SMC Setup — Demand OB & Upside Continuation',
-          reason: `Buyers hold ${gold.buyPct}% flow with ${gold.structure}. Targets: TP1 ${t.tp1.toFixed(2)}, TP2 ${t.tp2.toFixed(2)}, SL ${t.sl.toFixed(2)}.`,
-          sl: t.sl,
-          tp1: t.tp1,
-          tp2: t.tp2,
+          headline: 'A+ Bullish Setup — Discount Zone (<50% Eq) + Demand OB + BOS',
+          reason: `High-quality BUY: price is in Discount (<${gold.eq50.toFixed(2)}), ${gold.buyPct}% buy flow, ${gold.structure}, clean spike filter.`,
+          ...t,
           slNote: 'Below Demand OB zone',
           tp1Note: 'FVG / first push target',
           tp2Note: 'Supply OB / main target',
-          confidence: Math.min(94, gold.buyPct + 12)
+          confidence: Math.min(95, gold.buyPct + 18)
         };
       }
 
-      if (gold.buyPct <= 42 && (nearSupply || gold.structure.includes('BEAR'))) {
+      if (sellConfluence) {
         const t = makeSellTargets();
         return {
           side: 'SELL',
+          grade: 'A+ SETUP',
           locked: false,
-          pillText: '🔴 GOLD SELL SIGNAL',
+          pillText: '🔴 A+ GOLD SELL SIGNAL',
           pillClass: 'sig-sell',
-          headline: 'Bearish SMC Setup — Supply OB & Downside Rejection',
-          reason: `Sellers hold ${100 - gold.buyPct}% flow with ${gold.structure}. Targets: TP1 ${t.tp1.toFixed(2)}, TP2 ${t.tp2.toFixed(2)}, SL ${t.sl.toFixed(2)}.`,
-          sl: t.sl,
-          tp1: t.tp1,
-          tp2: t.tp2,
+          headline: 'A+ Bearish Setup — Premium Zone (>50% Eq) + Supply OB + BOS',
+          reason: `High-quality SELL: price is in Premium (>${gold.eq50.toFixed(2)}), ${100 - gold.buyPct}% sell flow, ${gold.structure}, clean spike filter.`,
+          ...t,
           slNote: 'Above Supply OB zone',
           tp1Note: 'FVG / first drop target',
           tp2Note: 'Demand OB / main target',
-          confidence: Math.min(94, (100 - gold.buyPct) + 12)
+          confidence: Math.min(95, (100 - gold.buyPct) + 18)
         };
       }
 
-      const neutralTargets = gold.buyPct >= 50 ? makeBuyTargets() : makeSellTargets();
+      // If A+ Only is OFF, allow B-grade directional signals when bias is clear
+      if (!aplusOnly && gold.buyPct >= 58 && gold.structure.includes('BULL')) {
+        const t = makeBuyTargets();
+        return {
+          side: 'BUY',
+          grade: 'B SETUP',
+          locked: false,
+          pillText: '🟢 B-GRADE GOLD BUY',
+          pillClass: 'sig-buy',
+          headline: 'B-Grade Bullish Setup — Partial Confluence (Watch 50% Eq & Spikes)',
+          reason: `BUY flow ${gold.buyPct}% with ${gold.structure}. Note: ${gold.isDiscount ? 'Discount OK' : 'Above 50% Eq'} • ${gold.hasExtremeSpike ? 'Spike detected' : 'Normal range'}.`,
+          ...t,
+          slNote: 'Below Demand OB zone',
+          tp1Note: 'First target',
+          tp2Note: 'Extended target',
+          confidence: 71
+        };
+      }
+
+      if (!aplusOnly && gold.buyPct <= 42 && gold.structure.includes('BEAR')) {
+        const t = makeSellTargets();
+        return {
+          side: 'SELL',
+          grade: 'B SETUP',
+          locked: false,
+          pillText: '🔴 B-GRADE GOLD SELL',
+          pillClass: 'sig-sell',
+          headline: 'B-Grade Bearish Setup — Partial Confluence (Watch 50% Eq & Spikes)',
+          reason: `SELL flow ${100 - gold.buyPct}% with ${gold.structure}. Note: ${!gold.isDiscount ? 'Premium OK' : 'Below 50% Eq'} • ${gold.hasExtremeSpike ? 'Spike detected' : 'Normal range'}.`,
+          ...t,
+          slNote: 'Above Supply OB zone',
+          tp1Note: 'First target',
+          tp2Note: 'Extended target',
+          confidence: 71
+        };
+      }
+
+      const refTargets = gold.buyPct >= 50 ? makeBuyTargets() : makeSellTargets();
       return {
         side: 'WAIT',
+        grade: aplusOnly ? 'FILTERED (A+)' : 'NO TRADE',
         locked: false,
-        pillText: '🟡 GOLD WAIT / ZONE SCAN',
+        pillText: '🟡 WAIT — A+ CONFLUENCE FILTER',
         pillClass: 'sig-wait',
-        headline: 'Price Between Demand & Supply — Wait for OB/FVG Reaction',
-        reason: `Gold is at ${p.toFixed(2)}. Reference plan: SL ${neutralTargets.sl.toFixed(2)}, TP1 ${neutralTargets.tp1.toFixed(2)}, TP2 ${neutralTargets.tp2.toFixed(2)}.`,
-        sl: neutralTargets.sl,
-        tp1: neutralTargets.tp1,
-        tp2: neutralTargets.tp2,
-        slNote: 'Structure invalidation level',
-        tp1Note: 'Reference TP1 level',
-        tp2Note: 'Reference TP2 level',
-        confidence: 58
+        headline: gold.hasExtremeSpike
+          ? 'Spike Detected on Gold — Waiting for Candle Stabilization'
+          : 'Waiting for Discount/Premium + Structure + Bias Alignment',
+        reason: `Eq 50% is ${gold.eq50.toFixed(2)} (Current: ${p.toFixed(2)}). A+ filter avoids premature entries until Discount/Premium + OB + structure align.`,
+        ...refTargets,
+        slNote: 'Invalidation level',
+        tp1Note: 'Reference TP1',
+        tp2Note: 'Reference TP2',
+        confidence: 60
       };
     }
 
@@ -1096,7 +1159,7 @@
       document.getElementById('sessNewYork').classList.toggle('active', ny);
 
       let label = 'ASIAN RANGE';
-      if (ldn && ny) label = 'LDN/NY OVERLAP (HIGH VOL)';
+      if (ldn && ny) label = 'LDN/NY OVERLAP (PRIME)';
       else if (ny) label = 'NEW YORK GOLD SESSION';
       else if (ldn) label = 'LONDON GOLD SESSION';
       gold.sessionNote = label;
@@ -1114,11 +1177,12 @@
       }
 
       listEl.innerHTML = pinned.map((x, i) => {
+        const hitInfo = getLiveTargetStatus(x);
         const resBadge = x.result === 'PASS'
           ? '<span class="badge badge-buy">✓ PASS</span>'
           : (x.result === 'FAIL'
             ? '<span class="badge badge-sell">✕ FAIL</span>'
-            : '<span class="badge badge-gold">ACTIVE</span>');
+            : `<span class="badge ${hitInfo.cls}">${hitInfo.label}</span>`);
 
         return `
           <div class="zone-item">
@@ -1162,7 +1226,8 @@
       pill.className = `signal-verdict-pill ${sig.pillClass}`;
 
       document.getElementById('heroPriceBadge').textContent = `XAU/USD ${gold.price.toFixed(2)}`;
-      document.getElementById('heroConfBadge').textContent = `CONFIDENCE ${sig.confidence}%`;
+      document.getElementById('heroEqBadge').textContent = gold.isDiscount ? 'DISCOUNT (<50% EQ)' : 'PREMIUM (>50% EQ)';
+      document.getElementById('heroConfBadge').textContent = `${sig.grade} • ${sig.confidence}%`;
       document.getElementById('heroHeadline').textContent = sig.headline;
       document.getElementById('heroReason').textContent = sig.reason;
 
@@ -1173,9 +1238,11 @@
       document.getElementById('slLevelVal').textContent = sig.sl.toFixed(2);
       document.getElementById('slReasonVal').textContent = sig.slNote;
 
-      document.getElementById('demandRangeVal').textContent = `${gold.demandLow.toFixed(2)} – ${gold.demandHigh.toFixed(2)}`;
-      document.getElementById('supplyRangeVal').textContent = `${gold.supplyLow.toFixed(2)} – ${gold.supplyHigh.toFixed(2)}`;
-      document.getElementById('fvgRangeVal').textContent = `${gold.fvgLow.toFixed(2)} – ${gold.fvgHigh.toFixed(2)}`;
+      document.getElementById('eqLevelVal').textContent = gold.eq50.toFixed(2);
+      document.getElementById('eqZoneDesc').textContent = gold.isDiscount ? 'Price in Discount (Good for BUY)' : 'Price in Premium (Good for SELL)';
+      document.getElementById('obSummaryVal').textContent = `D ${gold.demandHigh.toFixed(1)} • S ${gold.supplyLow.toFixed(1)}`;
+      document.getElementById('spikeGuardVal').textContent = gold.hasExtremeSpike ? 'SPIKE ALERT' : 'CLEAN';
+      document.getElementById('spikeGuardSub').textContent = gold.hasExtremeSpike ? 'Wide candle wick—wait pullback' : 'Normal candle speed';
 
       document.getElementById('passCountVal').textContent = `${stats.passCount} Pass`;
       document.getElementById('failCountVal').textContent = `${stats.failCount} Fail`;
@@ -1227,7 +1294,7 @@
       ctx.fillStyle = '#060911';
       ctx.fillRect(0, 0, w, h);
 
-      const pinnedPrices = [];
+      const pinnedPrices = [gold.eq50];
       pinned.forEach(s => {
         if (s.tp1) pinnedPrices.push(+s.tp1);
         if (s.tp2) pinnedPrices.push(+s.tp2);
@@ -1259,6 +1326,21 @@
 
       const chartLeft = 10;
       const chartW = w - rightW - chartLeft;
+
+      // Draw 50% Equilibrium line
+      const eqY = toY(gold.eq50);
+      ctx.save();
+      ctx.strokeStyle = 'rgba(34, 211, 238, 0.45)';
+      ctx.lineWidth = 1;
+      ctx.setLineDash([2, 4]);
+      ctx.beginPath();
+      ctx.moveTo(chartLeft, eqY);
+      ctx.lineTo(w - rightW, eqY);
+      ctx.stroke();
+      ctx.fillStyle = '#22d3ee';
+      ctx.font = '600 9px monospace';
+      ctx.fillText(`50% EQ ${gold.eq50.toFixed(1)}`, chartLeft + 4, eqY - 4);
+      ctx.restore();
 
       // Candles
       const step = chartW / gold.candles.length;
@@ -1465,10 +1547,18 @@
       fetchGoldLive();
     });
 
+    document.getElementById('aplusFilterBtn').addEventListener('click', e => {
+      aplusOnly = !aplusOnly;
+      e.target.textContent = aplusOnly ? '★ A+ Only: ON' : '★ A+ Only: OFF';
+      e.target.classList.toggle('active-filter', aplusOnly);
+      notify(aplusOnly ? 'Strict A+ confluence filter enabled' : 'Showing B-grade setups as well');
+      renderAll();
+    });
+
     document.getElementById('autoPinBtn').addEventListener('click', e => {
       autoPin = !autoPin;
       e.target.textContent = autoPin ? '📌 Auto-Pin: ON' : '📌 Auto-Pin: OFF';
-      notify(autoPin ? 'New signals will auto-pin on chart until deleted' : 'Auto-pin turned off (manual pin active)');
+      notify(autoPin ? 'New signals will auto-pin on chart until deleted' : 'Auto-pin turned off');
     });
 
     document.getElementById('soundBtn').addEventListener('click', e => {
@@ -1490,7 +1580,7 @@
 
     document.getElementById('refreshBtn').addEventListener('click', () => {
       fetchGoldLive();
-      notify('Gold SMC & TP/SL scan refreshed');
+      notify('Gold SMC & confluence scan refreshed');
     });
 
     document.getElementById('lockBuyBtn').addEventListener('click', () => {
