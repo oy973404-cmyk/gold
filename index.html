@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>XAU/USD Gold Pro Scanner — SMC, Order Blocks, Supply &amp; Demand</title>
+  <title>XAU/USD Gold Pro Scanner — Persistent TP/SL Levels &amp; Pass/Fail Tracker</title>
   <style>
     :root {
       --bg-base: #070b14;
@@ -270,8 +270,8 @@
       grid-template-columns: 1fr;
       gap: 16px;
     }
-    @media (min-width: 960px) {
-      .hero-signal-banner { grid-template-columns: 1.35fr 1fr; align-items: center; }
+    @media (min-width: 980px) {
+      .hero-signal-banner { grid-template-columns: 1.25fr 1.15fr; align-items: center; }
     }
 
     .signal-verdict-pill {
@@ -315,12 +315,23 @@
       grid-template-columns: repeat(2, 1fr);
       gap: 10px;
     }
+    @media (min-width: 600px) {
+      .levels-grid { grid-template-columns: repeat(3, 1fr); }
+    }
 
     .level-box {
       background: var(--bg-base);
       border: 1px solid var(--border-subtle);
       border-radius: 12px;
       padding: 10px 12px;
+    }
+    .level-box.tp-box {
+      border-color: rgba(16, 185, 129, 0.35);
+      background: rgba(16, 185, 129, 0.05);
+    }
+    .level-box.sl-box {
+      border-color: rgba(244, 63, 94, 0.35);
+      background: rgba(244, 63, 94, 0.05);
     }
     .level-label {
       font-size: 0.64rem;
@@ -412,7 +423,7 @@
 
     .canvas-box {
       width: 100%;
-      height: 360px;
+      height: 375px;
       border-radius: 12px;
       overflow: hidden;
       border: 1px solid var(--border-subtle);
@@ -440,13 +451,15 @@
       display: flex;
       flex-direction: column;
       gap: 9px;
+      max-height: 375px;
+      overflow-y: auto;
     }
 
     .zone-item {
       background: var(--bg-base);
       border: 1px solid var(--border-subtle);
       border-radius: 12px;
-      padding: 11px 12px;
+      padding: 10px 12px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -483,7 +496,7 @@
       border: 1px solid var(--border-strong);
       border-radius: 18px;
       width: 100%;
-      max-width: 720px;
+      max-width: 740px;
       max-height: 90vh;
       display: flex;
       flex-direction: column;
@@ -550,9 +563,9 @@
         <div>
           <div class="brand-title">
             Gold <span class="gold">SMC &amp; OB Scanner</span>
-            <span class="gold-tag">XAU/USD Dedicated</span>
+            <span class="gold-tag">Pinned TP/SL • Pass/Fail</span>
           </div>
-          <div class="brand-sub">Gold Market Behavior • BOS/CHoCH • Supply &amp; Demand Order Blocks • Pass/Fail Tracked</div>
+          <div class="brand-sub">Signals &amp; TP1/TP2/SL stay on chart until deleted • Track every Pass &amp; Fail</div>
         </div>
       </div>
 
@@ -571,6 +584,7 @@
           <button class="tf-btn" data-tf="1H">1H</button>
         </div>
 
+        <button class="btn-control" id="autoPinBtn">📌 Auto-Pin: ON</button>
         <button class="btn-control" id="soundBtn">🔔 Alerts: ON</button>
         <button class="btn-control" id="openLogsBtn">📒 Logs <span id="logsCount" class="text-gold">(0)</span></button>
         <button class="btn-control" id="toggleFeedBtn">
@@ -585,7 +599,7 @@
 
   <main class="container">
 
-    <!-- HERO BUY / SELL SIGNAL CARD -->
+    <!-- HERO BUY / SELL SIGNAL CARD WITH TP1, TP2 & SL -->
     <section class="hero-signal-banner" id="heroBanner">
       <div>
         <div style="display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-bottom:8px;">
@@ -602,30 +616,40 @@
           <button class="btn-control" id="lockBuyBtn" style="background:var(--emerald-bg); border-color:var(--emerald-border); color:var(--emerald-bright);">🔒 Lock BUY</button>
           <button class="btn-control" id="lockSellBtn" style="background:var(--rose-bg); border-color:var(--rose-border); color:var(--rose-bright);">🔒 Lock SELL</button>
           <button class="btn-control" id="unlockBtn">🔓 Auto / Unlock</button>
-          <button class="btn-control" id="saveSignalBtn" style="background:var(--gold-bg); border-color:var(--gold-border); color:var(--gold-bright);">+ Log Gold Signal</button>
+          <button class="btn-control" id="saveSignalBtn" style="background:var(--gold-bg); border-color:var(--gold-border); color:var(--gold-bright);">📌 Pin &amp; Log Signal</button>
         </div>
       </div>
 
       <div class="levels-grid">
-        <div class="level-box">
-          <div class="level-label">Demand OB (Buy Zone)</div>
-          <div class="level-val text-green" id="demandRangeVal">2648.00 – 2653.50</div>
-          <div class="level-sub" id="demandStatusVal">Buyer reaction zone</div>
+        <div class="level-box tp-box">
+          <div class="level-label">Take Profit 1 (TP1)</div>
+          <div class="level-val text-green" id="tp1Val">2658.40</div>
+          <div class="level-sub" id="tp1Sub">FVG / Quick scalp target</div>
+        </div>
+        <div class="level-box tp-box">
+          <div class="level-label">Take Profit 2 (TP2)</div>
+          <div class="level-val text-green" id="tp2Val">2666.00</div>
+          <div class="level-sub" id="tp2Sub">Supply OB / Main target</div>
+        </div>
+        <div class="level-box sl-box">
+          <div class="level-label">Stop Loss (SL)</div>
+          <div class="level-val text-red" id="slLevelVal">2645.80</div>
+          <div class="level-sub" id="slReasonVal">Invalidation level</div>
         </div>
         <div class="level-box">
-          <div class="level-label">Supply OB (Sell Zone)</div>
+          <div class="level-label">Demand OB</div>
+          <div class="level-val text-cyan" id="demandRangeVal">2648.00 – 2653.50</div>
+          <div class="level-sub">Buyer reaction zone</div>
+        </div>
+        <div class="level-box">
+          <div class="level-label">Supply OB</div>
           <div class="level-val text-red" id="supplyRangeVal">2666.00 – 2672.50</div>
-          <div class="level-sub" id="supplyStatusVal">Seller / profit-take zone</div>
+          <div class="level-sub">Seller rejection zone</div>
         </div>
         <div class="level-box">
-          <div class="level-label">Fair Value Gap (FVG)</div>
+          <div class="level-label">Fair Value Gap</div>
           <div class="level-val text-purple" id="fvgRangeVal">2655.20 – 2658.40</div>
-          <div class="level-sub" id="fvgStatusVal">Imbalance / draw on liquidity</div>
-        </div>
-        <div class="level-box">
-          <div class="level-label">Gold Invalid / SL Zone</div>
-          <div class="level-val text-gold" id="slLevelVal">2644.50</div>
-          <div class="level-sub" id="slReasonVal">Beyond structural OB</div>
+          <div class="level-sub">Imbalance zone</div>
         </div>
       </div>
     </section>
@@ -638,7 +662,7 @@
           <span class="badge badge-buy" id="winRateBadge">WIN 0%</span>
         </div>
         <div class="kpi-num text-green" id="passCountVal">0 Pass</div>
-        <div class="kpi-desc" id="passDescVal">Click to view &amp; mark Pass/Fail in Logs</div>
+        <div class="kpi-desc" id="passDescVal">Out of 0 closed trades • Tap to manage</div>
       </div>
 
       <div class="kpi-card" id="failKpiCard">
@@ -675,15 +699,15 @@
       </div>
     </section>
 
-    <!-- CHART + SMC ZONES & BEHAVIOR BREAKDOWN -->
+    <!-- CHART + PERSISTENT PINNED SIGNALS & PASS/FAIL CONTROLS -->
     <section class="workspace-grid">
       <div class="panel">
         <div class="panel-head">
           <div>
-            <strong style="font-size:0.9rem;">XAU/USD Gold — Order Blocks, Supply/Demand &amp; FVG Chart</strong>
-            <div style="font-size:0.71rem; color:var(--text-secondary);">Green = Demand OB • Red = Supply OB • Purple = FVG • Hollow bar = running candle</div>
+            <strong style="font-size:0.9rem;">XAU/USD Gold — Persistent TP1 / TP2 / SL Levels on Chart</strong>
+            <div style="font-size:0.71rem; color:var(--text-secondary);">Pinned TP1, TP2 &amp; SL stay on chart until you delete them • Compare price against each signal</div>
           </div>
-          <span class="badge badge-gold mono" id="chartTfLabel">1M • LIVE</span>
+          <span class="badge badge-gold mono" id="pinnedCountBadge">0 PINNED</span>
         </div>
         <div class="canvas-box" id="chartBox">
           <canvas id="goldCanvas"></canvas>
@@ -692,18 +716,18 @@
 
       <div class="panel">
         <div class="panel-head">
-          <strong style="font-size:0.9rem;">Gold Behavior &amp; SMC Breakdown</strong>
+          <strong style="font-size:0.9rem;">Pinned Signals — Mark Pass / Fail or Delete</strong>
           <span class="badge badge-neutral mono" id="sessionLabel">LONDON / NY</span>
         </div>
 
-        <div class="zone-list" id="smcBreakdownList"></div>
+        <div class="zone-list" id="pinnedSignalsList"></div>
       </div>
     </section>
 
   </main>
 
   <footer>
-    XAU/USD Gold SMC &amp; Order Block Scanner • Market Behavior, Supply/Demand Zones, FVG &amp; Pass/Fail Trade Tracking.
+    XAU/USD Gold SMC &amp; Order Block Scanner • Persistent TP1 / TP2 / SL Levels &amp; Pass/Fail Trade History.
   </footer>
 
   <!-- LOGS MODAL -->
@@ -711,11 +735,11 @@
     <div class="modal-dialog">
       <div class="modal-header">
         <div>
-          <strong>📒 Gold Signals — Pass / Fail History</strong>
+          <strong>📒 Gold Signals — TP/SL &amp; Pass/Fail History</strong>
           <div class="mono text-muted" style="font-size:0.7rem;" id="logsSummarySub">Pass: 0 | Fail: 0 | Win Rate: 0%</div>
         </div>
         <div style="display:flex; gap:8px;">
-          <button class="btn-control" id="clearLogsBtn" style="color:var(--rose-bright); border-color:var(--rose-border);">Clear</button>
+          <button class="btn-control" id="clearLogsBtn" style="color:var(--rose-bright); border-color:var(--rose-border);">Clear All</button>
           <button class="btn-control" id="closeLogsBtn">✕</button>
         </div>
       </div>
@@ -754,17 +778,20 @@
     const DEFAULT_KEY = 'e66040682f0f4e12b44a1bb637f0615d';
     const TD_TF = { '1M': '1min', '5M': '5min', '15M': '15min', '1H': '1h' };
     const DEFAULT_HISTORY = [
-      { tf: '1M', side: 'BUY', price: '2649.80', sl: '2646.00', structure: 'BOS BULL', result: 'PASS', time: '09:42 AM' },
-      { tf: '5M', side: 'SELL', price: '2662.40', sl: '2666.50', structure: 'BOS BEAR', result: 'PASS', time: '11:15 AM' },
-      { tf: '1M', side: 'BUY', price: '2653.10', sl: '2650.20', structure: 'CHoCH BULL', result: 'FAIL', time: '01:28 PM' }
+      { id: 101, tf: '1M', side: 'BUY', price: '2649.80', tp1: '2653.50', tp2: '2658.40', sl: '2646.00', structure: 'BOS BULL', result: 'PASS', pinned: true, time: '09:42 AM' },
+      { id: 102, tf: '5M', side: 'SELL', price: '2662.40', tp1: '2658.20', tp2: '2653.50', sl: '2666.50', structure: 'BOS BEAR', result: 'PASS', pinned: true, time: '11:15 AM' },
+      { id: 103, tf: '1M', side: 'BUY', price: '2653.10', tp1: '2656.80', tp2: '2660.50', sl: '2650.20', structure: 'CHoCH BULL', result: 'FAIL', pinned: true, time: '01:28 PM' }
     ];
 
     let apiKey = localStorage.getItem('ob_fx_td_key') || DEFAULT_KEY;
     let useLiveApi = Boolean(apiKey);
     let activeTf = '1M';
     let isLive = true;
+    let autoPin = true;
     let soundOn = true;
     let lockedSide = null;
+    let lastAutoSide = null;
+
     let savedLogs = JSON.parse(localStorage.getItem('xau_smc_logs') || 'null');
     if (!Array.isArray(savedLogs)) {
       savedLogs = DEFAULT_HISTORY;
@@ -794,12 +821,54 @@
       candles: []
     };
 
+    function persistLogs() {
+      localStorage.setItem('xau_smc_logs', JSON.stringify(savedLogs));
+    }
+
     function getPassFailStats() {
       const passCount = savedLogs.filter(x => x.result === 'PASS').length;
       const failCount = savedLogs.filter(x => x.result === 'FAIL').length;
       const closedCount = passCount + failCount;
       const winRate = closedCount > 0 ? Math.round((passCount / closedCount) * 100) : 0;
       return { passCount, failCount, closedCount, winRate };
+    }
+
+    function getPinnedSignals() {
+      return savedLogs.filter(x => x.pinned !== false);
+    }
+
+    function pinCurrentSignal(reasonPrefix = '') {
+      const sig = evaluateGoldSignal();
+      if (sig.side === 'WAIT' && !reasonPrefix) return;
+
+      const entryStr = gold.price.toFixed(2);
+      const tp1Str = sig.tp1.toFixed(2);
+      const tp2Str = sig.tp2.toFixed(2);
+      const slStr = sig.sl.toFixed(2);
+
+      // Avoid duplicate identical pin right at top
+      const top = savedLogs[0];
+      if (top && top.side === sig.side && top.tp1 === tp1Str && top.sl === slStr && top.pinned !== false) {
+        return;
+      }
+
+      savedLogs.unshift({
+        id: Date.now() + Math.floor(Math.random() * 1000),
+        tf: activeTf,
+        side: sig.side,
+        price: entryStr,
+        tp1: tp1Str,
+        tp2: tp2Str,
+        sl: slStr,
+        structure: gold.structure,
+        result: 'OPEN',
+        pinned: true,
+        time: new Date().toLocaleTimeString('en-IN')
+      });
+      persistLogs();
+      if (reasonPrefix) {
+        notify(`${reasonPrefix} ${sig.side} pinned • TP1 ${tp1Str} • TP2 ${tp2Str} • SL ${slStr}`, true);
+      }
     }
 
     function seedGoldCandles(basePrice = gold.price) {
@@ -870,72 +939,116 @@
       const p = gold.price;
       const nearDemand = p <= gold.demandHigh + 2.2;
       const nearSupply = p >= gold.supplyLow - 2.2;
+      const stepUnit = Math.max(2.2, +(gold.atrPts * 0.22).toFixed(2));
+
+      const makeBuyTargets = () => {
+        const sl = +Math.min(gold.demandLow - 1.8, p - stepUnit).toFixed(2);
+        const tp1Candidate = gold.fvgHigh > p + 0.8 ? gold.fvgHigh : +(p + stepUnit * 1.15).toFixed(2);
+        const tp1 = +tp1Candidate.toFixed(2);
+        const tp2Candidate = gold.supplyLow > tp1 + 1.2 ? gold.supplyLow : +(tp1 + stepUnit * 1.35).toFixed(2);
+        const tp2 = +tp2Candidate.toFixed(2);
+        return { sl, tp1, tp2 };
+      };
+
+      const makeSellTargets = () => {
+        const sl = +Math.max(gold.supplyHigh + 1.8, p + stepUnit).toFixed(2);
+        const tp1Candidate = gold.fvgLow < p - 0.8 ? gold.fvgLow : +(p - stepUnit * 1.15).toFixed(2);
+        const tp1 = +tp1Candidate.toFixed(2);
+        const tp2Candidate = gold.demandHigh < tp1 - 1.2 ? gold.demandHigh : +(tp1 - stepUnit * 1.35).toFixed(2);
+        const tp2 = +tp2Candidate.toFixed(2);
+        return { sl, tp1, tp2 };
+      };
 
       if (lockedSide === 'BUY') {
+        const t = makeBuyTargets();
         return {
           side: 'BUY',
           locked: true,
           pillText: '🔒 LOCKED GOLD BUY (CALL)',
           pillClass: 'sig-buy',
           headline: 'Manual/Locked BUY Signal — Demand & Bullish Structure',
-          reason: `Signal locked on BUY at ${p.toFixed(2)}. Watch Demand (${gold.demandLow.toFixed(2)}–${gold.demandHigh.toFixed(2)}) and FVG draw.`,
-          sl: +(gold.demandLow - 2.2).toFixed(2),
+          reason: `Locked BUY at ${p.toFixed(2)} • SL ${t.sl.toFixed(2)} • TP1 ${t.tp1.toFixed(2)} • TP2 ${t.tp2.toFixed(2)}.`,
+          sl: t.sl,
+          tp1: t.tp1,
+          tp2: t.tp2,
           slNote: 'Below Demand OB invalidation',
+          tp1Note: 'First target / FVG zone',
+          tp2Note: 'Supply OB / extended target',
           confidence: Math.min(95, Math.max(72, gold.buyPct + 14))
         };
       }
 
       if (lockedSide === 'SELL') {
+        const t = makeSellTargets();
         return {
           side: 'SELL',
           locked: true,
           pillText: '🔒 LOCKED GOLD SELL (PUT)',
           pillClass: 'sig-sell',
           headline: 'Manual/Locked SELL Signal — Supply & Bearish Pressure',
-          reason: `Signal locked on SELL at ${p.toFixed(2)}. Watch Supply (${gold.supplyLow.toFixed(2)}–${gold.supplyHigh.toFixed(2)}) and downside flow.`,
-          sl: +(gold.supplyHigh + 2.2).toFixed(2),
+          reason: `Locked SELL at ${p.toFixed(2)} • SL ${t.sl.toFixed(2)} • TP1 ${t.tp1.toFixed(2)} • TP2 ${t.tp2.toFixed(2)}.`,
+          sl: t.sl,
+          tp1: t.tp1,
+          tp2: t.tp2,
           slNote: 'Above Supply OB invalidation',
+          tp1Note: 'First target / FVG zone',
+          tp2Note: 'Demand OB / extended target',
           confidence: Math.min(95, Math.max(72, (100 - gold.buyPct) + 14))
         };
       }
 
       if (gold.buyPct >= 58 && (nearDemand || gold.structure.includes('BULL'))) {
+        const t = makeBuyTargets();
         return {
           side: 'BUY',
           locked: false,
           pillText: '🟢 GOLD BUY SIGNAL',
           pillClass: 'sig-buy',
           headline: 'Bullish SMC Setup — Demand OB & Upside Continuation',
-          reason: `Buyers hold ${gold.buyPct}% flow with ${gold.structure}. Demand OB sits at ${gold.demandLow.toFixed(2)}–${gold.demandHigh.toFixed(2)}.`,
-          sl: +(gold.demandLow - 2.0).toFixed(2),
+          reason: `Buyers hold ${gold.buyPct}% flow with ${gold.structure}. Targets: TP1 ${t.tp1.toFixed(2)}, TP2 ${t.tp2.toFixed(2)}, SL ${t.sl.toFixed(2)}.`,
+          sl: t.sl,
+          tp1: t.tp1,
+          tp2: t.tp2,
           slNote: 'Below Demand OB zone',
+          tp1Note: 'FVG / first push target',
+          tp2Note: 'Supply OB / main target',
           confidence: Math.min(94, gold.buyPct + 12)
         };
       }
 
       if (gold.buyPct <= 42 && (nearSupply || gold.structure.includes('BEAR'))) {
+        const t = makeSellTargets();
         return {
           side: 'SELL',
           locked: false,
           pillText: '🔴 GOLD SELL SIGNAL',
           pillClass: 'sig-sell',
           headline: 'Bearish SMC Setup — Supply OB & Downside Rejection',
-          reason: `Sellers hold ${100 - gold.buyPct}% flow with ${gold.structure}. Supply OB sits at ${gold.supplyLow.toFixed(2)}–${gold.supplyHigh.toFixed(2)}.`,
-          sl: +(gold.supplyHigh + 2.0).toFixed(2),
+          reason: `Sellers hold ${100 - gold.buyPct}% flow with ${gold.structure}. Targets: TP1 ${t.tp1.toFixed(2)}, TP2 ${t.tp2.toFixed(2)}, SL ${t.sl.toFixed(2)}.`,
+          sl: t.sl,
+          tp1: t.tp1,
+          tp2: t.tp2,
           slNote: 'Above Supply OB zone',
+          tp1Note: 'FVG / first drop target',
+          tp2Note: 'Demand OB / main target',
           confidence: Math.min(94, (100 - gold.buyPct) + 12)
         };
       }
 
+      const neutralTargets = gold.buyPct >= 50 ? makeBuyTargets() : makeSellTargets();
       return {
         side: 'WAIT',
         locked: false,
         pillText: '🟡 GOLD WAIT / ZONE SCAN',
         pillClass: 'sig-wait',
         headline: 'Price Between Demand & Supply — Wait for OB/FVG Reaction',
-        reason: `Gold is at ${p.toFixed(2)} between Demand (${gold.demandHigh.toFixed(2)}) and Supply (${gold.supplyLow.toFixed(2)}). Lock BUY/SELL or wait for zone touch.`,
-        sl: +(gold.buyPct >= 50 ? gold.demandLow - 2.0 : gold.supplyHigh + 2.0).toFixed(2),
+        reason: `Gold is at ${p.toFixed(2)}. Reference plan: SL ${neutralTargets.sl.toFixed(2)}, TP1 ${neutralTargets.tp1.toFixed(2)}, TP2 ${neutralTargets.tp2.toFixed(2)}.`,
+        sl: neutralTargets.sl,
+        tp1: neutralTargets.tp1,
+        tp2: neutralTargets.tp2,
         slNote: 'Structure invalidation level',
+        tp1Note: 'Reference TP1 level',
+        tp2Note: 'Reference TP2 level',
         confidence: 58
       };
     }
@@ -990,10 +1103,59 @@
       document.getElementById('sessionLabel').textContent = label;
     }
 
+    function renderPinnedPanel() {
+      const pinned = getPinnedSignals();
+      document.getElementById('pinnedCountBadge').textContent = `${pinned.length} PINNED ON CHART`;
+
+      const listEl = document.getElementById('pinnedSignalsList');
+      if (pinned.length === 0) {
+        listEl.innerHTML = '<div class="text-muted" style="padding:18px; text-align:center; font-size:0.78rem;">No pinned signals on chart. Click <strong>📌 Pin &amp; Log Signal</strong> or <strong>Lock BUY/SELL</strong> to keep TP1, TP2 &amp; SL visible until deleted.</div>';
+        return;
+      }
+
+      listEl.innerHTML = pinned.map((x, i) => {
+        const resBadge = x.result === 'PASS'
+          ? '<span class="badge badge-buy">✓ PASS</span>'
+          : (x.result === 'FAIL'
+            ? '<span class="badge badge-sell">✕ FAIL</span>'
+            : '<span class="badge badge-gold">ACTIVE</span>');
+
+        return `
+          <div class="zone-item">
+            <div>
+              <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
+                <span class="badge badge-neutral mono">#${i + 1}</span>
+                <span class="badge ${x.side === 'BUY' ? 'badge-buy' : (x.side === 'SELL' ? 'badge-sell' : 'badge-gold')}">${x.side}</span>
+                ${resBadge}
+                <span class="text-muted mono" style="font-size:0.68rem;">${x.tf} • ${x.time}</span>
+              </div>
+              <div class="mono" style="font-size:0.71rem; margin-top:4px; color:var(--text-secondary);">
+                Entry <strong>${x.price}</strong> • <span class="text-green">TP1 ${x.tp1}</span> • <span class="text-cyan">TP2 ${x.tp2}</span> • <span class="text-red">SL ${x.sl}</span>
+              </div>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:4px; flex-shrink:0;">
+              <div style="display:flex; gap:4px;">
+                <button class="btn-control" style="padding:3px 7px; font-size:0.66rem; border-color:var(--emerald-border); color:var(--emerald-bright);" onclick="markTradeResultById(${x.id}, 'PASS')">Pass</button>
+                <button class="btn-control" style="padding:3px 7px; font-size:0.66rem; border-color:var(--rose-border); color:var(--rose-bright);" onclick="markTradeResultById(${x.id}, 'FAIL')">Fail</button>
+              </div>
+              <button class="btn-control" style="padding:3px 7px; font-size:0.66rem; justify-content:center;" onclick="deleteTradeLogById(${x.id})">🗑 Delete</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
     function renderAll() {
       const sig = evaluateGoldSignal();
       const sellPct = 100 - gold.buyPct;
       const stats = getPassFailStats();
+
+      if (autoPin && sig.side !== 'WAIT' && sig.side !== lastAutoSide) {
+        lastAutoSide = sig.side;
+        pinCurrentSignal('Auto Signal');
+      } else if (sig.side === 'WAIT') {
+        lastAutoSide = null;
+      }
 
       const pill = document.getElementById('heroSignalPill');
       pill.textContent = sig.pillText;
@@ -1004,11 +1166,16 @@
       document.getElementById('heroHeadline').textContent = sig.headline;
       document.getElementById('heroReason').textContent = sig.reason;
 
+      document.getElementById('tp1Val').textContent = sig.tp1.toFixed(2);
+      document.getElementById('tp1Sub').textContent = sig.tp1Note;
+      document.getElementById('tp2Val').textContent = sig.tp2.toFixed(2);
+      document.getElementById('tp2Sub').textContent = sig.tp2Note;
+      document.getElementById('slLevelVal').textContent = sig.sl.toFixed(2);
+      document.getElementById('slReasonVal').textContent = sig.slNote;
+
       document.getElementById('demandRangeVal').textContent = `${gold.demandLow.toFixed(2)} – ${gold.demandHigh.toFixed(2)}`;
       document.getElementById('supplyRangeVal').textContent = `${gold.supplyLow.toFixed(2)} – ${gold.supplyHigh.toFixed(2)}`;
       document.getElementById('fvgRangeVal').textContent = `${gold.fvgLow.toFixed(2)} – ${gold.fvgHigh.toFixed(2)}`;
-      document.getElementById('slLevelVal').textContent = sig.sl.toFixed(2);
-      document.getElementById('slReasonVal').textContent = sig.slNote;
 
       document.getElementById('passCountVal').textContent = `${stats.passCount} Pass`;
       document.getElementById('failCountVal').textContent = `${stats.failCount} Fail`;
@@ -1026,46 +1193,9 @@
       document.getElementById('buyBar').style.width = `${gold.buyPct}%`;
       document.getElementById('sellBar').style.width = `${sellPct}%`;
 
-      document.getElementById('chartTfLabel').textContent = `${activeTf} • ${useLiveApi && apiKey ? 'LIVE TD' : 'GOLD SIM'}`;
       document.getElementById('logsCount').textContent = `(${savedLogs.length})`;
 
-      const rows = [
-        {
-          title: 'Demand Order Block',
-          sub: 'Institutional buy orders & pullback floor',
-          tag: `${gold.demandLow.toFixed(2)}–${gold.demandHigh.toFixed(2)}`,
-          cls: 'badge-buy'
-        },
-        {
-          title: 'Supply Order Block',
-          sub: 'Institutional sell orders & rejection ceiling',
-          tag: `${gold.supplyLow.toFixed(2)}–${gold.supplyHigh.toFixed(2)}`,
-          cls: 'badge-sell'
-        },
-        {
-          title: 'Fair Value Gap (FVG)',
-          sub: '3-candle imbalance zone that often retests',
-          tag: `${gold.fvgLow.toFixed(2)}–${gold.fvgHigh.toFixed(2)}`,
-          cls: 'badge-purple'
-        },
-        {
-          title: 'SMC Structure & Liquidity',
-          sub: 'BOS / CHoCH + Stop-hunt behavior on Gold',
-          tag: `${gold.structure} • ${gold.sweep}`,
-          cls: 'badge-gold'
-        }
-      ];
-
-      document.getElementById('smcBreakdownList').innerHTML = rows.map(r => `
-        <div class="zone-item">
-          <div>
-            <div style="font-size:0.8rem; font-weight:700;">${r.title}</div>
-            <div style="font-size:0.7rem; color:var(--text-secondary);">${r.sub}</div>
-          </div>
-          <span class="badge ${r.cls} mono">${r.tag}</span>
-        </div>
-      `).join('');
-
+      renderPinnedPanel();
       scheduleDraw();
     }
 
@@ -1079,6 +1209,7 @@
       const canvas = document.getElementById('goldCanvas');
       if (!box || !canvas || gold.candles.length === 0) return;
 
+      const pinned = getPinnedSignals().slice(0, 6);
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const w = Math.max(280, box.clientWidth);
       const h = Math.max(220, box.clientHeight);
@@ -1096,19 +1227,24 @@
       ctx.fillStyle = '#060911';
       ctx.fillRect(0, 0, w, h);
 
+      const pinnedPrices = [];
+      pinned.forEach(s => {
+        if (s.tp1) pinnedPrices.push(+s.tp1);
+        if (s.tp2) pinnedPrices.push(+s.tp2);
+        if (s.sl) pinnedPrices.push(+s.sl);
+      });
+
       const prices = [
         ...gold.candles.map(c => c.high),
         ...gold.candles.map(c => c.low),
-        gold.demandLow,
-        gold.supplyHigh,
-        gold.fvgHigh
+        ...pinnedPrices
       ];
-      const maxP = Math.max(...prices) + 1.2;
-      const minP = Math.min(...prices) - 1.2;
+      const maxP = Math.max(...prices) + 1.4;
+      const minP = Math.min(...prices) - 1.4;
       const span = Math.max(1, maxP - minP);
       const padY = 24;
       const plotH = h - padY * 2;
-      const rightW = 74;
+      const rightW = 84;
       const toY = v => padY + ((maxP - v) / span) * plotH;
 
       ctx.strokeStyle = 'rgba(30, 41, 59, 0.55)';
@@ -1124,38 +1260,7 @@
       const chartLeft = 10;
       const chartW = w - rightW - chartLeft;
 
-      const supTop = toY(gold.supplyHigh);
-      const supH = Math.max(10, toY(gold.supplyLow) - supTop);
-      ctx.fillStyle = 'rgba(244, 63, 94, 0.16)';
-      ctx.fillRect(chartLeft, supTop, chartW, supH);
-      ctx.strokeStyle = 'rgba(244, 63, 94, 0.65)';
-      ctx.strokeRect(chartLeft, supTop, chartW, supH);
-      ctx.fillStyle = '#fb7185';
-      ctx.font = '700 10px sans-serif';
-      ctx.fillText('SUPPLY OB', chartLeft + 6, supTop + 12);
-
-      const demTop = toY(gold.demandHigh);
-      const demH = Math.max(10, toY(gold.demandLow) - demTop);
-      ctx.fillStyle = 'rgba(16, 185, 129, 0.16)';
-      ctx.fillRect(chartLeft, demTop, chartW, demH);
-      ctx.strokeStyle = 'rgba(16, 185, 129, 0.65)';
-      ctx.strokeRect(chartLeft, demTop, chartW, demH);
-      ctx.fillStyle = '#34d399';
-      ctx.fillText('DEMAND OB', chartLeft + 6, demTop + 12);
-
-      if (gold.hasFvg) {
-        const fvgTop = toY(Math.max(gold.fvgLow, gold.fvgHigh));
-        const fvgH = Math.max(8, Math.abs(toY(gold.fvgLow) - toY(gold.fvgHigh)));
-        ctx.fillStyle = 'rgba(168, 85, 247, 0.15)';
-        ctx.fillRect(chartLeft, fvgTop, chartW, fvgH);
-        ctx.strokeStyle = 'rgba(192, 132, 252, 0.55)';
-        ctx.setLineDash([4, 3]);
-        ctx.strokeRect(chartLeft, fvgTop, chartW, fvgH);
-        ctx.setLineDash([]);
-        ctx.fillStyle = '#c084fc';
-        ctx.fillText('FVG', chartLeft + chartW - 28, fvgTop + 11);
-      }
-
+      // Candles
       const step = chartW / gold.candles.length;
       const bodyW = Math.max(5, step * 0.58);
       gold.candles.forEach((c, idx) => {
@@ -1182,12 +1287,45 @@
         }
       });
 
+      // Draw ALL pinned signals' TP1, TP2 & SL lines persistently until deleted
+      pinned.forEach((s, idx) => {
+        const tagPrefix = `#${idx + 1}${s.result === 'PASS' ? '✓' : (s.result === 'FAIL' ? '✕' : '')}`;
+
+        const drawLevel = (valStr, role, strokeCol, fillCol, textCol, dash) => {
+          const val = parseFloat(valStr);
+          if (Number.isNaN(val)) return;
+          const y = toY(val);
+          ctx.save();
+          ctx.strokeStyle = strokeCol;
+          ctx.lineWidth = idx === 0 ? 1.35 : 0.95;
+          ctx.globalAlpha = idx === 0 ? 0.95 : 0.65;
+          ctx.setLineDash(dash);
+          ctx.beginPath();
+          ctx.moveTo(chartLeft, y);
+          ctx.lineTo(w - rightW, y);
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          ctx.fillStyle = fillCol;
+          ctx.fillRect(w - rightW + 2, y - 8, 80, 16);
+          ctx.fillStyle = textCol;
+          ctx.font = '700 9px monospace';
+          ctx.fillText(`${tagPrefix} ${role} ${val.toFixed(1)}`, w - rightW + 4, y + 3);
+          ctx.restore();
+        };
+
+        drawLevel(s.tp1, 'TP1', '#34d399', 'rgba(16, 185, 129, 0.88)', '#052e16', [5, 3]);
+        drawLevel(s.tp2, 'TP2', '#22d3ee', 'rgba(6, 182, 212, 0.88)', '#042f2e', [8, 4]);
+        drawLevel(s.sl, 'SL', '#fb7185', 'rgba(244, 63, 94, 0.88)', '#ffffff', [3, 3]);
+      });
+
+      // Live price badge
       const py = toY(gold.price);
       ctx.fillStyle = '#eab308';
-      ctx.fillRect(w - rightW + 3, py - 9, 68, 18);
+      ctx.fillRect(w - rightW + 2, py - 9, 80, 18);
       ctx.fillStyle = '#070b14';
       ctx.font = '800 10px monospace';
-      ctx.fillText(gold.price.toFixed(2), w - rightW + 7, py + 3);
+      ctx.fillText(gold.price.toFixed(2), w - rightW + 10, py + 3);
 
       ctx.restore();
     }
@@ -1262,7 +1400,7 @@
       const body = document.getElementById('logsBody');
 
       if (savedLogs.length === 0) {
-        body.innerHTML = '<div class="text-muted" style="padding:18px; text-align:center;">No Gold trades logged yet. Click <strong>+ Log Gold Signal</strong> to start tracking Pass/Fail.</div>';
+        body.innerHTML = '<div class="text-muted" style="padding:18px; text-align:center;">No Gold trades logged yet.</div>';
         return;
       }
 
@@ -1277,37 +1415,45 @@
           <div class="zone-item">
             <div>
               <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
-                <strong>XAU/USD</strong>
+                <strong>#${idx + 1} XAU/USD</strong>
                 <span class="badge badge-neutral">${x.tf}</span>
                 <span class="badge ${x.side === 'BUY' ? 'badge-buy' : (x.side === 'SELL' ? 'badge-sell' : 'badge-gold')}">${x.side}</span>
                 ${resBadge}
               </div>
-              <div class="mono text-muted" style="font-size:0.72rem; margin-top:4px;">Entry: ${x.price} • SL: ${x.sl} • ${x.structure} • ${x.time}</div>
+              <div class="mono text-muted" style="font-size:0.71rem; margin-top:4px;">
+                Entry: ${x.price} • <span class="text-green">TP1: ${x.tp1 || '-'}</span> • <span class="text-cyan">TP2: ${x.tp2 || '-'}</span> • <span class="text-red">SL: ${x.sl}</span> • ${x.time}
+              </div>
             </div>
             <div style="display:flex; flex-wrap:wrap; gap:5px;">
-              <button class="btn-control" style="padding:4px 8px; font-size:0.68rem; border-color:var(--emerald-border); color:var(--emerald-bright);" onclick="markTradeResult(${idx}, 'PASS')">Pass</button>
-              <button class="btn-control" style="padding:4px 8px; font-size:0.68rem; border-color:var(--rose-border); color:var(--rose-bright);" onclick="markTradeResult(${idx}, 'FAIL')">Fail</button>
-              <button class="btn-control" style="padding:4px 8px; font-size:0.68rem;" onclick="deleteTradeLog(${idx})">Del</button>
+              <button class="btn-control" style="padding:4px 8px; font-size:0.68rem; border-color:var(--emerald-border); color:var(--emerald-bright);" onclick="markTradeResultById(${x.id}, 'PASS')">Pass</button>
+              <button class="btn-control" style="padding:4px 8px; font-size:0.68rem; border-color:var(--rose-border); color:var(--rose-bright);" onclick="markTradeResultById(${x.id}, 'FAIL')">Fail</button>
+              <button class="btn-control" style="padding:4px 8px; font-size:0.68rem;" onclick="deleteTradeLogById(${x.id})">Delete</button>
             </div>
           </div>
         `;
       }).join('');
     }
 
-    window.markTradeResult = function(idx, status) {
-      if (!savedLogs[idx]) return;
-      savedLogs[idx].result = status;
-      localStorage.setItem('xau_smc_logs', JSON.stringify(savedLogs));
-      notify(`Trade #${idx + 1} marked as ${status}`);
+    window.markTradeResultById = function(id, status) {
+      const item = savedLogs.find(x => x.id === id);
+      if (!item) return;
+      item.result = status;
+      persistLogs();
+      notify(`Signal marked as ${status}`);
       renderAll();
-      renderLogsModal();
+      if (document.getElementById('logsModal').classList.contains('open')) {
+        renderLogsModal();
+      }
     };
 
-    window.deleteTradeLog = function(idx) {
-      savedLogs.splice(idx, 1);
-      localStorage.setItem('xau_smc_logs', JSON.stringify(savedLogs));
+    window.deleteTradeLogById = function(id) {
+      savedLogs = savedLogs.filter(x => x.id !== id);
+      persistLogs();
+      notify('Signal deleted from chart & history');
       renderAll();
-      renderLogsModal();
+      if (document.getElementById('logsModal').classList.contains('open')) {
+        renderLogsModal();
+      }
     };
 
     document.getElementById('tfGroup').addEventListener('click', e => {
@@ -1317,6 +1463,12 @@
       btn.classList.add('active');
       activeTf = btn.dataset.tf;
       fetchGoldLive();
+    });
+
+    document.getElementById('autoPinBtn').addEventListener('click', e => {
+      autoPin = !autoPin;
+      e.target.textContent = autoPin ? '📌 Auto-Pin: ON' : '📌 Auto-Pin: OFF';
+      notify(autoPin ? 'New signals will auto-pin on chart until deleted' : 'Auto-pin turned off (manual pin active)');
     });
 
     document.getElementById('soundBtn').addEventListener('click', e => {
@@ -1338,42 +1490,32 @@
 
     document.getElementById('refreshBtn').addEventListener('click', () => {
       fetchGoldLive();
-      notify('Gold SMC & Order Block scan refreshed');
+      notify('Gold SMC & TP/SL scan refreshed');
     });
 
     document.getElementById('lockBuyBtn').addEventListener('click', () => {
       lockedSide = 'BUY';
       gold.buyPct = Math.max(gold.buyPct, 65);
-      notify('Gold BUY signal locked!', true);
+      pinCurrentSignal('Locked');
       renderAll();
     });
 
     document.getElementById('lockSellBtn').addEventListener('click', () => {
       lockedSide = 'SELL';
       gold.buyPct = Math.min(gold.buyPct, 35);
-      notify('Gold SELL signal locked!', true);
+      pinCurrentSignal('Locked');
       renderAll();
     });
 
     document.getElementById('unlockBtn').addEventListener('click', () => {
       lockedSide = null;
+      lastAutoSide = null;
       notify('Gold signal unlocked (Auto SMC mode)');
       renderAll();
     });
 
     document.getElementById('saveSignalBtn').addEventListener('click', () => {
-      const sig = evaluateGoldSignal();
-      savedLogs.unshift({
-        tf: activeTf,
-        side: sig.side,
-        price: gold.price.toFixed(2),
-        sl: sig.sl.toFixed(2),
-        structure: gold.structure,
-        result: 'OPEN',
-        time: new Date().toLocaleTimeString('en-IN')
-      });
-      localStorage.setItem('xau_smc_logs', JSON.stringify(savedLogs));
-      notify(`Logged Gold ${sig.side} at ${gold.price.toFixed(2)} (Mark Pass/Fail in Logs)`);
+      pinCurrentSignal('Pinned');
       renderAll();
     });
 
@@ -1388,7 +1530,7 @@
     document.getElementById('closeLogsBtn').addEventListener('click', () => logsModal.classList.remove('open'));
     document.getElementById('clearLogsBtn').addEventListener('click', () => {
       savedLogs = [];
-      localStorage.setItem('xau_smc_logs', '[]');
+      persistLogs();
       renderAll();
       renderLogsModal();
     });
