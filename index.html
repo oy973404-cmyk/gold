@@ -584,6 +584,7 @@
     }
     .radio-stack input[type="radio"] { width: 20px; height: 20px; accent-color: #6d4327; cursor: pointer; }
 
+    /* ===== TIMER WITH PROGRESS RING (Feature 7) ===== */
     .timer-container { width: 100%; max-width: 420px; text-align: center; padding: 10px; }
     .timer-instruction {
       font-size: 20px;
@@ -593,7 +594,77 @@
       margin-bottom: 25px;
     }
     .timer-title { font-size: 26px; color: #4a3525; margin-bottom: 15px; font-weight: normal; }
-    .timer-clock { font-size: 64px; font-weight: bold; color: #2b180a; margin: 15px 0 35px 0; letter-spacing: 2px; }
+    .timer-ring-wrapper {
+      position: relative;
+      width: 200px;
+      height: 200px;
+      margin: 15px auto 25px auto;
+    }
+    .timer-ring-svg {
+      transform: rotate(-90deg);
+      width: 200px;
+      height: 200px;
+    }
+    .timer-ring-bg {
+      fill: none;
+      stroke: #e0c9b0;
+      stroke-width: 12;
+    }
+    .timer-ring-progress {
+      fill: none;
+      stroke: #d97706;
+      stroke-width: 12;
+      stroke-linecap: round;
+      stroke-dasharray: 565.48;
+      stroke-dashoffset: 0;
+      transition: stroke-dashoffset 1s linear;
+    }
+    .timer-ring-text {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 42px;
+      font-weight: bold;
+      color: #2b180a;
+      letter-spacing: 2px;
+    }
+    .timer-ring-label {
+      position: absolute;
+      bottom: 50px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 11px;
+      font-weight: bold;
+      color: #6d4327;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+    .timer-bar-wrapper {
+      width: 100%;
+      max-width: 320px;
+      margin: 0 auto 25px auto;
+    }
+    .timer-bar-bg {
+      width: 100%;
+      height: 10px;
+      background: #e0c9b0;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .timer-bar-fill {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, #d97706, #f59e0b);
+      border-radius: 10px;
+      transition: width 1s linear;
+    }
+    .timer-bar-text {
+      font-size: 12px;
+      font-weight: bold;
+      color: #6d4327;
+      margin-top: 6px;
+    }
 
     footer {
       background-color: #e4ccb6;
@@ -1224,6 +1295,47 @@
       70% { transform: scale(1.2); }
       100% { transform: scale(1); opacity: 1; }
     }
+
+    /* ===== WHATSAPP AUTO-REPLY INFO BOX (Feature 18) ===== */
+    .wa-autoreply-box {
+      width: 90%;
+      max-width: 440px;
+      margin: 10px auto;
+      background: #e8f5e9;
+      border: 2px solid #25D366;
+      border-radius: 14px;
+      padding: 14px 12px;
+      box-shadow: 0 4px 12px rgba(37, 211, 102, 0.15);
+    }
+    .wa-autoreply-title {
+      font-size: 15px;
+      font-weight: bold;
+      color: #075e54;
+      text-align: center;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .wa-autoreply-text {
+      font-size: 12px;
+      color: #1a3a2e;
+      line-height: 1.5;
+      font-weight: 600;
+      text-align: center;
+    }
+    .wa-autoreply-preview {
+      background: #dcf8c6;
+      border-radius: 10px 10px 10px 2px;
+      padding: 8px 12px;
+      margin-top: 8px;
+      font-size: 12px;
+      color: #1a1a1a;
+      line-height: 1.4;
+      text-align: left;
+      border: 1px solid #b8e6c8;
+    }
   </style>
 </head>
 <body>
@@ -1622,6 +1734,19 @@
         </ul>
       </div>
 
+      <!-- ===== WHATSAPP AUTO-REPLY INFO BOX (Feature 18) ===== -->
+      <div class="wa-autoreply-box">
+        <div class="wa-autoreply-title">💬 WhatsApp Auto-Reply / ऑटो-रिप्लाई</div>
+        <div class="wa-autoreply-text">
+          जब भी आप WhatsApp पर मैसेज करेंगे, हमारा ऑटो-रिप्लाई तुरंत जवाब देगा!
+        </div>
+        <div class="wa-autoreply-preview">
+          <strong>Admin ✅</strong><br>
+          नमस्ते! आपका संदेश प्राप्त हुआ। हम 2 मिनट में जवाब देंगे। 🙏<br>
+          <span style="font-size: 10px; color: #667781;">— Auto-Reply —</span>
+        </div>
+      </div>
+
       <a href="https://wa.me/919301225673?text=Hello%20Admin%2C%20mujhe%20Rojgaar%20Panel%20Chart%20ke%20baare%20mein%20jaankari%20chahiye." target="_blank" rel="noopener" class="btn btn-whatsapp">💬 WhatsApp: 9301225673</a>
 
       <div class="nav-action-row">
@@ -1749,12 +1874,29 @@
     </div>
   </div>
 
+  <!-- ===== TIMER WITH PROGRESS RING (Feature 7) ===== -->
   <div id="page-timer" class="page">
     <div class="yellow-container">
       <div class="timer-container">
         <div class="timer-instruction">After Verification is Complete Click On Submit Button</div>
         <div class="timer-title">Please wait for verification</div>
-        <div class="timer-clock" id="countdown-clock">02:00</div>
+
+        <div class="timer-ring-wrapper">
+          <svg class="timer-ring-svg" viewBox="0 0 200 200">
+            <circle class="timer-ring-bg" cx="100" cy="100" r="90"></circle>
+            <circle class="timer-ring-progress" id="timerRingProgress" cx="100" cy="100" r="90"></circle>
+          </svg>
+          <div class="timer-ring-text" id="countdown-clock">02:00</div>
+          <div class="timer-ring-label">Verification</div>
+        </div>
+
+        <div class="timer-bar-wrapper">
+          <div class="timer-bar-bg">
+            <div class="timer-bar-fill" id="timerBarFill"></div>
+          </div>
+          <div class="timer-bar-text" id="timerBarText">100% — 120 seconds left</div>
+        </div>
+
         <button type="button" class="btn btn-green" onclick="finishTimerSubmission()">Submit</button>
       </div>
     </div>
@@ -1889,7 +2031,6 @@
         null;
     }
 
-    // ===== SLOW VOICE — Sentence-by-Sentence with Pause =====
     function speakHindiFemale(spokenText) {
       if (!("speechSynthesis" in window)) return;
       try {
@@ -2215,18 +2356,45 @@
     function submitPaymentInfo(e) {
       e.preventDefault();
       navigateTo('page-timer');
+      startTimerWithRing();
+    }
+
+    function startTimerWithRing() {
       let totalSeconds = 120;
+      const totalInitial = 120;
       const clockDisplay = document.getElementById("countdown-clock");
+      const ringProgress = document.getElementById("timerRingProgress");
+      const barFill = document.getElementById("timerBarFill");
+      const barText = document.getElementById("timerBarText");
+
+      const circumference = 2 * Math.PI * 90;
+
       if (countdownInterval) clearInterval(countdownInterval);
-      countdownInterval = setInterval(() => {
-        totalSeconds--;
+
+      function updateTimerUI() {
         const mins = Math.floor(totalSeconds / 60);
         const secs = totalSeconds % 60;
         clockDisplay.textContent = `${mins < 10 ? '0' : ''}${mins}:${secs < 10 ? '0' : ''}${secs}`;
+
+        const pct = totalSeconds / totalInitial;
+        const offset = circumference * (1 - pct);
+        ringProgress.style.strokeDashoffset = offset;
+
+        const pctDisplay = Math.round(pct * 100);
+        barFill.style.width = pctDisplay + "%";
+        barText.textContent = `${pctDisplay}% — ${totalSeconds} seconds left`;
+
         if (totalSeconds <= 0) {
           clearInterval(countdownInterval);
           navigateTo('page-success');
         }
+      }
+
+      updateTimerUI();
+
+      countdownInterval = setInterval(() => {
+        totalSeconds--;
+        updateTimerUI();
       }, 1000);
     }
 
