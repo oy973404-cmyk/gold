@@ -1264,12 +1264,8 @@
         } else if (char === ',' && !inQuotes) {
           currentRow.push(currentVal.trim());
           currentVal = "";
-        } else if ((char === '
-' || (char === '
-' && nextChar === '
-')) && !inQuotes) {
-          if (char === '
-') i++;
+        } else if ((char === '\n' || (char === '\r' && nextChar === '\n')) && !inQuotes) {
+          if (char === '\r') i++;
           currentRow.push(currentVal.trim());
           rows.push(currentRow);
           currentRow = [];
