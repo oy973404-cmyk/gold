@@ -51,7 +51,6 @@
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
     body { background-color: #f3e5d8; padding-bottom: 70px; transition: background-color 0.3s, color 0.3s; }
 
-    /* Scroll Progress Bar */
     .scroll-progress-bar {
       position: fixed;
       top: 0;
@@ -63,10 +62,7 @@
       transition: width 0.1s linear;
     }
 
-    /* Dark Mode */
-    body.dark-mode {
-      background-color: #1a120b;
-    }
+    body.dark-mode { background-color: #1a120b; }
     body.dark-mode .yellow-container { background-color: #241a12; }
     body.dark-mode .description { color: #d4b89a; }
     body.dark-mode .description b { color: #f0c78a; }
@@ -91,11 +87,15 @@
     body.dark-mode .happy-customers-section,
     body.dark-mode .how-it-works-section,
     body.dark-mode .plan-comparison-section,
-    body.dark-mode .faq-section { background: #3a2818; border-color: #6d4327; }
+    body.dark-mode .faq-section,
+    body.dark-mode .why-choose-section,
+    body.dark-mode .terms-section { background: #3a2818; border-color: #6d4327; }
     body.dark-mode .happy-section-title,
     body.dark-mode .how-title,
     body.dark-mode .plan-comp-title,
-    body.dark-mode .faq-title { color: #e0a96d; }
+    body.dark-mode .faq-title,
+    body.dark-mode .why-choose-title,
+    body.dark-mode .terms-title { color: #e0a96d; }
     body.dark-mode .review-card { background: #2b1e14; border-color: #5a3d28; }
     body.dark-mode .review-user-name { color: #f0d4b0; }
     body.dark-mode .review-text { color: #d4b89a; }
@@ -117,8 +117,9 @@
     body.dark-mode .trust-stat-item { background: #2b1e14; border-color: #5a3d28; }
     body.dark-mode .trust-stat-number { color: #e0a96d; }
     body.dark-mode .trust-stat-label { color: #b89a7a; }
+    body.dark-mode .why-item { color: #d4b89a; border-bottom-color: #5a3d28; }
+    body.dark-mode .terms-list { color: #d4b89a; }
 
-    /* Dark Mode Toggle Button */
     .dark-mode-toggle {
       position: fixed;
       top: 42px;
@@ -164,7 +165,6 @@
     .hindi-ticker-bar:hover .ticker-track { animation-play-state: paused; }
     @keyframes tickerScroll { 0% { transform: translateX(0%); } 100% { transform: translateX(-100%); } }
 
-    /* Limited Time Offer Banner */
     .limited-offer-banner {
       background: linear-gradient(90deg, #d90429, #ff4d4d, #d90429);
       color: #fff;
@@ -228,7 +228,6 @@
     }
     .description b { color: #5c2e12; font-weight: bold; }
 
-    /* Trust Badges Row */
     .trust-badges-row {
       display: flex;
       justify-content: center;
@@ -252,7 +251,6 @@
       box-shadow: 0 2px 5px rgba(74, 40, 16, 0.08);
     }
 
-    /* Why Choose Us */
     .why-choose-section {
       width: 90%;
       max-width: 440px;
@@ -716,7 +714,6 @@
       font-size: 14px;
     }
 
-    /* Floating WhatsApp with pulse + online status */
     .floating-wa {
       position: fixed;
       bottom: 70px;
@@ -748,7 +745,6 @@
       50% { box-shadow: 0 3px 10px rgba(0,0,0,0.25), 0 0 0 10px rgba(37, 211, 102, 0); }
     }
 
-    /* Floating Back to Top */
     .floating-top {
       position: fixed;
       bottom: 70px;
@@ -769,7 +765,6 @@
     }
     .floating-top.show { display: flex; }
 
-    /* Sticky Bottom CTA Bar */
     .sticky-cta-bar {
       position: fixed;
       bottom: 0;
@@ -830,7 +825,6 @@
     .page { display: none; }
     .page.active { display: block; }
 
-    /* ===== HAPPY CUSTOMERS ===== */
     .happy-customers-section {
       width: 90%;
       max-width: 440px;
@@ -1029,7 +1023,6 @@
     .trust-stat-number { font-size: 17px; font-weight: bold; color: #5c2e12; }
     .trust-stat-label { font-size: 10px; color: #7a5a3e; font-weight: 600; margin-top: 2px; }
 
-    /* ===== HOW IT WORKS ===== */
     .how-it-works-section {
       width: 90%;
       max-width: 440px;
@@ -1075,7 +1068,6 @@
     }
     .how-step-text { font-size: 11px; font-weight: bold; color: #3a2415; line-height: 1.3; }
 
-    /* ===== PLAN COMPARISON ===== */
     .plan-comparison-section {
       width: 90%;
       max-width: 440px;
@@ -1133,7 +1125,6 @@
     .plan-check { color: #00a800; font-weight: bold; font-size: 14px; }
     .plan-cross { color: #cc0000; font-size: 13px; }
 
-    /* ===== PAYMENT LOGOS ===== */
     .payment-logos-row {
       display: flex;
       justify-content: center;
@@ -1155,7 +1146,6 @@
       box-shadow: 0 1px 4px rgba(0,0,0,0.08);
     }
 
-    /* ===== REFER & EARN ===== */
     .refer-earn-banner {
       width: 90%;
       max-width: 440px;
@@ -1179,7 +1169,6 @@
       font-weight: 600;
     }
 
-    /* ===== FAQ ===== */
     .faq-section {
       width: 90%;
       max-width: 440px;
@@ -1230,7 +1219,6 @@
     }
     .faq-item.open .faq-answer { display: block; }
 
-    /* ===== TERMS & REFUND ===== */
     .terms-section {
       width: 90%;
       max-width: 440px;
@@ -1257,7 +1245,6 @@
     }
     .terms-list li { margin-bottom: 5px; }
 
-    /* Form validation error */
     .form-error {
       color: #cc0000;
       font-size: 12px;
@@ -1267,7 +1254,6 @@
     }
     .form-error.show { display: block; }
 
-    /* Need Help Popup */
     .help-popup {
       position: fixed;
       bottom: 130px;
@@ -1306,7 +1292,6 @@
       font-weight: bold;
     }
 
-    /* Payment Success Animation */
     .success-check-anim {
       display: inline-block;
       animation: successPop 0.6s ease;
@@ -1320,10 +1305,7 @@
 </head>
 <body>
 
-  <!-- Scroll Progress Bar -->
   <div class="scroll-progress-bar" id="scrollProgressBar"></div>
-
-  <!-- Dark Mode Toggle -->
   <button class="dark-mode-toggle" id="darkModeToggle" onclick="toggleDarkMode()">🌙</button>
 
   <div class="hindi-ticker-bar">
@@ -1335,7 +1317,6 @@
     </div>
   </div>
 
-  <!-- Limited Time Offer Banner -->
   <div class="limited-offer-banner">
     ⏰ आज का ऑफर: 30 दिन का प्लान ₹1,900 (₹500 बचाएं!) — खत्म होने में
     <span class="offer-timer" id="offerTimer">02:00:00</span>
@@ -1354,7 +1335,6 @@
       People get more from Game with a <b>ROJGAAR PANEL CHART</b>. Most of the numbering games today offer a variety of platform that exceptionally well known, but without a doubt one of the most successful game is <b>ROJGAAR PANEL CHART</b>.
     </div>
 
-    <!-- Trust Badges -->
     <div class="trust-badges-row">
       <div class="trust-badge">✅ 100% Secure Payment</div>
       <div class="trust-badge">🔒 SSL Encrypted</div>
@@ -1401,7 +1381,12 @@
         </table>
       </div>
 
-      <!-- Why Choose Us -->
+      <!-- Access to Panel Chart — AB CHART KE JUST NEECHE -->
+      <div class="access-account-box">
+        <div class="access-box-title">ACCESS TO PANEL CHART</div>
+        <button class="btn-create-account" onclick="navigateTo('page-remove-lock')">Create Account / खाता बनायें 👤</button>
+      </div>
+
       <div class="why-choose-section">
         <div class="why-choose-title">💎 Why Choose Us / हमें क्यों चुनें</div>
         <div class="why-item"><span class="why-icon">✅</span> 56,000+ Happy Customers</div>
@@ -1411,7 +1396,6 @@
         <div class="why-item"><span class="why-icon">🔒</span> 100% Secure Payment</div>
       </div>
 
-      <!-- How It Works -->
       <div class="how-it-works-section">
         <div class="how-title">🚀 How It Works / कैसे काम करता है</div>
         <div class="how-steps">
@@ -1433,7 +1417,6 @@
         </div>
       </div>
 
-      <!-- Plan Comparison -->
       <div class="plan-comparison-section">
         <div class="plan-comp-title">📊 Plans Comparison / प्लान तुलना</div>
         <table class="plan-table">
@@ -1480,15 +1463,9 @@
         </table>
       </div>
 
-      <!-- Refer & Earn -->
       <div class="refer-earn-banner">
         <div class="refer-title">🎁 Refer & Earn / दोस्त को रेफर करें</div>
         <div class="refer-sub">दोस्त को रेफर करें और ₹200 कमाएं! WhatsApp पर पूछें</div>
-      </div>
-
-      <div class="access-account-box">
-        <div class="access-box-title">ACCESS TO PANEL CHART</div>
-        <button class="btn-create-account" onclick="navigateTo('page-remove-lock')">Create Account / खाता बनायें 👤</button>
       </div>
 
       <div class="registered-accounts-box">
@@ -1497,7 +1474,6 @@
         <div class="reg-sub">लाइव जुड़े सदस्य • Active Verified Accounts</div>
       </div>
 
-      <!-- ===== HAPPY CUSTOMERS ===== -->
       <div class="happy-customers-section" id="happy-customers-section">
         <div class="happy-customer-badge">✅ 100% VERIFIED CUSTOMERS</div>
         <div class="happy-section-title">😊 Happy Customers</div>
@@ -1668,9 +1644,7 @@
 
         <button class="view-more-reviews-btn" onclick="alert('और भी reviews जल्द ही आ रहे हैं! WhatsApp पर संपर्क करें: 9301225673')">📖 View More Reviews</button>
       </div>
-      <!-- ===== END HAPPY CUSTOMERS ===== -->
 
-      <!-- FAQ Section -->
       <div class="faq-section">
         <div class="faq-title">❓ Frequently Asked Questions</div>
 
@@ -1715,7 +1689,6 @@
         </div>
       </div>
 
-      <!-- Terms & Refund Policy -->
       <div class="terms-section">
         <div class="terms-title">📜 Terms & Refund Policy</div>
         <ul class="terms-list">
@@ -1880,7 +1853,6 @@
     </div>
   </div>
 
-  <!-- Need Help Popup -->
   <div class="help-popup" id="helpPopup">
     <span class="help-popup-close" onclick="closeHelpPopup()">✕</span>
     <div class="help-popup-title">👋 क्या आपको मदद चाहिए?</div>
@@ -1893,15 +1865,12 @@
     <div id="live-toast-msg">जो गेम रोजगार पैनल चार्ट पर निकलता है वही अगले दिन कल्याण में गिरता है • अपना सब्सक्रिप्शन प्लान चुनें और सेवा का आनंद लें</div>
   </div>
 
-  <!-- Floating Back to Top -->
   <button class="floating-top" id="floatingTop" onclick="scrollToTop()">⬆</button>
 
-  <!-- Floating WhatsApp with pulse + online -->
   <a href="https://wa.me/919301225673?text=Hello%20Admin%2C%20mujhe%20Rojgaar%20Panel%20Chart%20ke%20baare%20mein%20baat%20karni%20hai." target="_blank" rel="noopener" class="floating-wa">
     <span class="online-dot"></span> 💬 WhatsApp
   </a>
 
-  <!-- Sticky Bottom CTA Bar -->
   <div class="sticky-cta-bar">
     <a href="https://wa.me/919301225673?text=Hello%20Admin%2C%20mujhe%20Rojgaar%20Panel%20Chart%20ke%20baare%20mein%20jaankari%20chahiye." target="_blank" rel="noopener" class="sticky-wa">💬 WhatsApp</a>
     <button class="sticky-create" onclick="navigateTo('page-remove-lock')">👤 Create Account</button>
@@ -1921,7 +1890,6 @@
   </footer>
 
   <script>
-    // ===== Scroll Progress Bar =====
     window.addEventListener("scroll", () => {
       const bar = document.getElementById("scrollProgressBar");
       const scrollTop = window.scrollY;
@@ -1933,7 +1901,6 @@
       else topBtn.classList.remove("show");
     });
 
-    // ===== Dark Mode =====
     function toggleDarkMode() {
       document.body.classList.toggle("dark-mode");
       const isDark = document.body.classList.contains("dark-mode");
@@ -1947,10 +1914,9 @@
       }
     })();
 
-    // ===== Limited Offer Countdown =====
     (function initOfferTimer() {
       const el = document.getElementById("offerTimer");
-      let total = 2 * 60 * 60; // 2 hours
+      let total = 2 * 60 * 60;
       setInterval(() => {
         total--;
         if (total < 0) total = 2 * 60 * 60;
@@ -1961,7 +1927,6 @@
       }, 1000);
     })();
 
-    // ===== Need Help Popup =====
     function closeHelpPopup() {
       document.getElementById("helpPopup").classList.remove("show");
       localStorage.setItem("rojgaarHelpShown", "1");
@@ -1973,7 +1938,6 @@
       }, 12000);
     })();
 
-    // ===== Form Auto-Save =====
     function saveFormDraft() {
       const name = document.getElementById("rlName").value;
       const phone = document.getElementById("rlPhone").value;
@@ -1987,7 +1951,6 @@
       if (phone) document.getElementById("rlPhone").value = phone;
     })();
 
-    // ===== Registered Counter =====
     function initRegisteredCounter() {
       const counterEl = document.getElementById("reg-account-counter");
       if (!counterEl) return;
@@ -2004,7 +1967,6 @@
       }, 4500);
     }
 
-    // ===== Voice =====
     let selectedFemaleVoice = null;
     function loadFemaleVoice() {
       if (!("speechSynthesis" in window)) return;
@@ -2037,7 +1999,6 @@
       window.speechSynthesis.onvoiceschanged = loadFemaleVoice;
     }
 
-    // ===== Live Notifications =====
     let notificationTimer = null;
     let toastHideTimer = null;
     const defaultIntervalMs = 8000;
@@ -2090,7 +2051,6 @@
       }, 2000);
     }
 
-    // ===== Google Sheet =====
     const SHEET_ID = "1z7pEP9CAcp5xozZR_hPVzsEBEYrzQ8gbYusHpfWYBxQ";
     const SHEET_NAME = "Sheet1";
 
