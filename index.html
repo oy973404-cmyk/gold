@@ -1265,9 +1265,11 @@
           currentRow.push(currentVal.trim());
           currentVal = "";
         } else if ((char === '
-' || (char === '' && nextChar === '
+' || (char === '
+' && nextChar === '
 ')) && !inQuotes) {
-          if (char === '') i++;
+          if (char === '
+') i++;
           currentRow.push(currentVal.trim());
           rows.push(currentRow);
           currentRow = [];
