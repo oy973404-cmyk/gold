@@ -49,7 +49,7 @@
 
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
-    body { background-color: #f3e5d8; padding-bottom: 70px; transition: background-color 0.3s, color 0.3s; }
+    body { background-color: #f3e5d8; padding-bottom: 70px; }
 
     .scroll-progress-bar {
       position: fixed;
@@ -60,83 +60,6 @@
       background: linear-gradient(90deg, #d97706, #f59e0b);
       z-index: 2000;
       transition: width 0.1s linear;
-    }
-
-    body.dark-mode { background-color: #1a120b; }
-    body.dark-mode .yellow-container { background-color: #241a12; }
-    body.dark-mode .description { color: #d4b89a; }
-    body.dark-mode .description b { color: #f0c78a; }
-    body.dark-mode header { background-color: #2b1e14; border-bottom-color: #4a3525; }
-    body.dark-mode .domain-title { color: #e0a96d; }
-    body.dark-mode footer { background-color: #2b1e14; border-top-color: #4a3525; }
-    body.dark-mode .footer-rights-box { background-color: #3a2818; border-color: #6d4327; color: #e0c9b0; }
-    body.dark-mode .footer-contact { color: #e0c9b0; }
-    body.dark-mode .chart-wrapper { background: #3a2818; border-color: #6d4327; }
-    body.dark-mode .chart-header { background: linear-gradient(135deg, #4a2e1a, #6d4327); }
-    body.dark-mode table { background: #2b1e14; }
-    body.dark-mode th, body.dark-mode td { border-color: #5a3d28; color: #d4b89a; }
-    body.dark-mode th.days-header { background-color: #4a3525; color: #f0d4b0; }
-    body.dark-mode .date-cell { background-color: #3a2818; color: #f0d4b0; }
-    body.dark-mode .blk .pana-left, body.dark-mode .blk .pana-right, body.dark-mode .blk .jodi-center { color: #f0d4b0; }
-    body.dark-mode .access-account-box { background: #3a2818; border-color: #6d4327; }
-    body.dark-mode .access-box-title { color: #e0a96d; }
-    body.dark-mode .registered-accounts-box { background: linear-gradient(135deg, #3a2818, #2b1e14); border-color: #6d4327; }
-    body.dark-mode .reg-label { color: #e0a96d; }
-    body.dark-mode .reg-count { color: #f0d4b0; }
-    body.dark-mode .reg-sub { color: #b89a7a; }
-    body.dark-mode .happy-customers-section,
-    body.dark-mode .how-it-works-section,
-    body.dark-mode .plan-comparison-section,
-    body.dark-mode .faq-section,
-    body.dark-mode .why-choose-section,
-    body.dark-mode .terms-section { background: #3a2818; border-color: #6d4327; }
-    body.dark-mode .happy-section-title,
-    body.dark-mode .how-title,
-    body.dark-mode .plan-comp-title,
-    body.dark-mode .faq-title,
-    body.dark-mode .why-choose-title,
-    body.dark-mode .terms-title { color: #e0a96d; }
-    body.dark-mode .review-card { background: #2b1e14; border-color: #5a3d28; }
-    body.dark-mode .review-user-name { color: #f0d4b0; }
-    body.dark-mode .review-text { color: #d4b89a; }
-    body.dark-mode .plan-table td { color: #d4b89a; }
-    body.dark-mode .plan-table td:first-child { color: #f0d4b0; }
-    body.dark-mode .faq-question { color: #f0d4b0; }
-    body.dark-mode .faq-answer { color: #d4b89a; }
-    body.dark-mode .form-group label { color: #f0d4b0; }
-    body.dark-mode .form-group input[type="text"],
-    body.dark-mode .form-group input[type="tel"] { background: #2b1e14; border-color: #5a3d28; color: #f0d4b0; }
-    body.dark-mode .timer-instruction { color: #e0a96d; }
-    body.dark-mode .timer-title { color: #d4b89a; }
-    body.dark-mode .timer-clock { color: #f0d4b0; }
-    body.dark-mode .charge-text-hi { color: #f0d4b0; }
-    body.dark-mode .charge-text-en { color: #d4b89a; }
-    body.dark-mode .charges-heading { color: #e0a96d; }
-    body.dark-mode .payment-info-heading { color: #e0a96d; }
-    body.dark-mode .trust-badge { background: #3a2818; border-color: #6d4327; color: #e0c9b0; }
-    body.dark-mode .trust-stat-item { background: #2b1e14; border-color: #5a3d28; }
-    body.dark-mode .trust-stat-number { color: #e0a96d; }
-    body.dark-mode .trust-stat-label { color: #b89a7a; }
-    body.dark-mode .why-item { color: #d4b89a; border-bottom-color: #5a3d28; }
-    body.dark-mode .terms-list { color: #d4b89a; }
-
-    .dark-mode-toggle {
-      position: fixed;
-      top: 42px;
-      right: 10px;
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      background: #6d4327;
-      color: #fffaf3;
-      border: 2px solid #cfa987;
-      font-size: 17px;
-      cursor: pointer;
-      z-index: 1500;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 3px 8px rgba(0,0,0,0.25);
     }
 
     .hindi-ticker-bar {
@@ -1306,7 +1229,6 @@
 <body>
 
   <div class="scroll-progress-bar" id="scrollProgressBar"></div>
-  <button class="dark-mode-toggle" id="darkModeToggle" onclick="toggleDarkMode()">🌙</button>
 
   <div class="hindi-ticker-bar">
     <span class="ticker-badge">🔴 लाइव</span>
@@ -1381,7 +1303,6 @@
         </table>
       </div>
 
-      <!-- Access to Panel Chart — AB CHART KE JUST NEECHE -->
       <div class="access-account-box">
         <div class="access-box-title">ACCESS TO PANEL CHART</div>
         <button class="btn-create-account" onclick="navigateTo('page-remove-lock')">Create Account / खाता बनायें 👤</button>
@@ -1901,19 +1822,6 @@
       else topBtn.classList.remove("show");
     });
 
-    function toggleDarkMode() {
-      document.body.classList.toggle("dark-mode");
-      const isDark = document.body.classList.contains("dark-mode");
-      document.getElementById("darkModeToggle").textContent = isDark ? "☀️" : "🌙";
-      localStorage.setItem("rojgaarDarkMode", isDark ? "1" : "0");
-    }
-    (function initDarkMode() {
-      if (localStorage.getItem("rojgaarDarkMode") === "1") {
-        document.body.classList.add("dark-mode");
-        document.getElementById("darkModeToggle").textContent = "☀️";
-      }
-    })();
-
     (function initOfferTimer() {
       const el = document.getElementById("offerTimer");
       let total = 2 * 60 * 60;
@@ -1980,20 +1888,47 @@
         voices.find(v => femaleKeywords.some(k => (v.name || "").toLowerCase().includes(k))) ||
         null;
     }
+
+    // ===== SLOW VOICE — Sentence-by-Sentence with Pause =====
     function speakHindiFemale(spokenText) {
       if (!("speechSynthesis" in window)) return;
       try {
         loadFemaleVoice();
         window.speechSynthesis.cancel();
-        const utter = new SpeechSynthesisUtterance(spokenText);
-        utter.lang = selectedFemaleVoice ? selectedFemaleVoice.lang : "hi-IN";
-        if (selectedFemaleVoice) utter.voice = selectedFemaleVoice;
-        utter.pitch = 1.25;
-        utter.rate = 0.96;
-        utter.volume = 1.0;
-        window.speechSynthesis.speak(utter);
-      } catch (err) { console.warn("Voice synthesis unavailable:", err); }
+
+        const parts = spokenText
+          .split(/[•।!?]|\.\s/)
+          .map(s => s.trim())
+          .filter(s => s.length > 0);
+
+        if (parts.length === 0) return;
+
+        let idx = 0;
+
+        function speakNext() {
+          if (idx >= parts.length) return;
+
+          const utter = new SpeechSynthesisUtterance(parts[idx]);
+          utter.lang = selectedFemaleVoice ? selectedFemaleVoice.lang : "hi-IN";
+          if (selectedFemaleVoice) utter.voice = selectedFemaleVoice;
+          utter.pitch = 1.25;
+          utter.rate = 0.78;
+          utter.volume = 1.0;
+
+          utter.onend = function () {
+            idx++;
+            setTimeout(speakNext, 600);
+          };
+
+          window.speechSynthesis.speak(utter);
+        }
+
+        speakNext();
+      } catch (err) {
+        console.warn("Voice synthesis unavailable:", err);
+      }
     }
+
     if ("speechSynthesis" in window) {
       loadFemaleVoice();
       window.speechSynthesis.onvoiceschanged = loadFemaleVoice;
