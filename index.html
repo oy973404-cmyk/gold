@@ -5,6 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ROJGAAR PANEL CHART</title>
 
+  <meta name="description" content="Rojgaar Panel Chart - India's most trusted panel chart with 56,000+ happy customers. 3/10/30 day plans available. Instant activation on WhatsApp.">
+  <meta property="og:title" content="ROJGAAR PANEL CHART">
+  <meta property="og:description" content="56,000+ happy customers • 4.9★ rating • 3/10/30 day plans • Instant WhatsApp support">
+  <meta property="og:image" content="https://rojgaarpanelchart.com/logo-192.png">
+  <meta property="og:url" content="https://rojgaarpanelchart.com/">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#6d4327">
+
   <link rel="icon" type="image/png" sizes="192x192" href="https://rojgaarpanelchart.com/logo-192.png">
   <link rel="icon" type="image/png" sizes="96x96" href="https://rojgaarpanelchart.com/logo.png">
   <link rel="icon" type="image/png" href="logo.png">
@@ -41,7 +49,94 @@
 
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
-    body { background-color: #f3e5d8; }
+    body { background-color: #f3e5d8; padding-bottom: 70px; transition: background-color 0.3s, color 0.3s; }
+
+    /* Scroll Progress Bar */
+    .scroll-progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, #d97706, #f59e0b);
+      z-index: 2000;
+      transition: width 0.1s linear;
+    }
+
+    /* Dark Mode */
+    body.dark-mode {
+      background-color: #1a120b;
+    }
+    body.dark-mode .yellow-container { background-color: #241a12; }
+    body.dark-mode .description { color: #d4b89a; }
+    body.dark-mode .description b { color: #f0c78a; }
+    body.dark-mode header { background-color: #2b1e14; border-bottom-color: #4a3525; }
+    body.dark-mode .domain-title { color: #e0a96d; }
+    body.dark-mode footer { background-color: #2b1e14; border-top-color: #4a3525; }
+    body.dark-mode .footer-rights-box { background-color: #3a2818; border-color: #6d4327; color: #e0c9b0; }
+    body.dark-mode .footer-contact { color: #e0c9b0; }
+    body.dark-mode .chart-wrapper { background: #3a2818; border-color: #6d4327; }
+    body.dark-mode .chart-header { background: linear-gradient(135deg, #4a2e1a, #6d4327); }
+    body.dark-mode table { background: #2b1e14; }
+    body.dark-mode th, body.dark-mode td { border-color: #5a3d28; color: #d4b89a; }
+    body.dark-mode th.days-header { background-color: #4a3525; color: #f0d4b0; }
+    body.dark-mode .date-cell { background-color: #3a2818; color: #f0d4b0; }
+    body.dark-mode .blk .pana-left, body.dark-mode .blk .pana-right, body.dark-mode .blk .jodi-center { color: #f0d4b0; }
+    body.dark-mode .access-account-box { background: #3a2818; border-color: #6d4327; }
+    body.dark-mode .access-box-title { color: #e0a96d; }
+    body.dark-mode .registered-accounts-box { background: linear-gradient(135deg, #3a2818, #2b1e14); border-color: #6d4327; }
+    body.dark-mode .reg-label { color: #e0a96d; }
+    body.dark-mode .reg-count { color: #f0d4b0; }
+    body.dark-mode .reg-sub { color: #b89a7a; }
+    body.dark-mode .happy-customers-section,
+    body.dark-mode .how-it-works-section,
+    body.dark-mode .plan-comparison-section,
+    body.dark-mode .faq-section { background: #3a2818; border-color: #6d4327; }
+    body.dark-mode .happy-section-title,
+    body.dark-mode .how-title,
+    body.dark-mode .plan-comp-title,
+    body.dark-mode .faq-title { color: #e0a96d; }
+    body.dark-mode .review-card { background: #2b1e14; border-color: #5a3d28; }
+    body.dark-mode .review-user-name { color: #f0d4b0; }
+    body.dark-mode .review-text { color: #d4b89a; }
+    body.dark-mode .plan-table td { color: #d4b89a; }
+    body.dark-mode .plan-table td:first-child { color: #f0d4b0; }
+    body.dark-mode .faq-question { color: #f0d4b0; }
+    body.dark-mode .faq-answer { color: #d4b89a; }
+    body.dark-mode .form-group label { color: #f0d4b0; }
+    body.dark-mode .form-group input[type="text"],
+    body.dark-mode .form-group input[type="tel"] { background: #2b1e14; border-color: #5a3d28; color: #f0d4b0; }
+    body.dark-mode .timer-instruction { color: #e0a96d; }
+    body.dark-mode .timer-title { color: #d4b89a; }
+    body.dark-mode .timer-clock { color: #f0d4b0; }
+    body.dark-mode .charge-text-hi { color: #f0d4b0; }
+    body.dark-mode .charge-text-en { color: #d4b89a; }
+    body.dark-mode .charges-heading { color: #e0a96d; }
+    body.dark-mode .payment-info-heading { color: #e0a96d; }
+    body.dark-mode .trust-badge { background: #3a2818; border-color: #6d4327; color: #e0c9b0; }
+    body.dark-mode .trust-stat-item { background: #2b1e14; border-color: #5a3d28; }
+    body.dark-mode .trust-stat-number { color: #e0a96d; }
+    body.dark-mode .trust-stat-label { color: #b89a7a; }
+
+    /* Dark Mode Toggle Button */
+    .dark-mode-toggle {
+      position: fixed;
+      top: 42px;
+      right: 10px;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: #6d4327;
+      color: #fffaf3;
+      border: 2px solid #cfa987;
+      font-size: 17px;
+      cursor: pointer;
+      z-index: 1500;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.25);
+    }
 
     .hindi-ticker-bar {
       background: linear-gradient(90deg, #3b1c0a, #6d4327, #3b1c0a);
@@ -68,6 +163,32 @@
     .ticker-track { display: inline-block; padding-left: 100%; animation: tickerScroll 26s linear infinite; }
     .hindi-ticker-bar:hover .ticker-track { animation-play-state: paused; }
     @keyframes tickerScroll { 0% { transform: translateX(0%); } 100% { transform: translateX(-100%); } }
+
+    /* Limited Time Offer Banner */
+    .limited-offer-banner {
+      background: linear-gradient(90deg, #d90429, #ff4d4d, #d90429);
+      color: #fff;
+      text-align: center;
+      padding: 8px 10px;
+      font-size: 12.5px;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      border-bottom: 2px solid #ffc107;
+    }
+    .offer-timer {
+      background: #fff;
+      color: #d90429;
+      padding: 2px 9px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      font-family: monospace;
+    }
 
     header {
       background-color: #e4ccb6;
@@ -106,6 +227,61 @@
       text-align: center;
     }
     .description b { color: #5c2e12; font-weight: bold; }
+
+    /* Trust Badges Row */
+    .trust-badges-row {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 8px 10px 2px 10px;
+      max-width: 460px;
+      margin: 0 auto;
+    }
+    .trust-badge {
+      background: #fffaf3;
+      border: 1px solid #cfa987;
+      border-radius: 20px;
+      padding: 5px 11px;
+      font-size: 10.5px;
+      font-weight: bold;
+      color: #5c2e12;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      box-shadow: 0 2px 5px rgba(74, 40, 16, 0.08);
+    }
+
+    /* Why Choose Us */
+    .why-choose-section {
+      width: 90%;
+      max-width: 440px;
+      margin: 10px auto;
+      background: #fffaf3;
+      border: 2px solid #9c6b43;
+      border-radius: 14px;
+      padding: 16px 12px;
+      box-shadow: 0 4px 12px rgba(74, 40, 16, 0.12);
+    }
+    .why-choose-title {
+      font-size: 18px;
+      font-weight: bold;
+      color: #5c2e12;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+    .why-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 4px;
+      border-bottom: 1px dashed #dfbe9f;
+      font-size: 13px;
+      font-weight: bold;
+      color: #3a2415;
+    }
+    .why-item:last-child { border-bottom: none; }
+    .why-item .why-icon { font-size: 18px; flex-shrink: 0; }
 
     .registered-accounts-box {
       width: 90%;
@@ -540,9 +716,10 @@
       font-size: 14px;
     }
 
+    /* Floating WhatsApp with pulse + online status */
     .floating-wa {
       position: fixed;
-      bottom: 14px;
+      bottom: 70px;
       right: 10px;
       background-color: #25D366;
       color: #ffffff;
@@ -556,12 +733,74 @@
       display: flex;
       align-items: center;
       gap: 5px;
+      animation: waPulse 1.6s infinite;
     }
+    .floating-wa .online-dot {
+      width: 9px;
+      height: 9px;
+      background: #7dff8b;
+      border-radius: 50%;
+      display: inline-block;
+      box-shadow: 0 0 6px #7dff8b;
+    }
+    @keyframes waPulse {
+      0%, 100% { box-shadow: 0 3px 10px rgba(0,0,0,0.25), 0 0 0 0 rgba(37, 211, 102, 0.6); }
+      50% { box-shadow: 0 3px 10px rgba(0,0,0,0.25), 0 0 0 10px rgba(37, 211, 102, 0); }
+    }
+
+    /* Floating Back to Top */
+    .floating-top {
+      position: fixed;
+      bottom: 70px;
+      left: 10px;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #6d4327;
+      color: #fffaf3;
+      border: 2px solid #cfa987;
+      font-size: 18px;
+      cursor: pointer;
+      z-index: 999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.25);
+    }
+    .floating-top.show { display: flex; }
+
+    /* Sticky Bottom CTA Bar */
+    .sticky-cta-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(90deg, #3b1c0a, #6d4327);
+      display: flex;
+      gap: 8px;
+      padding: 8px 10px;
+      z-index: 1000;
+      box-shadow: 0 -3px 12px rgba(0,0,0,0.25);
+    }
+    .sticky-cta-bar a,
+    .sticky-cta-bar button {
+      flex: 1;
+      text-align: center;
+      padding: 10px 8px;
+      border-radius: 10px;
+      font-weight: bold;
+      font-size: 13.5px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+    }
+    .sticky-wa { background: #25D366; color: #fff; }
+    .sticky-create { background: #00a800; color: #fff; }
 
     .live-toast {
       position: fixed;
-      bottom: 14px;
-      left: 10px;
+      bottom: 70px;
+      left: 60px;
       max-width: 245px;
       background: #2b180a;
       color: #fffaf3;
@@ -591,7 +830,7 @@
     .page { display: none; }
     .page.active { display: block; }
 
-    /* ===== HAPPY CUSTOMERS SECTION ===== */
+    /* ===== HAPPY CUSTOMERS ===== */
     .happy-customers-section {
       width: 90%;
       max-width: 440px;
@@ -641,6 +880,7 @@
       margin-bottom: 12px;
       text-align: left;
       box-shadow: 0 2px 6px rgba(74, 40, 16, 0.08);
+      position: relative;
     }
     .review-header { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
     .review-avatar {
@@ -657,11 +897,38 @@
       flex-shrink: 0;
     }
     .review-user-info { flex: 1; }
-    .review-user-name { font-weight: bold; font-size: 14px; color: #2b180a; }
+    .review-user-name { font-weight: bold; font-size: 14px; color: #2b180a; display: flex; align-items: center; gap: 5px; }
+    .verified-purchase-badge {
+      display: inline-block;
+      background: #00a800;
+      color: #fff;
+      font-size: 8.5px;
+      font-weight: bold;
+      padding: 2px 6px;
+      border-radius: 8px;
+      letter-spacing: 0.2px;
+    }
     .review-user-location { font-size: 11px; color: #7a5a3e; }
     .review-stars { color: #ffc107; font-size: 14px; letter-spacing: 1px; margin-bottom: 4px; }
     .review-text { font-size: 13px; color: #3a2415; line-height: 1.45; font-weight: 600; }
     .review-date { font-size: 10.5px; color: #9c7a5a; margin-top: 5px; text-align: right; }
+    .review-share-btn {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: #25D366;
+      color: #fff;
+      border: none;
+      border-radius: 14px;
+      padding: 3px 8px;
+      font-size: 9.5px;
+      font-weight: bold;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+    }
 
     .wa-screenshot-box {
       background: #e5ddd5;
@@ -761,9 +1028,303 @@
     }
     .trust-stat-number { font-size: 17px; font-weight: bold; color: #5c2e12; }
     .trust-stat-label { font-size: 10px; color: #7a5a3e; font-weight: 600; margin-top: 2px; }
+
+    /* ===== HOW IT WORKS ===== */
+    .how-it-works-section {
+      width: 90%;
+      max-width: 440px;
+      margin: 10px auto;
+      background: #fffaf3;
+      border: 2px solid #9c6b43;
+      border-radius: 14px;
+      padding: 16px 12px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(74, 40, 16, 0.12);
+    }
+    .how-title {
+      font-size: 18px;
+      font-weight: bold;
+      color: #5c2e12;
+      margin-bottom: 14px;
+    }
+    .how-steps {
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
+      align-items: flex-start;
+    }
+    .how-step {
+      flex: 1;
+      background: #f6e7d8;
+      border-radius: 10px;
+      padding: 10px 6px;
+      border: 1px solid #dfbe9f;
+    }
+    .how-step-icon { font-size: 24px; margin-bottom: 4px; }
+    .how-step-num {
+      display: inline-block;
+      background: #6d4327;
+      color: #fffaf3;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      font-size: 11px;
+      font-weight: bold;
+      line-height: 20px;
+      margin-bottom: 4px;
+    }
+    .how-step-text { font-size: 11px; font-weight: bold; color: #3a2415; line-height: 1.3; }
+
+    /* ===== PLAN COMPARISON ===== */
+    .plan-comparison-section {
+      width: 90%;
+      max-width: 440px;
+      margin: 10px auto;
+      background: #fffaf3;
+      border: 2px solid #9c6b43;
+      border-radius: 14px;
+      padding: 16px 10px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(74, 40, 16, 0.12);
+    }
+    .plan-comp-title {
+      font-size: 18px;
+      font-weight: bold;
+      color: #5c2e12;
+      margin-bottom: 12px;
+    }
+    .plan-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+    .plan-table th, .plan-table td {
+      border: 1px solid #cfa987;
+      padding: 8px 4px;
+      text-align: center;
+    }
+    .plan-table th {
+      background: #6d4327;
+      color: #fffaf3;
+      font-size: 12px;
+      font-weight: bold;
+    }
+    .plan-table td:first-child {
+      text-align: left;
+      font-weight: bold;
+      color: #3a2415;
+      font-size: 11.5px;
+    }
+    .plan-table .plan-price {
+      font-size: 16px;
+      font-weight: bold;
+      color: #5c2e12;
+    }
+    .plan-best {
+      background: #fde68a;
+      color: #5c2e12;
+      font-weight: bold;
+      font-size: 10px;
+      padding: 2px 6px;
+      border-radius: 8px;
+      display: inline-block;
+      margin-top: 2px;
+    }
+    .plan-check { color: #00a800; font-weight: bold; font-size: 14px; }
+    .plan-cross { color: #cc0000; font-size: 13px; }
+
+    /* ===== PAYMENT LOGOS ===== */
+    .payment-logos-row {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+    .payment-logo {
+      background: #fff;
+      border: 1px solid #cfa987;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 11px;
+      font-weight: bold;
+      color: #3a2415;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+    }
+
+    /* ===== REFER & EARN ===== */
+    .refer-earn-banner {
+      width: 90%;
+      max-width: 440px;
+      margin: 10px auto;
+      background: linear-gradient(135deg, #d97706, #b45309);
+      color: #fffaf3;
+      border-radius: 12px;
+      padding: 12px 14px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(180, 83, 9, 0.3);
+      border: 1.5px solid #fde68a;
+    }
+    .refer-earn-banner .refer-title {
+      font-size: 16px;
+      font-weight: bold;
+      margin-bottom: 4px;
+    }
+    .refer-earn-banner .refer-sub {
+      font-size: 12px;
+      opacity: 0.95;
+      font-weight: 600;
+    }
+
+    /* ===== FAQ ===== */
+    .faq-section {
+      width: 90%;
+      max-width: 440px;
+      margin: 10px auto;
+      background: #fffaf3;
+      border: 2px solid #9c6b43;
+      border-radius: 14px;
+      padding: 16px 12px;
+      box-shadow: 0 4px 12px rgba(74, 40, 16, 0.12);
+    }
+    .faq-title {
+      font-size: 18px;
+      font-weight: bold;
+      color: #5c2e12;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+    .faq-item {
+      border-bottom: 1px dashed #dfbe9f;
+      padding: 8px 0;
+    }
+    .faq-item:last-child { border-bottom: none; }
+    .faq-question {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 13px;
+      color: #3a2415;
+      padding: 4px 0;
+    }
+    .faq-question .faq-icon {
+      font-size: 16px;
+      color: #6d4327;
+      transition: transform 0.2s;
+      flex-shrink: 0;
+      margin-left: 8px;
+    }
+    .faq-item.open .faq-icon { transform: rotate(45deg); }
+    .faq-answer {
+      display: none;
+      font-size: 12px;
+      color: #5a3d28;
+      line-height: 1.5;
+      padding: 4px 0 6px 0;
+      font-weight: 600;
+    }
+    .faq-item.open .faq-answer { display: block; }
+
+    /* ===== TERMS & REFUND ===== */
+    .terms-section {
+      width: 90%;
+      max-width: 440px;
+      margin: 10px auto;
+      background: #fffaf3;
+      border: 2px solid #9c6b43;
+      border-radius: 14px;
+      padding: 16px 12px;
+      box-shadow: 0 4px 12px rgba(74, 40, 16, 0.12);
+    }
+    .terms-title {
+      font-size: 18px;
+      font-weight: bold;
+      color: #5c2e12;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+    .terms-list {
+      font-size: 12px;
+      color: #3a2415;
+      line-height: 1.55;
+      font-weight: 600;
+      padding-left: 18px;
+    }
+    .terms-list li { margin-bottom: 5px; }
+
+    /* Form validation error */
+    .form-error {
+      color: #cc0000;
+      font-size: 12px;
+      font-weight: bold;
+      margin-top: 4px;
+      display: none;
+    }
+    .form-error.show { display: block; }
+
+    /* Need Help Popup */
+    .help-popup {
+      position: fixed;
+      bottom: 130px;
+      right: 10px;
+      background: #fffaf3;
+      border: 2px solid #9c6b43;
+      border-radius: 14px;
+      padding: 12px 14px;
+      max-width: 230px;
+      box-shadow: 0 5px 16px rgba(0,0,0,0.3);
+      z-index: 1200;
+      display: none;
+      text-align: center;
+    }
+    .help-popup.show { display: block; animation: popIn 0.3s ease; }
+    @keyframes popIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+    .help-popup-title { font-size: 14px; font-weight: bold; color: #5c2e12; margin-bottom: 6px; }
+    .help-popup-text { font-size: 12px; color: #4a3525; margin-bottom: 10px; font-weight: 600; }
+    .help-popup-btn {
+      background: #25D366;
+      color: #fff;
+      font-weight: bold;
+      font-size: 12.5px;
+      padding: 7px 14px;
+      border-radius: 10px;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .help-popup-close {
+      position: absolute;
+      top: 4px;
+      right: 8px;
+      font-size: 15px;
+      color: #9c6b43;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    /* Payment Success Animation */
+    .success-check-anim {
+      display: inline-block;
+      animation: successPop 0.6s ease;
+    }
+    @keyframes successPop {
+      0% { transform: scale(0); opacity: 0; }
+      70% { transform: scale(1.2); }
+      100% { transform: scale(1); opacity: 1; }
+    }
   </style>
 </head>
 <body>
+
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-progress-bar" id="scrollProgressBar"></div>
+
+  <!-- Dark Mode Toggle -->
+  <button class="dark-mode-toggle" id="darkModeToggle" onclick="toggleDarkMode()">🌙</button>
 
   <div class="hindi-ticker-bar">
     <span class="ticker-badge">🔴 लाइव</span>
@@ -772,6 +1333,12 @@
         जो गेम रोजगार पैनल चार्ट पर निकलता है वही अगले दिन कल्याण में गिरता है • अपना सब्सक्रिप्शन प्लान चुनें और सेवा का आनंद लें • रोजगार पैनल चार्ट पर नियमित रिकॉर्ड अपडेट जारी • नया खाता बनाने के लिए "खाता बनायें" पर क्लिक करें • 3 दिन, 10 दिन और 30 दिन का एक्सेस उपलब्ध • किसी भी सहायता के लिए WhatsApp 9301225673 पर संपर्क करें •
       </div>
     </div>
+  </div>
+
+  <!-- Limited Time Offer Banner -->
+  <div class="limited-offer-banner">
+    ⏰ आज का ऑफर: 30 दिन का प्लान ₹1,900 (₹500 बचाएं!) — खत्म होने में
+    <span class="offer-timer" id="offerTimer">02:00:00</span>
   </div>
 
   <header>
@@ -785,6 +1352,14 @@
   <div id="page-chart" class="page active">
     <div class="description">
       People get more from Game with a <b>ROJGAAR PANEL CHART</b>. Most of the numbering games today offer a variety of platform that exceptionally well known, but without a doubt one of the most successful game is <b>ROJGAAR PANEL CHART</b>.
+    </div>
+
+    <!-- Trust Badges -->
+    <div class="trust-badges-row">
+      <div class="trust-badge">✅ 100% Secure Payment</div>
+      <div class="trust-badge">🔒 SSL Encrypted</div>
+      <div class="trust-badge">⚡ Instant Activation</div>
+      <div class="trust-badge">📞 24/7 Support</div>
     </div>
 
     <div class="yellow-container">
@@ -826,6 +1401,91 @@
         </table>
       </div>
 
+      <!-- Why Choose Us -->
+      <div class="why-choose-section">
+        <div class="why-choose-title">💎 Why Choose Us / हमें क्यों चुनें</div>
+        <div class="why-item"><span class="why-icon">✅</span> 56,000+ Happy Customers</div>
+        <div class="why-item"><span class="why-icon">📈</span> 98% Success Rate</div>
+        <div class="why-item"><span class="why-icon">⚡</span> Instant Activation</div>
+        <div class="why-item"><span class="why-icon">💬</span> 24/7 WhatsApp Support</div>
+        <div class="why-item"><span class="why-icon">🔒</span> 100% Secure Payment</div>
+      </div>
+
+      <!-- How It Works -->
+      <div class="how-it-works-section">
+        <div class="how-title">🚀 How It Works / कैसे काम करता है</div>
+        <div class="how-steps">
+          <div class="how-step">
+            <div class="how-step-icon">👤</div>
+            <div class="how-step-num">1</div>
+            <div class="how-step-text">खाता बनाएं<br>Create Account</div>
+          </div>
+          <div class="how-step">
+            <div class="how-step-icon">💳</div>
+            <div class="how-step-num">2</div>
+            <div class="how-step-text">पेमेंट करें<br>Make Payment</div>
+          </div>
+          <div class="how-step">
+            <div class="how-step-icon">🔓</div>
+            <div class="how-step-num">3</div>
+            <div class="how-step-text">लॉक खोलें<br>Unlock & Play</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Plan Comparison -->
+      <div class="plan-comparison-section">
+        <div class="plan-comp-title">📊 Plans Comparison / प्लान तुलना</div>
+        <table class="plan-table">
+          <thead>
+            <tr>
+              <th>Feature</th>
+              <th>3 Days</th>
+              <th>10 Days</th>
+              <th>30 Days</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Price</td>
+              <td class="plan-price">₹950</td>
+              <td class="plan-price">₹1,400</td>
+              <td class="plan-price">₹1,900</td>
+            </tr>
+            <tr>
+              <td>Daily Record</td>
+              <td class="plan-check">✅</td>
+              <td class="plan-check">✅</td>
+              <td class="plan-check">✅</td>
+            </tr>
+            <tr>
+              <td>WhatsApp Support</td>
+              <td class="plan-check">✅</td>
+              <td class="plan-check">✅</td>
+              <td class="plan-check">✅</td>
+            </tr>
+            <tr>
+              <td>Instant Lock Open</td>
+              <td class="plan-check">✅</td>
+              <td class="plan-check">✅</td>
+              <td class="plan-check">✅</td>
+            </tr>
+            <tr>
+              <td>Best Value</td>
+              <td class="plan-cross">—</td>
+              <td class="plan-cross">—</td>
+              <td><span class="plan-best">⭐ BEST</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Refer & Earn -->
+      <div class="refer-earn-banner">
+        <div class="refer-title">🎁 Refer & Earn / दोस्त को रेफर करें</div>
+        <div class="refer-sub">दोस्त को रेफर करें और ₹200 कमाएं! WhatsApp पर पूछें</div>
+      </div>
+
       <div class="access-account-box">
         <div class="access-box-title">ACCESS TO PANEL CHART</div>
         <button class="btn-create-account" onclick="navigateTo('page-remove-lock')">Create Account / खाता बनायें 👤</button>
@@ -837,7 +1497,7 @@
         <div class="reg-sub">लाइव जुड़े सदस्य • Active Verified Accounts</div>
       </div>
 
-      <!-- ===== HAPPY CUSTOMERS SECTION ===== -->
+      <!-- ===== HAPPY CUSTOMERS ===== -->
       <div class="happy-customers-section" id="happy-customers-section">
         <div class="happy-customer-badge">✅ 100% VERIFIED CUSTOMERS</div>
         <div class="happy-section-title">😊 Happy Customers</div>
@@ -865,10 +1525,11 @@
         </div>
 
         <div class="review-card">
+          <a class="review-share-btn" href="https://wa.me/?text=Rojgaar%20Panel%20Chart%20-%20बहुत%20शानदार%20सर्विस!%2056,000%2B%20happy%20customers.%20https://rojgaarpanelchart.com" target="_blank" rel="noopener">📤 Share</a>
           <div class="review-header">
             <div class="review-avatar">रा</div>
             <div class="review-user-info">
-              <div class="review-user-name">राहुल शर्मा</div>
+              <div class="review-user-name">राहुल शर्मा <span class="verified-purchase-badge">✅ Verified</span></div>
               <div class="review-user-location">📍 दिल्ली</div>
             </div>
           </div>
@@ -878,10 +1539,11 @@
         </div>
 
         <div class="review-card">
+          <a class="review-share-btn" href="https://wa.me/?text=Rojgaar%20Panel%20Chart%20-%20पहले%20मुझे%20भरोसा%20नहीं%20था%20लेकिन%20अब%20मिल%20गया%20रिजल्ट!%20https://rojgaarpanelchart.com" target="_blank" rel="noopener">📤 Share</a>
           <div class="review-header">
             <div class="review-avatar">अ</div>
             <div class="review-user-info">
-              <div class="review-user-name">अमित वर्मा</div>
+              <div class="review-user-name">अमित वर्मा <span class="verified-purchase-badge">✅ Verified</span></div>
               <div class="review-user-location">📍 मुंबई</div>
             </div>
           </div>
@@ -891,10 +1553,11 @@
         </div>
 
         <div class="review-card">
+          <a class="review-share-btn" href="https://wa.me/?text=Rojgaar%20Panel%20Chart%20-%203%20दिन%20में%20पैसा%20वापस!%20https://rojgaarpanelchart.com" target="_blank" rel="noopener">📤 Share</a>
           <div class="review-header">
             <div class="review-avatar">सु</div>
             <div class="review-user-info">
-              <div class="review-user-name">सुरेश पटेल</div>
+              <div class="review-user-name">सुरेश पटेल <span class="verified-purchase-badge">✅ Verified</span></div>
               <div class="review-user-location">📍 अहमदाबाद</div>
             </div>
           </div>
@@ -904,10 +1567,11 @@
         </div>
 
         <div class="review-card">
+          <a class="review-share-btn" href="https://wa.me/?text=Rojgaar%20Panel%20Chart%20-%20वरदान%20साबित%20हुआ!%20https://rojgaarpanelchart.com" target="_blank" rel="noopener">📤 Share</a>
           <div class="review-header">
             <div class="review-avatar">वि</div>
             <div class="review-user-info">
-              <div class="review-user-name">विक्रम सिंह</div>
+              <div class="review-user-name">विक्रम सिंह <span class="verified-purchase-badge">✅ Verified</span></div>
               <div class="review-user-location">📍 जयपुर</div>
             </div>
           </div>
@@ -917,10 +1581,11 @@
         </div>
 
         <div class="review-card">
+          <a class="review-share-btn" href="https://wa.me/?text=Rojgaar%20Panel%20Chart%20-%205%20स्टार%20योग्य%20प्लेटफॉर्म!%20https://rojgaarpanelchart.com" target="_blank" rel="noopener">📤 Share</a>
           <div class="review-header">
             <div class="review-avatar">दी</div>
             <div class="review-user-info">
-              <div class="review-user-name">दीपक यादव</div>
+              <div class="review-user-name">दीपक यादव <span class="verified-purchase-badge">✅ Verified</span></div>
               <div class="review-user-location">📍 लखनऊ</div>
             </div>
           </div>
@@ -1005,6 +1670,64 @@
       </div>
       <!-- ===== END HAPPY CUSTOMERS ===== -->
 
+      <!-- FAQ Section -->
+      <div class="faq-section">
+        <div class="faq-title">❓ Frequently Asked Questions</div>
+
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            खाता कैसे बनाएं? / How to create account?
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">"Create Account / खाता बनायें" बटन पर क्लिक करें, अपना नाम और मोबाइल नंबर डालें, फिर Submit करें। इसके बाद पेमेंट पेज पर जाएं।</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            पेमेंट कैसे करें? / How to make payment?
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">QR Code स्कैन करें (Paytm/PhonePe/GPay), अपना प्लान चुनें (3/10/30 दिन), पेमेंट करें और स्क्रीनशॉट WhatsApp पर भेजें।</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            लॉक कब खुलता है? / When does lock open?
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">पेमेंट verify होने के बाद (लगभग 2 मिनट में) आपका लॉक अपने-आप खुल जाता है। आप तुरंत पैनल रिकॉर्ड देख सकते हैं।</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            रिफंड मिलता है क्या? / Is refund available?
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">डिजिटल सर्विस होने के कारण पेमेंट के बाद रिफंड नहीं मिलता। लेकिन किसी भी समस्या के लिए WhatsApp पर 24/7 सहायता उपलब्ध है।</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            कौन सा प्लान सबसे अच्छा है? / Which plan is best?
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">30 दिन का प्लान (₹1,900) सबसे best value है — रोज़ की लागत सिर्फ ₹63 पड़ती है। नए users 3 दिन (₹950) से शुरू कर सकते हैं।</div>
+        </div>
+      </div>
+
+      <!-- Terms & Refund Policy -->
+      <div class="terms-section">
+        <div class="terms-title">📜 Terms & Refund Policy</div>
+        <ul class="terms-list">
+          <li>यह सेवा केवल 18+ उम्र के users के लिए है।</li>
+          <li>पेमेंट के बाद डिजिटल सर्विस होने के कारण रिफंड नहीं मिलता।</li>
+          <li>सभी payments 100% secure और encrypted हैं।</li>
+          <li>Service "as-is" basis पर उपलब्ध है।</li>
+          <li>किसी भी समस्या के लिए WhatsApp: 9301225673 पर संपर्क करें।</li>
+          <li>Admin किसी भी समय सेवा के नियमों में बदलाव कर सकता है।</li>
+        </ul>
+      </div>
+
       <a href="https://wa.me/919301225673?text=Hello%20Admin%2C%20mujhe%20Rojgaar%20Panel%20Chart%20ke%20baare%20mein%20jaankari%20chahiye." target="_blank" rel="noopener" class="btn btn-whatsapp">💬 WhatsApp: 9301225673</a>
 
       <div class="nav-action-row">
@@ -1042,11 +1765,13 @@
       <form id="remove-lock-form" onsubmit="submitRemoveLock(event)" style="width: 100%; max-width: 340px; display: flex; flex-direction: column; align-items: center;">
         <div class="form-group">
           <label for="rlName">Name / नाम*</label>
-          <input type="text" id="rlName" placeholder="Your name / अपना नाम" required>
+          <input type="text" id="rlName" placeholder="Your name / अपना नाम" required oninput="saveFormDraft()">
+          <div class="form-error" id="nameError">❌ कृपया अपना नाम डालें</div>
         </div>
         <div class="form-group">
           <label for="rlPhone">Phone Number / मोबाइल नंबर*</label>
-          <input type="tel" id="rlPhone" placeholder="Your phone number / मोबाइल नंबर" required>
+          <input type="tel" id="rlPhone" placeholder="Your phone number / मोबाइल नंबर" required oninput="saveFormDraft()">
+          <div class="form-error" id="phoneError">❌ कृपया 10 अंकों का सही मोबाइल नंबर डालें</div>
         </div>
         <button type="submit" class="btn btn-green">Submit</button>
         <a href="https://wa.me/919301225673?text=Hello%20Admin%2C%20mujhe%20Rojgaar%20Panel%20Chart%20me%20khata%20banwana%20hai." target="_blank" rel="noopener" class="btn btn-whatsapp" style="font-size: 15px; padding: 10px 20px;">💬 Help on WhatsApp</a>
@@ -1077,6 +1802,12 @@
         <div style="text-align: center; margin-top: 25px;">
           <div class="qr-box">
             <img src="paytm-png.jpeg" alt="Payment QR Code">
+          </div>
+          <div class="payment-logos-row">
+            <div class="payment-logo">💳 UPI</div>
+            <div class="payment-logo">📱 Paytm</div>
+            <div class="payment-logo">📲 PhonePe</div>
+            <div class="payment-logo">🟢 GPay</div>
           </div>
         </div>
         <div style="text-align: center; margin-top: 30px;">
@@ -1138,7 +1869,7 @@
   <div id="page-success" class="page">
     <div class="yellow-container" style="text-align: center; padding-top: 40px;">
       <div style="background: #fff; padding: 30px 20px; border-radius: 14px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); max-width: 400px; margin: 0 auto;">
-        <div style="font-size: 50px; color: #00a800; margin-bottom: 15px;">✔</div>
+        <div class="success-check-anim" style="font-size: 50px; color: #00a800; margin-bottom: 15px;">✔</div>
         <div style="font-size: 18px; font-weight: bold; color: #5c2e12; line-height: 1.6; margin-bottom: 20px;">
           Thank you, apka खाता aur payment safal raha. Admin dwara check karne ke baad access chalu kar diya jayega.
         </div>
@@ -1149,14 +1880,32 @@
     </div>
   </div>
 
+  <!-- Need Help Popup -->
+  <div class="help-popup" id="helpPopup">
+    <span class="help-popup-close" onclick="closeHelpPopup()">✕</span>
+    <div class="help-popup-title">👋 क्या आपको मदद चाहिए?</div>
+    <div class="help-popup-text">हमसे WhatsApp पर बात करें — तुरंत जवाब मिलेगा!</div>
+    <a href="https://wa.me/919301225673?text=Hello%20Admin%2C%20mujhe%20madad%20chahiye." target="_blank" rel="noopener" class="help-popup-btn">💬 WhatsApp पर बात करें</a>
+  </div>
+
   <div id="live-toast" class="live-toast">
     <div class="live-toast-title">🟢 LIVE • लाइव अपडेट 🔊</div>
     <div id="live-toast-msg">जो गेम रोजगार पैनल चार्ट पर निकलता है वही अगले दिन कल्याण में गिरता है • अपना सब्सक्रिप्शन प्लान चुनें और सेवा का आनंद लें</div>
   </div>
 
+  <!-- Floating Back to Top -->
+  <button class="floating-top" id="floatingTop" onclick="scrollToTop()">⬆</button>
+
+  <!-- Floating WhatsApp with pulse + online -->
   <a href="https://wa.me/919301225673?text=Hello%20Admin%2C%20mujhe%20Rojgaar%20Panel%20Chart%20ke%20baare%20mein%20baat%20karni%20hai." target="_blank" rel="noopener" class="floating-wa">
-    💬 WhatsApp
+    <span class="online-dot"></span> 💬 WhatsApp
   </a>
+
+  <!-- Sticky Bottom CTA Bar -->
+  <div class="sticky-cta-bar">
+    <a href="https://wa.me/919301225673?text=Hello%20Admin%2C%20mujhe%20Rojgaar%20Panel%20Chart%20ke%20baare%20mein%20jaankari%20chahiye." target="_blank" rel="noopener" class="sticky-wa">💬 WhatsApp</a>
+    <button class="sticky-create" onclick="navigateTo('page-remove-lock')">👤 Create Account</button>
+  </div>
 
   <footer>
     <div class="footer-rights-box">
@@ -1172,6 +1921,73 @@
   </footer>
 
   <script>
+    // ===== Scroll Progress Bar =====
+    window.addEventListener("scroll", () => {
+      const bar = document.getElementById("scrollProgressBar");
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      bar.style.width = pct + "%";
+      const topBtn = document.getElementById("floatingTop");
+      if (scrollTop > 300) topBtn.classList.add("show");
+      else topBtn.classList.remove("show");
+    });
+
+    // ===== Dark Mode =====
+    function toggleDarkMode() {
+      document.body.classList.toggle("dark-mode");
+      const isDark = document.body.classList.contains("dark-mode");
+      document.getElementById("darkModeToggle").textContent = isDark ? "☀️" : "🌙";
+      localStorage.setItem("rojgaarDarkMode", isDark ? "1" : "0");
+    }
+    (function initDarkMode() {
+      if (localStorage.getItem("rojgaarDarkMode") === "1") {
+        document.body.classList.add("dark-mode");
+        document.getElementById("darkModeToggle").textContent = "☀️";
+      }
+    })();
+
+    // ===== Limited Offer Countdown =====
+    (function initOfferTimer() {
+      const el = document.getElementById("offerTimer");
+      let total = 2 * 60 * 60; // 2 hours
+      setInterval(() => {
+        total--;
+        if (total < 0) total = 2 * 60 * 60;
+        const h = Math.floor(total / 3600);
+        const m = Math.floor((total % 3600) / 60);
+        const s = total % 60;
+        el.textContent = `${h < 10 ? '0' : ''}${h}:${m < 10 ? '0' : ''}${m}:${s < 10 ? '0' : ''}${s}`;
+      }, 1000);
+    })();
+
+    // ===== Need Help Popup =====
+    function closeHelpPopup() {
+      document.getElementById("helpPopup").classList.remove("show");
+      localStorage.setItem("rojgaarHelpShown", "1");
+    }
+    (function initHelpPopup() {
+      if (localStorage.getItem("rojgaarHelpShown") === "1") return;
+      setTimeout(() => {
+        document.getElementById("helpPopup").classList.add("show");
+      }, 12000);
+    })();
+
+    // ===== Form Auto-Save =====
+    function saveFormDraft() {
+      const name = document.getElementById("rlName").value;
+      const phone = document.getElementById("rlPhone").value;
+      localStorage.setItem("rojgaarFormName", name);
+      localStorage.setItem("rojgaarFormPhone", phone);
+    }
+    (function loadFormDraft() {
+      const name = localStorage.getItem("rojgaarFormName");
+      const phone = localStorage.getItem("rojgaarFormPhone");
+      if (name) document.getElementById("rlName").value = name;
+      if (phone) document.getElementById("rlPhone").value = phone;
+    })();
+
+    // ===== Registered Counter =====
     function initRegisteredCounter() {
       const counterEl = document.getElementById("reg-account-counter");
       if (!counterEl) return;
@@ -1188,6 +2004,7 @@
       }, 4500);
     }
 
+    // ===== Voice =====
     let selectedFemaleVoice = null;
     function loadFemaleVoice() {
       if (!("speechSynthesis" in window)) return;
@@ -1220,6 +2037,7 @@
       window.speechSynthesis.onvoiceschanged = loadFemaleVoice;
     }
 
+    // ===== Live Notifications =====
     let notificationTimer = null;
     let toastHideTimer = null;
     const defaultIntervalMs = 8000;
@@ -1272,6 +2090,7 @@
       }, 2000);
     }
 
+    // ===== Google Sheet =====
     const SHEET_ID = "1z7pEP9CAcp5xozZR_hPVzsEBEYrzQ8gbYusHpfWYBxQ";
     const SHEET_NAME = "Sheet1";
 
@@ -1471,7 +2290,31 @@
     function scrollToBottom() { window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" }); }
     function scrollToTop() { window.scrollTo({ top: 0, behavior: "smooth" }); }
 
-    function submitRemoveLock(e) { e.preventDefault(); navigateTo('page-charges'); }
+    function submitRemoveLock(e) {
+      e.preventDefault();
+      const nameVal = document.getElementById("rlName").value.trim();
+      const phoneVal = document.getElementById("rlPhone").value.trim();
+      const nameError = document.getElementById("nameError");
+      const phoneError = document.getElementById("phoneError");
+      let valid = true;
+
+      if (nameVal.length < 2) {
+        nameError.classList.add("show");
+        valid = false;
+      } else {
+        nameError.classList.remove("show");
+      }
+
+      if (!/^[6-9]\d{9}$/.test(phoneVal)) {
+        phoneError.classList.add("show");
+        valid = false;
+      } else {
+        phoneError.classList.remove("show");
+      }
+
+      if (!valid) return;
+      navigateTo('page-charges');
+    }
 
     let countdownInterval = null;
     function submitPaymentInfo(e) {
@@ -1495,6 +2338,11 @@
     function finishTimerSubmission() {
       if (countdownInterval) clearInterval(countdownInterval);
       navigateTo('page-success');
+    }
+
+    function toggleFaq(el) {
+      const item = el.parentElement;
+      item.classList.toggle("open");
     }
 
     window.addEventListener("DOMContentLoaded", () => {
