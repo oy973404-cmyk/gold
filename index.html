@@ -1,319 +1,2365 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Impossible Button 😏</title>
-<style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    font-family: 'Segoe UI', system-ui, sans-serif;
-    background: linear-gradient(135deg, #1e293b, #0f172a);
-    color: #e2e8f0;
-    min-height: 100vh;
-    overflow: hidden;
-    user-select: none;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BOMBAY SPECIAL CHART</title>
+
+  <meta name="description" content="Bombay Special Chart - India's most trusted panel chart with 56,000+ happy customers. 3/10/30 day plans available. Instant activation on WhatsApp.">
+  <meta property="og:title" content="BOMBAY SPECIAL CHART">
+  <meta property="og:description" content="56,000+ happy customers • 4.9★ rating • 3/10/30 day plans • Instant WhatsApp support">
+  <meta property="og:image" content="https://bombayspecialchart.com/logo-192.png">
+  <meta property="og:url" content="https://bombayspecialchart.com/">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#0f4c5c">
+
+  <link rel="icon" type="image/png" sizes="192x192" href="https://bombayspecialchart.com/logo-192.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="https://bombayspecialchart.com/logo.png">
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="shortcut icon" href="https://bombayspecialchart.com/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="https://bombayspecialchart.com/apple-touch-icon.png">
+  <meta name="msapplication-TileImage" content="https://bombayspecialchart.com/logo-192.png">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://bombayspecialchart.com/#website",
+        "name": "BOMBAY SPECIAL CHART",
+        "url": "https://bombayspecialchart.com/",
+        "publisher": { "@id": "https://bombayspecialchart.com/#organization" }
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://bombayspecialchart.com/#organization",
+        "name": "BOMBAY SPECIAL CHART",
+        "url": "https://bombayspecialchart.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://bombayspecialchart.com/logo-192.png",
+          "width": 192,
+          "height": 192
+        }
+      }
+    ]
   }
-  #wrap {
-    position: relative;
-    width: 100vw;
-    height: 100vh;
-    overflow: hidden;
-  }
-  #title {
-    position: absolute;
-    top: 40px;
-    left: 50%;
-    transform: translateX(-50%);
-    text-align: center;
-    pointer-events: none;
-    z-index: 2;
-  }
-  #title h1 {
-    font-size: 28px;
-    color: #38bdf8;
-    text-shadow: 0 0 20px rgba(56,189,248,0.6);
-    margin-bottom: 8px;
-  }
-  #title p {
-    font-size: 14px;
-    color: #94a3b8;
-    line-height: 1.6;
-  }
-  #button {
-    position: absolute;
-    padding: 16px 36px;
-    border: none;
-    border-radius: 14px;
-    background: linear-gradient(135deg, #ef4444, #f59e0b);
-    color: #fff;
-    font-size: 18px;
-    font-weight: 800;
-    cursor: pointer;
-    box-shadow: 0 0 30px rgba(239,68,68,0.6);
-    transition: transform 0.15s, left 0.25s ease-out, top 0.25s ease-out;
-    z-index: 1;
-    white-space: nowrap;
-  }
-  #button:hover { transform: scale(1.05); }
-  #button:active { transform: scale(0.95); }
-  #counter {
-    position: absolute;
-    bottom: 30px;
-    left: 50%;
-    transform: translateX(-50%);
-    font-size: 14px;
-    color: #94a3b8;
-    pointer-events: none;
-    z-index: 2;
-    text-align: center;
-  }
-  #counter span { color: #fbbf24; font-weight: 700; }
-  #winScreen {
-    position: fixed;
-    inset: 0;
-    display: none;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    background: rgba(10,10,26,0.95);
-    z-index: 10;
-    gap: 16px;
-    padding: 20px;
-    text-align: center;
-  }
-  #winScreen .emoji {
-    font-size: 90px;
-    animation: bounce 0.6s infinite;
-  }
-  @keyframes bounce {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-16px); }
-  }
-  #winScreen h2 {
-    font-size: 30px;
-    color: #fbbf24;
-    text-shadow: 0 0 20px rgba(251,191,36,0.6);
-  }
-  #winScreen p {
-    font-size: 15px;
-    color: #cbd5e1;
-    max-width: 400px;
-    line-height: 1.6;
-  }
-  #winScreen button {
-    padding: 12px 28px;
-    font-size: 15px;
-    border: none;
-    border-radius: 10px;
-    background: #0ea5e9;
-    color: #fff;
-    font-weight: 700;
-    cursor: pointer;
-  }
-  #winScreen button:hover { background: #0284c7; }
-  #voiceToggle {
-    position: absolute;
-    top: 16px;
-    right: 16px;
-    padding: 8px 14px;
-    border: none;
-    border-radius: 8px;
-    background: rgba(255,255,255,0.1);
-    color: #cbd5e1;
-    font-size: 12px;
-    cursor: pointer;
-    z-index: 5;
-  }
-  #voiceToggle:hover { background: rgba(255,255,255,0.2); }
-</style>
+  </script>
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
+    body { background-color: #e8f1f2; padding-bottom: 70px; }
+
+    .scroll-progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, #0f4c5c, #e3a020);
+      z-index: 2000;
+      transition: width 0.1s linear;
+    }
+
+    .hindi-ticker-bar {
+      background: linear-gradient(90deg, #062c36, #0f4c5c, #062c36);
+      color: #f5fbfc;
+      font-size: 12.5px;
+      font-weight: bold;
+      padding: 6px 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 1px solid #5a8f9c;
+      overflow: hidden;
+    }
+    .ticker-badge {
+      background-color: #d90429;
+      color: #ffffff;
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-size: 11px;
+      white-space: nowrap;
+      letter-spacing: 0.5px;
+    }
+    .ticker-viewport { flex: 1; overflow: hidden; white-space: nowrap; position: relative; }
+    .ticker-track { display: inline-block; padding-left: 100%; animation: tickerScroll 26s linear infinite; }
+    .hindi-ticker-bar:hover .ticker-track { animation-play-state: paused; }
+    @keyframes tickerScroll { 0% { transform: translateX(0%); } 100% { transform: translateX(-100%); } }
+
+    .limited-offer-banner {
+      background: linear-gradient(90deg, #d90429, #ff4d4d, #d90429);
+      color: #fff;
+      text-align: center;
+      padding: 8px 10px;
+      font-size: 12.5px;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      border-bottom: 2px solid #ffc107;
+    }
+    .offer-timer {
+      background: #fff;
+      color: #d90429;
+      padding: 2px 9px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      font-family: monospace;
+    }
+
+    header {
+      background-color: #cfe3e7;
+      text-align: center;
+      padding: 15px 15px 12px 15px;
+      border-bottom: 1px solid #8fb6bf;
+    }
+    .domain-title {
+      color: #0b3a45;
+      font-weight: bold;
+      font-style: italic;
+      font-size: 21px;
+      margin-bottom: 10px;
+    }
+    .nav-bar { display: flex; align-items: center; padding: 5px 10px; }
+    .hamburger { font-size: 28px; cursor: pointer; margin-right: 20px; color: #0b3a45; line-height: 1; }
+    .main-heading {
+      color: #f5fbfc;
+      background: linear-gradient(135deg, #0f4c5c, #1f7a8c);
+      font-weight: bold;
+      font-style: italic;
+      font-size: 19px;
+      padding: 9px 14px;
+      border: 1px solid #8fb6bf;
+      border-radius: 8px;
+      box-shadow: 0 3px 8px rgba(11, 58, 69, 0.22);
+      letter-spacing: 0.3px;
+    }
+    .main-heading span { color: #fbe3a8; font-style: italic; }
+    .description {
+      color: #14343c;
+      padding: 12px 20px 8px 20px;
+      font-size: 13px;
+      line-height: 1.4;
+      font-weight: normal;
+      text-align: center;
+    }
+    .description b { color: #0f4c5c; font-weight: bold; }
+
+    .trust-badges-row {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 8px 10px 2px 10px;
+      max-width: 460px;
+      margin: 0 auto;
+    }
+    .trust-badge {
+      background: #f5fbfc;
+      border: 1px solid #8fb6bf;
+      border-radius: 20px;
+      padding: 5px 11px;
+      font-size: 10.5px;
+      font-weight: bold;
+      color: #0f4c5c;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      box-shadow: 0 2px 5px rgba(11, 58, 69, 0.08);
+    }
+
+    .why-choose-section {
+      width: 90%;
+      max-width: 440px;
+      margin: 10px auto;
+      background: #f5fbfc;
+      border: 2px solid #1f7a8c;
+      border-radius: 14px;
+      padding: 16px 12px;
+      box-shadow: 0 4px 12px rgba(11, 58, 69, 0.12);
+    }
+    .why-choose-title {
+      font-size: 18px;
+      font-weight: bold;
+      color: #0f4c5c;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+    .why-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 4px;
+      border-bottom: 1px dashed #a9cdd4;
+      font-size: 13px;
+      font-weight: bold;
+      color: #14343c;
+    }
+    .why-item:last-child { border-bottom: none; }
+    .why-item .why-icon { font-size: 18px; flex-shrink: 0; }
+
+    .registered-accounts-box {
+      width: 90%;
+      max-width: 400px;
+      margin: 14px auto;
+      background: linear-gradient(135deg, #f5fbfc, #dcebed);
+      border: 1.5px solid #1f7a8c;
+      border-radius: 12px;
+      padding: 12px 15px;
+      text-align: center;
+      box-shadow: 0 3px 10px rgba(11, 58, 69, 0.14);
+    }
+    .reg-label {
+      font-size: 12px;
+      font-weight: bold;
+      color: #0f4c5c;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .live-dot {
+      width: 8px; height: 8px;
+      background-color: #00a800;
+      border-radius: 50%;
+      display: inline-block;
+      animation: blinkDot 1s infinite;
+    }
+    @keyframes blinkDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(1.2); }
+    }
+    .reg-count { font-size: 25px; font-weight: bold; color: #062c36; margin-top: 3px; letter-spacing: 0.8px; }
+    .reg-sub { font-size: 11px; color: #0f4c5c; margin-top: 2px; font-weight: 600; }
+
+    .yellow-container {
+      background-color: #d9e9ec;
+      padding: 15px 10px 40px 10px;
+      min-height: 360px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .nav-action-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 6px 0;
+      width: 90%;
+      max-width: 440px;
+    }
+    .btn {
+      padding: 12px 28px;
+      border-radius: 14px;
+      font-weight: bold;
+      border: none;
+      cursor: pointer;
+      margin: 8px 0;
+      font-size: 16px;
+      transition: transform 0.1s ease;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .nav-action-row .btn { margin: 0; }
+    .btn:active { transform: scale(0.97); }
+    .btn-green { background-color: #00a800; color: white; }
+    .btn-blue { background-color: #1f7a8c; color: #fff; font-weight: bold; padding: 10px 18px; font-size: 14.5px; }
+    .btn-whatsapp {
+      background-color: #25D366;
+      color: #ffffff;
+      font-weight: bold;
+      padding: 10px 22px;
+      font-size: 15px;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+    }
+
+    .btn-play-game {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #e3a020, #f5c542, #c58a10);
+      color: #062c36;
+      font-weight: 900;
+      padding: 10px 18px;
+      font-size: 14.5px;
+      border-radius: 14px;
+      border: 1.5px solid #fde68a;
+      cursor: pointer;
+      box-shadow: 0 0 14px rgba(227, 160, 32, 0.65), 0 3px 8px rgba(11, 58, 69, 0.25);
+      animation: shinePulse 2.2s infinite ease-in-out;
+      letter-spacing: 0.3px;
+    }
+    .btn-play-game::after {
+      content: "";
+      position: absolute;
+      top: -50%; left: -75%;
+      width: 50%; height: 200%;
+      background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.65) 50%, rgba(255,255,255,0) 100%);
+      transform: skewX(-25deg);
+      animation: shineSweep 2.6s infinite;
+    }
+    @keyframes shineSweep { 0% { left: -75%; } 65%, 100% { left: 135%; } }
+    @keyframes shinePulse {
+      0%, 100% { box-shadow: 0 0 12px rgba(227, 160, 32, 0.55), 0 3px 8px rgba(11, 58, 69, 0.22); }
+      50% { box-shadow: 0 0 20px rgba(245, 197, 66, 0.95), 0 4px 12px rgba(197, 138, 16, 0.35); }
+    }
+
+    .game-screen-card {
+      width: 90%;
+      max-width: 420px;
+      background: linear-gradient(180deg, #f5fbfc, #dfeef0);
+      border: 2px solid #1f7a8c;
+      border-radius: 14px;
+      padding: 20px 16px;
+      margin: 10px auto;
+      text-align: center;
+      box-shadow: 0 5px 16px rgba(11, 58, 69, 0.18);
+    }
+    .game-screen-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, #e3a020, #c58a10);
+      color: #062c36;
+      font-size: 11.5px;
+      font-weight: bold;
+      padding: 4px 12px;
+      border-radius: 20px;
+      letter-spacing: 0.6px;
+      margin-bottom: 10px;
+    }
+    .game-screen-title { font-size: 24px; font-weight: bold; color: #0f4c5c; margin-bottom: 10px; }
+    .game-highlight-banner {
+      background: #062c36;
+      color: #fde68a;
+      border: 1px solid #e3a020;
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 14px;
+      font-weight: bold;
+      line-height: 1.5;
+      margin: 12px 0 16px 0;
+    }
+    .game-steps-list {
+      text-align: left;
+      background: #f8fdfe;
+      border: 1px solid #a9cdd4;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 18px;
+    }
+    .game-step-item {
+      font-size: 13.5px;
+      color: #0b3a45;
+      line-height: 1.45;
+      padding: 6px 0;
+      border-bottom: 1px dashed #a9cdd4;
+      font-weight: bold;
+    }
+    .game-step-item:last-child { border-bottom: none; }
+    .game-cta-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      align-items: center;
+      margin-top: 8px;
+    }
+    .game-cta-stack .btn,
+    .game-cta-stack .btn-create-account { width: 100%; margin: 0; }
+
+    .access-account-box {
+      width: 90%;
+      max-width: 400px;
+      background: #f5fbfc;
+      border: 2px solid #1f7a8c;
+      border-radius: 12px;
+      padding: 16px 14px;
+      margin: 14px auto 8px auto;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(11, 58, 69, 0.16);
+    }
+    .access-box-title {
+      font-size: 14px;
+      font-weight: bold;
+      color: #0f4c5c;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      border-bottom: 1px dashed #a9cdd4;
+      padding-bottom: 6px;
+    }
+    .btn-create-account {
+      background: linear-gradient(135deg, #00a800, #008500);
+      color: #ffffff;
+      font-weight: bold;
+      font-size: 15.5px;
+      padding: 12px 18px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      width: 100%;
+      box-shadow: 0 3px 8px rgba(0, 133, 0, 0.25);
+      line-height: 1.3;
+    }
+    .btn-create-account:active { transform: scale(0.98); }
+
+    .chart-wrapper {
+      width: 90%;
+      max-width: 440px;
+      background: #cfe3e7;
+      padding: 2px;
+      border: 2px solid #1f7a8c;
+      border-radius: 6px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 15px auto;
+      box-shadow: 0 2px 8px rgba(11, 58, 69, 0.12);
+    }
+    .chart-header {
+      background: linear-gradient(135deg, #0f4c5c, #1f7a8c);
+      color: #f5fbfc;
+      text-align: center;
+      padding: 8px;
+      font-weight: bold;
+      font-size: 15px;
+      border-top-left-radius: 4px;
+      border-top-right-radius: 4px;
+    }
+    table {
+      width: 100%;
+      table-layout: fixed;
+      border-collapse: collapse;
+      text-align: center;
+      background: #f8fdfe;
+    }
+    col.col-date { width: 14%; }
+    col.col-day { width: 14.3%; }
+    th, td {
+      border: 1px solid #a9cdd4;
+      padding: 1px;
+      font-size: 10px;
+      position: relative;
+      overflow: hidden;
+      word-break: break-all;
+    }
+    th.days-header {
+      background-color: #b4d6dc;
+      color: #062c36;
+      font-weight: bold;
+      padding: 5px 1px;
+      font-size: 11px;
+    }
+    .date-cell {
+      color: #062c36;
+      font-weight: bold;
+      font-size: 8px;
+      line-height: 1.1;
+      background-color: #e1f0f2;
+      padding: 3px 1px;
+      word-break: normal;
+    }
+    .cell-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0px 1px;
+      font-weight: bold;
+    }
+    .pana-left, .pana-right {
+      display: flex;
+      flex-direction: column;
+      font-size: 7.2px;
+      line-height: 1.0;
+      font-weight: bold;
+    }
+    .jodi-center { font-size: 12px; font-weight: 900; padding: 0 1px; }
+    .blk .pana-left, .blk .pana-right, .blk .jodi-center { color: #062c36; }
+    .red .pana-left, .red .pana-right, .red .jodi-center { color: #b80000 !important; }
+    .star-cell { color: #b80000 !important; font-weight: bold; }
+    .star-cell .pana-left, .star-cell .pana-right { font-size: 8px; line-height: 0.95; }
+    .star-cell .jodi-center { font-size: 12.5px; font-weight: 900; }
+
+    .moving-lock {
+      font-size: 14px;
+      animation: pulseLock 1.2s infinite ease-in-out;
+      display: inline-block;
+      cursor: pointer;
+    }
+    @keyframes pulseLock {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.25); }
+      100% { transform: scale(1); }
+    }
+
+    .remove-lock-heading {
+      color: #0f4c5c;
+      font-size: 26px;
+      font-weight: bold;
+      text-align: center;
+      margin-bottom: 24px;
+    }
+    .charges-container { width: 100%; max-width: 420px; text-align: left; padding: 0 10px; }
+    .charges-heading {
+      color: #0f4c5c;
+      font-size: 32px;
+      font-weight: bold;
+      margin-bottom: 30px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .charge-item { margin-bottom: 32px; }
+    .charge-text-hi { font-size: 18px; color: #0b3a45; margin-bottom: 4px; font-weight: normal; }
+    .charge-text-en { font-size: 16px; color: #14434e; margin-bottom: 8px; }
+    .charge-price { font-size: 34px; font-weight: bold; color: #0f4c5c; letter-spacing: 0.5px; }
+    .qr-box {
+      background: #fff;
+      padding: 15px;
+      border: 4px solid #0f4c5c;
+      border-radius: 8px;
+      display: inline-block;
+      margin-top: 15px;
+      text-align: center;
+    }
+    .qr-box img { width: 100%; max-width: 240px; height: auto; display: block; }
+
+    .payment-info-container { width: 100%; max-width: 420px; text-align: left; padding: 0 10px; }
+    .payment-info-heading { color: #0f4c5c; font-size: 32px; font-weight: bold; margin-bottom: 25px; }
+    .form-group { width: 100%; margin-bottom: 22px; text-align: left; }
+    .form-group label {
+      display: block;
+      font-weight: normal;
+      font-size: 18px;
+      margin-bottom: 10px;
+      color: #0b3a45;
+    }
+    .form-group input[type="text"],
+    .form-group input[type="tel"] {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 6px;
+      border: 1px solid #8fb6bf;
+      background-color: #ffffff;
+      font-size: 16px;
+      color: #333;
+      outline: none;
+    }
+    .form-group input::placeholder { color: #888888; }
+    .file-upload-box {
+      background-color: #ffffff;
+      border: 1px solid #8fb6bf;
+      border-radius: 6px;
+      padding: 10px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .file-upload-box input[type="file"] { display: none; }
+    .choose-file-btn {
+      background-color: #e6e6e6;
+      border: 1px solid #ccc;
+      padding: 8px 12px;
+      border-radius: 4px;
+      font-size: 14px;
+      cursor: pointer;
+      color: #333;
+    }
+    .file-chosen-text { font-size: 15px; color: #555; }
+    .radio-stack { display: flex; flex-direction: column; gap: 14px; margin: 15px 0 25px 0; }
+    .radio-stack label {
+      font-size: 22px;
+      font-weight: normal;
+      color: #0b3a45;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+    }
+    .radio-stack input[type="radio"] { width: 20px; height: 20px; accent-color: #0f4c5c; cursor: pointer; }
+
+    /* ===== TIMER WITH PROGRESS RING ===== */
+    .timer-container { width: 100%; max-width: 420px; text-align: center; padding: 10px; }
+    .timer-instruction {
+      font-size: 20px;
+      color: #0f4c5c;
+      font-weight: bold;
+      line-height: 1.4;
+      margin-bottom: 25px;
+    }
+    .timer-title { font-size: 26px; color: #14434e; margin-bottom: 15px; font-weight: normal; }
+    .timer-ring-wrapper {
+      position: relative;
+      width: 200px;
+      height: 200px;
+      margin: 15px auto 25px auto;
+    }
+    .timer-ring-svg {
+      transform: rotate(-90deg);
+      width: 200px;
+      height: 200px;
+    }
+    .timer-ring-bg {
+      fill: none;
+      stroke: #c3dfe4;
+      stroke-width: 12;
+    }
+    .timer-ring-progress {
+      fill: none;
+      stroke: #e3a020;
+      stroke-width: 12;
+      stroke-linecap: round;
+      stroke-dasharray: 565.48;
+      stroke-dashoffset: 0;
+      transition: stroke-dashoffset 1s linear;
+    }
+    .timer-ring-text {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 42px;
+      font-weight: bold;
+      color: #062c36;
+      letter-spacing: 2px;
+    }
+    .timer-ring-label {
+      position: absolute;
+      bottom: 50px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 11px;
+      font-weight: bold;
+      color: #0f4c5c;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+    .timer-bar-wrapper {
+      width: 100%;
+      max-width: 320px;
+      margin: 0 auto 25px auto;
+    }
+    .timer-bar-bg {
+      width: 100%;
+      height: 10px;
+      background: #c3dfe4;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .timer-bar-fill {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, #e3a020, #f5c542);
+      border-radius: 10px;
+      transition: width 1s linear;
+    }
+    .timer-bar-text {
+      font-size: 12px;
+      font-weight: bold;
+      color: #0f4c5c;
+      margin-top: 6px;
+    }
+
+    footer {
+      background-color: #cfe3e7;
+      text-align: center;
+      padding: 20px 15px 65px 15px;
+      margin-top: 14px;
+      border-top: 1px solid #8fb6bf;
+    }
+    .footer-rights-box {
+      display: inline-block;
+      background-color: #f5fbfc;
+      border: 1.5px solid #1f7a8c;
+      border-radius: 10px;
+      padding: 9px 18px;
+      max-width: 300px;
+      width: 88%;
+      color: #0b3a45;
+      font-weight: bold;
+      font-size: 12.5px;
+      line-height: 1.55;
+      box-shadow: 0 2px 6px rgba(11, 58, 69, 0.12);
+    }
+    .footer-contact {
+      color: #0b3a45;
+      font-style: italic;
+      font-weight: bold;
+      font-size: 15px;
+      line-height: 1.9;
+      margin-top: 12px;
+    }
+    .footer-wa-link {
+      display: inline-block;
+      margin-top: 6px;
+      background-color: #25D366;
+      color: #fff;
+      font-style: normal;
+      font-weight: bold;
+      padding: 7px 16px;
+      border-radius: 20px;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    .floating-wa {
+      position: fixed;
+      bottom: 70px;
+      right: 10px;
+      background-color: #25D366;
+      color: #ffffff;
+      padding: 9px 13px;
+      border-radius: 50px;
+      font-weight: bold;
+      font-size: 13px;
+      text-decoration: none;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
+      z-index: 999;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      animation: waPulse 1.6s infinite;
+    }
+    .floating-wa .online-dot {
+      width: 9px;
+      height: 9px;
+      background: #7dff8b;
+      border-radius: 50%;
+      display: inline-block;
+      box-shadow: 0 0 6px #7dff8b;
+    }
+    @keyframes waPulse {
+      0%, 100% { box-shadow: 0 3px 10px rgba(0,0,0,0.25), 0 0 0 0 rgba(37, 211, 102, 0.6); }
+      50% { box-shadow: 0 3px 10px rgba(0,0,0,0.25), 0 0 0 10px rgba(37, 211, 102, 0); }
+    }
+
+    .floating-top {
+      position: fixed;
+      bottom: 70px;
+      left: 10px;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #0f4c5c;
+      color: #f5fbfc;
+      border: 2px solid #8fb6bf;
+      font-size: 18px;
+      cursor: pointer;
+      z-index: 999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.25);
+    }
+    .floating-top.show { display: flex; }
+
+    .sticky-cta-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(90deg, #062c36, #0f4c5c);
+      display: flex;
+      gap: 8px;
+      padding: 8px 10px;
+      z-index: 1000;
+      box-shadow: 0 -3px 12px rgba(0,0,0,0.25);
+    }
+    .sticky-cta-bar a,
+    .sticky-cta-bar button {
+      flex: 1;
+      text-align: center;
+      padding: 10px 8px;
+      border-radius: 10px;
+      font-weight: bold;
+      font-size: 13.5px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+    }
+    .sticky-wa { background: #25D366; color: #fff; }
+    .sticky-create { background: #00a800; color: #fff; }
+
+    .live-toast {
+      position: fixed;
+      bottom: 70px;
+      left: 60px;
+      max-width: 245px;
+      background: #062c36;
+      color: #f5fbfc;
+      border-left: 4px solid #25D366;
+      border-radius: 8px;
+      padding: 8px 11px;
+      font-size: 11.5px;
+      line-height: 1.35;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+      z-index: 998;
+      opacity: 0;
+      transform: translateY(15px);
+      transition: opacity 0.4s ease, transform 0.4s ease;
+      pointer-events: none;
+    }
+    .live-toast.show { opacity: 1; transform: translateY(0); }
+    .live-toast-title {
+      font-weight: bold;
+      color: #7dff8b;
+      font-size: 10.5px;
+      margin-bottom: 2px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .page { display: none; }
+    .page.active { display: block; }
+
+    .happy-customers-section {
+      width: 90%;
+      max-width: 440px;
+      margin: 25px auto 10px auto;
+      background: linear-gradient(180deg, #f5fbfc, #dfeef0);
+      border: 2px solid #1f7a8c;
+      border-radius: 14px;
+      padding: 18px 12px;
+      box-shadow: 0 5px 16px rgba(11, 58, 69, 0.18);
+      text-align: center;
+    }
+    .happy-section-title {
+      font-size: 20px;
+      font-weight: bold;
+      color: #0f4c5c;
+      margin-bottom: 6px;
+      letter-spacing: 0.5px;
+    }
+    .happy-section-subtitle {
+      font-size: 12.5px;
+      color: #0f4c5c;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+    .overall-rating-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #062c36;
+      color: #fde68a;
+      padding: 8px 16px;
+      border-radius: 30px;
+      font-weight: bold;
+      font-size: 15px;
+      margin-bottom: 16px;
+      box-shadow: 0 3px 10px rgba(6, 44, 54, 0.3);
+    }
+    .overall-rating-box .stars { color: #ffc107; font-size: 17px; letter-spacing: 1px; }
+    .overall-rating-box .rating-num { color: #f5fbfc; font-size: 15px; }
+
+    .review-card {
+      background: #f8fdfe;
+      border: 1px solid #a9cdd4;
+      border-left: 4px solid #e3a020;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      text-align: left;
+      box-shadow: 0 2px 6px rgba(11, 58, 69, 0.08);
+      position: relative;
+    }
+    .review-header { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+    .review-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #0f4c5c, #1f7a8c);
+      color: #f5fbfc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+    .review-user-info { flex: 1; }
+    .review-user-name { font-weight: bold; font-size: 14px; color: #062c36; display: flex; align-items: center; gap: 5px; }
+    .verified-purchase-badge {
+      display: inline-block;
+      background: #00a800;
+      color: #fff;
+      font-size: 8.5px;
+      font-weight: bold;
+      padding: 2px 6px;
+      border-radius: 8px;
+      letter-spacing: 0.2px;
+    }
+    .review-user-location { font-size: 11px; color: #3d6b76; }
+    .review-stars { color: #ffc107; font-size: 14px; letter-spacing: 1px; margin-bottom: 4px; }
+    .review-text { font-size: 13px; color: #14343c; line-height: 1.45; font-weight: 600; }
+    .review-date { font-size: 10.5px; color: #6b97a1; margin-top: 5px; text-align: right; }
+    .review-share-btn {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: #25D366;
+      color: #fff;
+      border: none;
+      border-radius: 14px;
+      padding: 3px 8px;
+      font-size: 9.5px;
+      font-weight: bold;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .wa-screenshot-box {
+      background: #dde8e4;
+      border-radius: 12px;
+      padding: 12px 10px;
+      margin-bottom: 14px;
+      text-align: left;
+      border: 1px solid #a9c4bd;
+    }
+    .wa-screenshot-header {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 8px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid #bcd1cb;
+    }
+    .wa-green-dot {
+      width: 8px;
+      height: 8px;
+      background: #25D366;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .wa-screenshot-label { font-size: 11px; font-weight: bold; color: #075e54; letter-spacing: 0.3px; }
+    .wa-bubble {
+      background: #dcf8c6;
+      border-radius: 10px 10px 10px 2px;
+      padding: 8px 12px;
+      margin-bottom: 6px;
+      font-size: 12.5px;
+      color: #1a1a1a;
+      line-height: 1.4;
+      position: relative;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+      max-width: 92%;
+    }
+    .wa-bubble .wa-time { font-size: 9.5px; color: #667781; text-align: right; margin-top: 2px; }
+    .wa-bubble .wa-sender { font-weight: bold; color: #075e54; font-size: 11px; margin-bottom: 2px; }
+    .wa-bubble-right { background: #dcf8c6; margin-left: auto; border-radius: 10px 10px 2px 10px; }
+    .wa-bubble-left { background: #ffffff; border-radius: 10px 10px 10px 2px; }
+    .wa-payment-tag {
+      display: inline-block;
+      background: #25D366;
+      color: #fff;
+      font-size: 10px;
+      font-weight: bold;
+      padding: 2px 8px;
+      border-radius: 10px;
+      margin-top: 4px;
+    }
+    .wa-screenshot-footer {
+      font-size: 10px;
+      color: #667781;
+      text-align: center;
+      margin-top: 6px;
+      font-style: italic;
+    }
+    .happy-customer-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, #00a800, #008500);
+      color: #fff;
+      font-size: 11px;
+      font-weight: bold;
+      padding: 3px 10px;
+      border-radius: 12px;
+      margin-bottom: 6px;
+      letter-spacing: 0.4px;
+    }
+    .view-more-reviews-btn {
+      background: #f5fbfc;
+      color: #0f4c5c;
+      border: 1.5px solid #1f7a8c;
+      padding: 8px 20px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 4px;
+      transition: all 0.2s;
+    }
+    .view-more-reviews-btn:hover { background: #dfeef0; }
+    .trust-stats-row {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .trust-stat-item {
+      background: #f5fbfc;
+      border: 1px solid #a9cdd4;
+      border-radius: 10px;
+      padding: 8px 12px;
+      min-width: 90px;
+      text-align: center;
+    }
+    .trust-stat-number { font-size: 17px; font-weight: bold; color: #0f4c5c; }
+    .trust-stat-label { font-size: 10px; color: #3d6b76; font-weight: 600; margin-top: 2px; }
+
+    .how-it-works-section {
+      width: 90%;
+      max-width: 440px;
+      margin: 10px auto;
+      background: #f5fbfc;
+      border: 2px solid #1f7a8c;
+      border-radius: 14px;
+      padding: 16px 12px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(11, 58, 69, 0.12);
+    }
+    .how-title {
+      font-size: 18px;
+      font-weight: bold;
+      color: #0f4c5c;
+      margin-bottom: 14px;
+    }
+    .how-steps {
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
+      align-items: flex-start;
+    }
+    .how-step {
+      flex: 1;
+      background: #dfeef0;
+      border-radius: 10px;
+      padding: 10px 6px;
+      border: 1px solid #a9cdd4;
+    }
+    .how-step-icon { font-size: 24px; margin-bottom: 4px; }
+    .how-step-num {
+      display: inline-block;
+      background: #0f4c5c;
+      color: #f5fbfc;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      font-size: 11px;
+      font-weight: bold;
+      line-height: 20px;
+      margin-bottom: 4px;
+    }
+    .how-step-text { font-size: 11px; font-weight: bold; color: #14343c; line-height: 1.3; }
+
+    .plan-comparison-section {
+      width: 90%;
+      max-width: 440px;
+      margin: 10px auto;
+      background: #f5fbfc;
+      border: 2px solid #1f7a8c;
+      border-radius: 14px;
+      padding: 16px 10px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(11, 58, 69, 0.12);
+    }
+    .plan-comp-title {
+      font-size: 18px;
+      font-weight: bold;
+      color: #0f4c5c;
+      margin-bottom: 12px;
+    }
+    .plan-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+    .plan-table th, .plan-table td {
+      border: 1px solid #a9cdd4;
+      padding: 8px 4px;
+      text-align: center;
+    }
+    .plan-table th {
+      background: #0f4c5c;
+      color: #f5fbfc;
+      font-size: 12px;
+      font-weight: bold;
+    }
+    .plan-table td:first-child {
+      text-align: left;
+      font-weight: bold;
+      color: #14343c;
+      font-size: 11.5px;
+    }
+    .plan-table .plan-price {
+      font-size: 16px;
+      font-weight: bold;
+      color: #0f4c5c;
+    }
+    .plan-best {
+      background: #fde68a;
+      color: #062c36;
+      font-weight: bold;
+      font-size: 10px;
+      padding: 2px 6px;
+      border-radius: 8px;
+      display: inline-block;
+      margin-top: 2px;
+    }
+    .plan-check { color: #00a800; font-weight: bold; font-size: 14px; }
+    .plan-cross { color: #cc0000; font-size: 13px; }
+
+    .payment-logos-row {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+    .payment-logo {
+      background: #fff;
+      border: 1px solid #a9cdd4;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 11px;
+      font-weight: bold;
+      color: #14343c;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+    }
+
+    .refer-earn-banner {
+      width: 90%;
+      max-width: 440px;
+      margin: 10px auto;
+      background: linear-gradient(135deg, #e3a020, #c58a10);
+      color: #062c36;
+      border-radius: 12px;
+      padding: 12px 14px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(197, 138, 16, 0.3);
+      border: 1.5px solid #fde68a;
+    }
+    .refer-earn-banner .refer-title {
+      font-size: 16px;
+      font-weight: bold;
+      margin-bottom: 4px;
+    }
+    .refer-earn-banner .refer-sub {
+      font-size: 12px;
+      opacity: 0.95;
+      font-weight: 600;
+    }
+
+    .faq-section {
+      width: 90%;
+      max-width: 440px;
+      margin: 10px auto;
+      background: #f5fbfc;
+      border: 2px solid #1f7a8c;
+      border-radius: 14px;
+      padding: 16px 12px;
+      box-shadow: 0 4px 12px rgba(11, 58, 69, 0.12);
+    }
+    .faq-title {
+      font-size: 18px;
+      font-weight: bold;
+      color: #0f4c5c;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+    .faq-item {
+      border-bottom: 1px dashed #a9cdd4;
+      padding: 8px 0;
+    }
+    .faq-item:last-child { border-bottom: none; }
+    .faq-question {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 13px;
+      color: #14343c;
+      padding: 4px 0;
+    }
+    .faq-question .faq-icon {
+      font-size: 16px;
+      color: #0f4c5c;
+      transition: transform 0.2s;
+      flex-shrink: 0;
+      margin-left: 8px;
+    }
+    .faq-item.open .faq-icon { transform: rotate(45deg); }
+    .faq-answer {
+      display: none;
+      font-size: 12px;
+      color: #1e5563;
+      line-height: 1.5;
+      padding: 4px 0 6px 0;
+      font-weight: 600;
+    }
+    .faq-item.open .faq-answer { display: block; }
+
+    .terms-section {
+      width: 90%;
+      max-width: 440px;
+      margin: 10px auto;
+      background: #f5fbfc;
+      border: 2px solid #1f7a8c;
+      border-radius: 14px;
+      padding: 16px 12px;
+      box-shadow: 0 4px 12px rgba(11, 58, 69, 0.12);
+    }
+    .terms-title {
+      font-size: 18px;
+      font-weight: bold;
+      color: #0f4c5c;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+    .terms-list {
+      font-size: 12px;
+      color: #14343c;
+      line-height: 1.55;
+      font-weight: 600;
+      padding-left: 18px;
+    }
+    .terms-list li { margin-bottom: 5px; }
+
+    .form-error {
+      color: #cc0000;
+      font-size: 12px;
+      font-weight: bold;
+      margin-top: 4px;
+      display: none;
+    }
+    .form-error.show { display: block; }
+
+    .help-popup {
+      position: fixed;
+      bottom: 130px;
+      right: 10px;
+      background: #f5fbfc;
+      border: 2px solid #1f7a8c;
+      border-radius: 14px;
+      padding: 12px 14px;
+      max-width: 230px;
+      box-shadow: 0 5px 16px rgba(0,0,0,0.3);
+      z-index: 1200;
+      display: none;
+      text-align: center;
+    }
+    .help-popup.show { display: block; animation: popIn 0.3s ease; }
+    @keyframes popIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+    .help-popup-title { font-size: 14px; font-weight: bold; color: #0f4c5c; margin-bottom: 6px; }
+    .help-popup-text { font-size: 12px; color: #14434e; margin-bottom: 10px; font-weight: 600; }
+    .help-popup-btn {
+      background: #25D366;
+      color: #fff;
+      font-weight: bold;
+      font-size: 12.5px;
+      padding: 7px 14px;
+      border-radius: 10px;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .help-popup-close {
+      position: absolute;
+      top: 4px;
+      right: 8px;
+      font-size: 15px;
+      color: #1f7a8c;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .success-check-anim {
+      display: inline-block;
+      animation: successPop 0.6s ease;
+    }
+    @keyframes successPop {
+      0% { transform: scale(0); opacity: 0; }
+      70% { transform: scale(1.2); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+  </style>
 </head>
 <body>
-<div id="wrap">
-  <div id="title">
-    <h1>😏 Impossible Button</h1>
-    <p>Is button ko pakdo... agar pakad sako to! 😜</p>
+
+  <div class="scroll-progress-bar" id="scrollProgressBar"></div>
+
+  <div class="hindi-ticker-bar">
+    <span class="ticker-badge">🔴 लाइव</span>
+    <div class="ticker-viewport">
+      <div class="ticker-track">
+        जो गेम बॉम्बे स्पेशल चार्ट पर निकलता है वही अगले दिन कल्याण में गिरता है • अपना सब्सक्रिप्शन प्लान चुनें और सेवा का आनंद लें • बॉम्बे स्पेशल चार्ट पर नियमित रिकॉर्ड अपडेट जारी • नया खाता बनाने के लिए "खाता बनायें" पर क्लिक करें • 3 दिन, 10 दिन और 30 दिन का एक्सेस उपलब्ध • किसी भी सहायता के लिए WhatsApp 9399051681 पर संपर्क करें •
+      </div>
+    </div>
   </div>
 
-  <button id="button">touch me!</button>
-
-  <div id="counter">
-    Koshishein: <span id="tries">0</span> · Pakda: <span id="caught">0</span>
+  <div class="limited-offer-banner">
+    ⏰ आज का ऑफर: 30 दिन का प्लान ₹1,900 (₹500 बचाएं!) — खत्म होने में
+    <span class="offer-timer" id="offerTimer">02:00:00</span>
   </div>
 
-  <button id="voiceToggle" onclick="toggleVoice()">🔊 Awaaz: ON</button>
-</div>
+  <header>
+    <div class="domain-title">BOMBAYSPECIALCHART.COM</div>
+    <div class="nav-bar">
+      <div class="hamburger" onclick="navigateTo('page-chart')">☰</div>
+      <div class="main-heading">★ BOMBAY <span>SPECIAL CHART</span> ★</div>
+    </div>
+  </header>
 
-<div id="winScreen">
-  <div class="emoji">🎉</div>
-  <h2>aji lund mera!</h2>
-  <p>Wah bhai! Tumne lund pakad liya.<br>Tum sach chutiya ho! 😄</p>
-  <button onclick="resetGame()">🔄 Phir Se Khelo</button>
-</div>
+  <div id="page-chart" class="page active">
+    <div class="description">
+      People get more from Game with a <b>BOMBAY SPECIAL CHART</b>. Most of the numbering games today offer a variety of platform that exceptionally well known, but without a doubt one of the most successful game is <b>BOMBAY SPECIAL CHART</b>.
+    </div>
 
-<script>
-const button = document.getElementById('button');
-const wrap = document.getElementById('wrap');
-const triesEl = document.getElementById('tries');
-const caughtEl = document.getElementById('caught');
-const winScreen = document.getElementById('winScreen');
-const voiceToggle = document.getElementById('voiceToggle');
+    <div class="trust-badges-row">
+      <div class="trust-badge">✅ 100% Secure Payment</div>
+      <div class="trust-badge">🔒 SSL Encrypted</div>
+      <div class="trust-badge">⚡ Instant Activation</div>
+      <div class="trust-badge">📞 24/7 Support</div>
+    </div>
 
-let tries = 0;
-let caught = 0;
-let dodging = true;
-let voiceOn = true;
+    <div class="yellow-container">
+      <div class="nav-action-row">
+        <button class="btn btn-blue" onclick="scrollToBottom()">⬇ Go to Bottom</button>
+        <button class="btn-play-game" onclick="navigateTo('page-game')">✨ Play Game / गेम खेलें</button>
+      </div>
 
-// ---------- Voice Setup ----------
-let synth = window.speechSynthesis;
-let voices = [];
-function loadVoices() { voices = synth.getVoices(); }
-if (synth) {
-  synth.onvoiceschanged = loadVoices;
-  loadVoices();
-}
+      <div class="chart-wrapper">
+        <div class="chart-header">BOMBAY SPECIAL PANEL RECORD</div>
+        <table id="panel-table">
+          <colgroup>
+            <col class="col-date">
+            <col class="col-day">
+            <col class="col-day">
+            <col class="col-day">
+            <col class="col-day">
+            <col class="col-day">
+            <col class="col-day">
+          </colgroup>
+          <thead>
+            <tr>
+              <th class="days-header">Date</th>
+              <th class="days-header">Mon</th>
+              <th class="days-header">Tue</th>
+              <th class="days-header">Wed</th>
+              <th class="days-header">Thu</th>
+              <th class="days-header">Fri</th>
+              <th class="days-header">Sat</th>
+            </tr>
+          </thead>
+          <tbody id="chart-body">
+            <tr>
+              <td colspan="7" style="padding: 25px; font-weight: bold; color: #0f4c5c;">
+                Loading Chart Data from Sheet...
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
 
-// Mazedaar dialogues (Hinglish, koi gaali nahi)
-const dodgeLines = [
-  'lavda ka bal!',
-  'moot ka bulbula rahul chulbula!',
-  'madarjad!',
-  'lavda pakad!',
-  'rahul bhosdiwala!',
-  
-  'kyu re madarchod!'
-];
+      <div class="access-account-box">
+        <div class="access-box-title">ACCESS TO PANEL CHART</div>
+        <button class="btn-create-account" onclick="navigateTo('page-remove-lock')">Create Account / खाता बनायें 👤</button>
+      </div>
 
-const catchLines = [
-  'Are! Pakad gaye!',
-  'Wah bhai, tumne pakad liya!',
-  'Bahut badhiya!'
-];
+      <div class="why-choose-section">
+        <div class="why-choose-title">💎 Why Choose Us / हमें क्यों चुनें</div>
+        <div class="why-item"><span class="why-icon">✅</span> 56,000+ Happy Customers</div>
+        <div class="why-item"><span class="why-icon">📈</span> 98% Success Rate</div>
+        <div class="why-item"><span class="why-icon">⚡</span> Instant Activation</div>
+        <div class="why-item"><span class="why-icon">💬</span> 24/7 WhatsApp Support</div>
+        <div class="why-item"><span class="why-icon">🔒</span> 100% Secure Payment</div>
+      </div>
 
-function speak(text) {
-  if (!voiceOn || !synth) return;
-  synth.cancel();
-  const utter = new SpeechSynthesisUtterance(text);
-  utter.lang = 'hi-IN';
-  utter.rate = 1.1;
-  utter.pitch = 1.2;
-  const female = voices.find(v =>
-    v.lang.startsWith('hi') && /female|woman|priya|ananya|swara/i.test(v.name)
-  ) || voices.find(v => v.lang.startsWith('hi'))
-    || voices.find(v => v.lang.startsWith('en-IN'));
-  if (female) utter.voice = female;
-  synth.speak(utter);
-}
+      <div class="how-it-works-section">
+        <div class="how-title">🚀 How It Works / कैसे काम करता है</div>
+        <div class="how-steps">
+          <div class="how-step">
+            <div class="how-step-icon">👤</div>
+            <div class="how-step-num">1</div>
+            <div class="how-step-text">खाता बनाएं<br>Create Account</div>
+          </div>
+          <div class="how-step">
+            <div class="how-step-icon">💳</div>
+            <div class="how-step-num">2</div>
+            <div class="how-step-text">पेमेंट करें<br>Make Payment</div>
+          </div>
+          <div class="how-step">
+            <div class="how-step-icon">🔓</div>
+            <div class="how-step-num">3</div>
+            <div class="how-step-text">लॉक खोलें<br>Unlock & Play</div>
+          </div>
+        </div>
+      </div>
 
-function toggleVoice() {
-  voiceOn = !voiceOn;
-  voiceToggle.textContent = voiceOn ? '🔊 Awaaz: ON' : '🔇 Awaaz: OFF';
-  if (!voiceOn && synth) synth.cancel();
-}
+      <div class="plan-comparison-section">
+        <div class="plan-comp-title">📊 Plans Comparison / प्लान तुलना</div>
+        <table class="plan-table">
+          <thead>
+            <tr>
+              <th>Feature</th>
+              <th>3 Days</th>
+              <th>10 Days</th>
+              <th>30 Days</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Price</td>
+              <td class="plan-price">₹950</td>
+              <td class="plan-price">₹1,400</td>
+              <td class="plan-price">₹1,900</td>
+            </tr>
+            <tr>
+              <td>Daily Record</td>
+              <td class="plan-check">✅</td>
+              <td class="plan-check">✅</td>
+              <td class="plan-check">✅</td>
+            </tr>
+            <tr>
+              <td>WhatsApp Support</td>
+              <td class="plan-check">✅</td>
+              <td class="plan-check">✅</td>
+              <td class="plan-check">✅</td>
+            </tr>
+            <tr>
+              <td>Instant Lock Open</td>
+              <td class="plan-check">✅</td>
+              <td class="plan-check">✅</td>
+              <td class="plan-check">✅</td>
+            </tr>
+            <tr>
+              <td>Best Value</td>
+              <td class="plan-cross">—</td>
+              <td class="plan-cross">—</td>
+              <td><span class="plan-best">⭐ BEST</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
 
-// ---------- Dodge ----------
-function dodge() {
-  if (!dodging) return;
-  const rect = button.getBoundingClientRect();
-  const w = wrap.clientWidth;
-  const h = wrap.clientHeight;
-  const minX = 20;
-  const maxX = w - rect.width - 20;
-  const minY = 140;
-  const maxY = h - rect.height - 100;
-  const newX = Math.random() * (maxX - minX) + minX;
-  const newY = Math.random() * (maxY - minY) + minY;
-  button.style.left = newX + 'px';
-  button.style.top = newY + 'px';
-}
+      <div class="refer-earn-banner">
+        <div class="refer-title">🎁 Refer & Earn / दोस्त को रेफर करें</div>
+        <div class="refer-sub">दोस्त को रेफर करें और ₹200 कमाएं! WhatsApp पर पूछें</div>
+      </div>
 
-// Mouse ke paas aane par bhaago + kabhi-kabhi bolo
-document.addEventListener('mousemove', (e) => {
-  if (!dodging) return;
-  const rect = button.getBoundingClientRect();
-  const btnCenterX = rect.left + rect.width / 2;
-  const btnCenterY = rect.top + rect.height / 2;
-  const dist = Math.hypot(e.clientX - btnCenterX, e.clientY - btnCenterY);
-  if (dist < 80) {
-    dodge();
-    if (Math.random() < 0.3) {
-      speak(dodgeLines[Math.floor(Math.random() * dodgeLines.length)]);
+      <div class="registered-accounts-box">
+        <div class="reg-label"><span class="live-dot"></span> REGISTERED ACCOUNTS</div>
+        <div class="reg-count" id="reg-account-counter">56,000</div>
+        <div class="reg-sub">लाइव जुड़े सदस्य • Active Verified Accounts</div>
+      </div>
+
+      <div class="happy-customers-section" id="happy-customers-section">
+        <div class="happy-customer-badge">✅ 100% VERIFIED CUSTOMERS</div>
+        <div class="happy-section-title">😊 Happy Customers</div>
+        <div class="happy-section-subtitle">हजारों संतुष्ट सदस्यों का भरोसा</div>
+
+        <div class="overall-rating-box">
+          <span class="stars">★★★★★</span>
+          <span class="rating-num">4.9 / 5</span>
+          <span style="font-size: 11px; opacity: 0.85;">(12,450+ Reviews)</span>
+        </div>
+
+        <div class="trust-stats-row">
+          <div class="trust-stat-item">
+            <div class="trust-stat-number">56,000+</div>
+            <div class="trust-stat-label">Total Members</div>
+          </div>
+          <div class="trust-stat-item">
+            <div class="trust-stat-number">98%</div>
+            <div class="trust-stat-label">Success Rate</div>
+          </div>
+          <div class="trust-stat-item">
+            <div class="trust-stat-number">24/7</div>
+            <div class="trust-stat-label">Support</div>
+          </div>
+        </div>
+
+        <div class="review-card">
+          <a class="review-share-btn" href="https://wa.me/?text=Bombay%20Special%20Chart%20-%20बहुत%20शानदार%20सर्विस!%2056,000%2B%20happy%20customers.%20https://bombayspecialchart.com" target="_blank" rel="noopener">📤 Share</a>
+          <div class="review-header">
+            <div class="review-avatar">रा</div>
+            <div class="review-user-info">
+              <div class="review-user-name">राहुल शर्मा <span class="verified-purchase-badge">✅ Verified</span></div>
+              <div class="review-user-location">📍 दिल्ली</div>
+            </div>
+          </div>
+          <div class="review-stars">★★★★★</div>
+          <div class="review-text">"बहुत ही शानदार सर्विस है! बॉम्बे स्पेशल चार्ट पर जो गेम निकलता है वही अगले दिन कल्याण में गिरता है। मैंने 30 दिन का प्लान लिया और अच्छा फायदा हुआ।"</div>
+          <div class="review-date">2 दिन पहले</div>
+        </div>
+
+        <div class="review-card">
+          <a class="review-share-btn" href="https://wa.me/?text=Bombay%20Special%20Chart%20-%20पहले%20मुझे%20भरोसा%20नहीं%20था%20लेकिन%20अब%20मिल%20गया%20रिजल्ट!%20https://bombayspecialchart.com" target="_blank" rel="noopener">📤 Share</a>
+          <div class="review-header">
+            <div class="review-avatar">अ</div>
+            <div class="review-user-info">
+              <div class="review-user-name">अमित वर्मा <span class="verified-purchase-badge">✅ Verified</span></div>
+              <div class="review-user-location">📍 मुंबई</div>
+            </div>
+          </div>
+          <div class="review-stars">★★★★★</div>
+          <div class="review-text">"पहले मुझे भरोसा नहीं था लेकिन जब मैंने खाता बनाया और पेमेंट किया तो सच में रिजल्ट मिला। एडमिन का सपोर्ट भी बहुत अच्छा है। WhatsApp पर तुरंत जवाब मिलता है।"</div>
+          <div class="review-date">5 दिन पहले</div>
+        </div>
+
+        <div class="review-card">
+          <a class="review-share-btn" href="https://wa.me/?text=Bombay%20Special%20Chart%20-%203%20दिन%20में%20पैसा%20वापस!%20https://bombayspecialchart.com" target="_blank" rel="noopener">📤 Share</a>
+          <div class="review-header">
+            <div class="review-avatar">सु</div>
+            <div class="review-user-info">
+              <div class="review-user-name">सुरेश पटेल <span class="verified-purchase-badge">✅ Verified</span></div>
+              <div class="review-user-location">📍 अहमदाबाद</div>
+            </div>
+          </div>
+          <div class="review-stars">★★★★★</div>
+          <div class="review-text">"3 दिन का प्लान लिया था सिर्फ ₹950 में और 2 दिन में ही पैसा वापस निकल गया। बहुत ही भरोसेमंद प्लेटफॉर्म है। सबको recommend करता हूं।"</div>
+          <div class="review-date">1 हफ्ते पहले</div>
+        </div>
+
+        <div class="review-card">
+          <a class="review-share-btn" href="https://wa.me/?text=Bombay%20Special%20Chart%20-%20वरदान%20साबित%20हुआ!%20https://bombayspecialchart.com" target="_blank" rel="noopener">📤 Share</a>
+          <div class="review-header">
+            <div class="review-avatar">वि</div>
+            <div class="review-user-info">
+              <div class="review-user-name">विक्रम सिंह <span class="verified-purchase-badge">✅ Verified</span></div>
+              <div class="review-user-location">📍 जयपुर</div>
+            </div>
+          </div>
+          <div class="review-stars">★★★★★</div>
+          <div class="review-text">"बॉम्बे स्पेशल चार्ट मेरे लिए वरदान साबित हुआ है। रोज़ का रिकॉर्ड अपडेट रहता है और लॉक खुलने के बाद सब कुछ साफ दिखता है। एडमिन भाई का बहुत-बहुत धन्यवाद!"</div>
+          <div class="review-date">3 दिन पहले</div>
+        </div>
+
+        <div class="review-card">
+          <a class="review-share-btn" href="https://wa.me/?text=Bombay%20Special%20Chart%20-%205%20स्टार%20योग्य%20प्लेटफॉर्म!%20https://bombayspecialchart.com" target="_blank" rel="noopener">📤 Share</a>
+          <div class="review-header">
+            <div class="review-avatar">दी</div>
+            <div class="review-user-info">
+              <div class="review-user-name">दीपक यादव <span class="verified-purchase-badge">✅ Verified</span></div>
+              <div class="review-user-location">📍 लखनऊ</div>
+            </div>
+          </div>
+          <div class="review-stars">★★★★★</div>
+          <div class="review-text">"बहुत ही अच्छा सर्विस! 10 दिन का प्लान लिया और रोज़ का गेम मिल रहा है। WhatsApp पर सपोर्ट टीम हमेशा उपलब्ध रहती है। 5 स्टार योग्य प्लेटफॉर्म।"</div>
+          <div class="review-date">6 दिन पहले</div>
+        </div>
+
+        <div class="wa-screenshot-box">
+          <div class="wa-screenshot-header">
+            <span class="wa-green-dot"></span>
+            <span class="wa-screenshot-label">📱 WhatsApp Chat Screenshot</span>
+          </div>
+          <div class="wa-bubble wa-bubble-right">
+            <div class="wa-sender">Admin ✅</div>
+            बधाई हो! आपका भुगतान बॉम्बे स्पेशल चार्ट पर प्राप्त हुआ 🎉 आपका 30 दिन का सब्सक्रिप्शन सक्रिय कर दिया गया है।
+            <div class="wa-time">10:32 AM ✔✔</div>
+          </div>
+          <div class="wa-bubble wa-bubble-left">
+            <div class="wa-sender">राहुल शर्मा</div>
+            भाई बहुत बढ़िया! पहले ही दिन रिजल्ट मिल गया। आपका सिस्टम 100% सही है। 👍
+            <div class="wa-time">10:35 AM</div>
+          </div>
+          <div class="wa-bubble wa-bubble-right">
+            <div class="wa-sender">Admin ✅</div>
+            धन्यवाद! आपकी सेवा में हमेशा तत्पर हैं। किसी भी सहायता के लिए WhatsApp करें। 🙏
+            <div class="wa-time">10:36 AM ✔✔</div>
+          </div>
+          <div class="wa-payment-tag">✅ Payment Verified • ₹1,900</div>
+          <div class="wa-screenshot-footer">— Real WhatsApp Conversation —</div>
+        </div>
+
+        <div class="wa-screenshot-box">
+          <div class="wa-screenshot-header">
+            <span class="wa-green-dot"></span>
+            <span class="wa-screenshot-label">📱 WhatsApp Chat Screenshot</span>
+          </div>
+          <div class="wa-bubble wa-bubble-left">
+            <div class="wa-sender">अमित वर्मा</div>
+            भाई मैंने ₹950 का 3 दिन का प्लान लिया है। कृपया मेरा खाता चालू कर दें। 🙏
+            <div class="wa-time">02:15 PM</div>
+          </div>
+          <div class="wa-bubble wa-bubble-right">
+            <div class="wa-sender">Admin ✅</div>
+            ✅ भुगतान प्राप्त हुआ! आपका 3 दिन का एक्सेस चालू कर दिया गया है। अभी लॉक खुल गया है, चार्ट देखें।
+            <div class="wa-time">02:18 PM ✔✔</div>
+          </div>
+          <div class="wa-bubble wa-bubble-left">
+            <div class="wa-sender">अमित वर्मा</div>
+            मिल गया भाई! बहुत जल्दी सर्विस है। धन्यवाद! ⭐⭐⭐⭐⭐
+            <div class="wa-time">02:20 PM</div>
+          </div>
+          <div class="wa-payment-tag">✅ Payment Verified • ₹950</div>
+          <div class="wa-screenshot-footer">— Real WhatsApp Conversation —</div>
+        </div>
+
+        <div class="wa-screenshot-box">
+          <div class="wa-screenshot-header">
+            <span class="wa-green-dot"></span>
+            <span class="wa-screenshot-label">📱 WhatsApp Chat Screenshot</span>
+          </div>
+          <div class="wa-bubble wa-bubble-right">
+            <div class="wa-sender">Admin ✅</div>
+            आपका 10 दिन का प्लान सक्रिय हो गया है। रोज़ का पैनल रिकॉर्ड देखने के लिए चार्ट पर जाएं।
+            <div class="wa-time">09:05 AM ✔✔</div>
+          </div>
+          <div class="wa-bubble wa-bubble-left">
+            <div class="wa-sender">सुरेश पटेल</div>
+            भाई 10 दिन में मैंने अच्छा खासा फायदा कमाया। आपका चार्ट 100% सटीक है। सबको बताऊंगा! 🎉
+            <div class="wa-time">09:12 AM</div>
+          </div>
+          <div class="wa-bubble wa-bubble-right">
+            <div class="wa-sender">Admin ✅</div>
+            बहुत-बहुत धन्यवाद! आपके जैसे सदस्यों के भरोसे से ही यह प्लेटफॉर्म चल रहा है। 🙏
+            <div class="wa-time">09:14 AM ✔✔</div>
+          </div>
+          <div class="wa-payment-tag">✅ Payment Verified • ₹1,400</div>
+          <div class="wa-screenshot-footer">— Real WhatsApp Conversation —</div>
+        </div>
+
+        <button class="view-more-reviews-btn" onclick="alert('और भी reviews जल्द ही आ रहे हैं! WhatsApp पर संपर्क करें: 9399051681')">📖 View More Reviews</button>
+      </div>
+
+      <div class="faq-section">
+        <div class="faq-title">❓ Frequently Asked Questions</div>
+
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            खाता कैसे बनाएं? / How to create account?
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">"Create Account / खाता बनायें" बटन पर क्लिक करें, अपना नाम और मोबाइल नंबर डालें, फिर Submit करें। इसके बाद पेमेंट पेज पर जाएं।</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            पेमेंट कैसे करें? / How to make payment?
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">QR Code स्कैन करें (Paytm/PhonePe/GPay), अपना प्लान चुनें (3/10/30 दिन), पेमेंट करें और स्क्रीनशॉट WhatsApp पर भेजें।</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            लॉक कब खुलता है? / When does lock open?
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">पेमेंट verify होने के बाद (लगभग 2 मिनट में) आपका लॉक अपने-आप खुल जाता है। आप तुरंत पैनल रिकॉर्ड देख सकते हैं।</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            रिफंड मिलता है क्या? / Is refund available?
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">डिजिटल सर्विस होने के कारण पेमेंट के बाद रिफंड नहीं मिलता। लेकिन किसी भी समस्या के लिए WhatsApp पर 24/7 सहायता उपलब्ध है।</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            कौन सा प्लान सबसे अच्छा है? / Which plan is best?
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">30 दिन का प्लान (₹1,900) सबसे best value है — रोज़ की लागत सिर्फ ₹63 पड़ती है। नए users 3 दिन (₹950) से शुरू कर सकते हैं।</div>
+        </div>
+      </div>
+
+      <div class="terms-section">
+        <div class="terms-title">📜 Terms & Refund Policy</div>
+        <ul class="terms-list">
+          <li>यह सेवा केवल 18+ उम्र के users के लिए है।</li>
+          <li>पेमेंट के बाद डिजिटल सर्विस होने के कारण रिफंड नहीं मिलता।</li>
+          <li>सभी payments 100% secure और encrypted हैं।</li>
+          <li>Service "as-is" basis पर उपलब्ध है।</li>
+          <li>किसी भी समस्या के लिए WhatsApp: 9399051681 पर संपर्क करें।</li>
+          <li>Admin किसी भी समय सेवा के नियमों में बदलाव कर सकता है।</li>
+        </ul>
+      </div>
+
+      <a href="https://wa.me/919399051681?text=Hello%20Admin%2C%20mujhe%20Bombay%20Special%20Chart%20ke%20baare%20mein%20jaankari%20chahiye." target="_blank" rel="noopener" class="btn btn-whatsapp">💬 WhatsApp: 9399051681</a>
+
+      <div class="nav-action-row">
+        <button class="btn btn-blue" onclick="scrollToTop()">⬆ Go to Top</button>
+        <button class="btn-play-game" onclick="navigateTo('page-game')">✨ Play Game / गेम खेलें</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="page-game" class="page">
+    <div class="yellow-container">
+      <div class="game-screen-card">
+        <div class="game-screen-badge">★ BOMBAY SPECIAL GAME ZONE ★</div>
+        <div class="game-screen-title">Play Game / गेम खेलें 🎮</div>
+        <div class="game-highlight-banner">
+          जो गेम बॉम्बे स्पेशल चार्ट पर निकलता है वही अगले दिन कल्याण में गिरता है • अपना सब्सक्रिप्शन प्लान चुनें और सेवा का आनंद लें 🌟
+        </div>
+        <div class="game-steps-list">
+          <div class="game-step-item">1️⃣ सबसे पहले अपना खाता बनायें (Create Account) पर क्लिक करें।</div>
+          <div class="game-step-item">2️⃣ 3 दिन (₹950), 10 दिन (₹1,400) या 30 दिन (₹1,900) का सब्सक्रिप्शन प्लान चुनें।</div>
+          <div class="game-step-item">3️⃣ लॉक खुलने के बाद रोज़ का पैनल रिकॉर्ड और अगला गेम देखें।</div>
+        </div>
+        <div class="game-cta-stack">
+          <button class="btn-create-account" onclick="navigateTo('page-remove-lock')">Create Account / खाता बनायें 👤</button>
+          <a href="https://wa.me/919399051681?text=Hello%20Admin%2C%20mujhe%20Bombay%20Special%20Chart%20me%20game%20khelna%20hai." target="_blank" rel="noopener" class="btn btn-whatsapp">💬 WhatsApp Help: 9399051681</a>
+          <button class="btn btn-blue" onclick="navigateTo('page-chart')">⬅ Back to Chart</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="page-remove-lock" class="page">
+    <div class="yellow-container">
+      <div class="remove-lock-heading">Create Account / खाता बनायें 👤</div>
+      <form id="remove-lock-form" onsubmit="submitRemoveLock(event)" style="width: 100%; max-width: 340px; display: flex; flex-direction: column; align-items: center;">
+        <div class="form-group">
+          <label for="rlName">Name / नाम*</label>
+          <input type="text" id="rlName" placeholder="Your name / अपना नाम" required oninput="saveFormDraft()">
+          <div class="form-error" id="nameError">❌ कृपया अपना नाम डालें</div>
+        </div>
+        <div class="form-group">
+          <label for="rlPhone">Phone Number / मोबाइल नंबर*</label>
+          <input type="tel" id="rlPhone" placeholder="Your phone number / मोबाइल नंबर" required oninput="saveFormDraft()">
+          <div class="form-error" id="phoneError">❌ कृपया 10 अंकों का सही मोबाइल नंबर डालें</div>
+        </div>
+        <button type="submit" class="btn btn-green">Submit</button>
+        <a href="https://wa.me/919399051681?text=Hello%20Admin%2C%20mujhe%20Bombay%20Special%20Chart%20me%20khata%20banwana%20hai." target="_blank" rel="noopener" class="btn btn-whatsapp" style="font-size: 15px; padding: 10px 20px;">💬 Help on WhatsApp</a>
+        <button type="button" class="btn btn-blue" onclick="navigateTo('page-chart')" style="margin-top: 10px;">⬅ Back to Chart</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="page-charges" class="page">
+    <div class="yellow-container">
+      <div class="charges-container">
+        <div class="charges-heading">Unlock Charges 🔑</div>
+        <div class="charge-item">
+          <div class="charge-text-hi">3 दिन के लिए लॉक खोलने का चार्ज</div>
+          <div class="charge-text-en">(The Unlock Charge For 3 Days.)</div>
+          <div class="charge-price">₹ 950 /-</div>
+        </div>
+        <div class="charge-item">
+          <div class="charge-text-hi">10 दिन के लिए लॉक खोलने का चार्ज</div>
+          <div class="charge-text-en">(The Unlock Charge For 10 Days.)</div>
+          <div class="charge-price">₹ 1,400 /-</div>
+        </div>
+        <div class="charge-item">
+          <div class="charge-text-hi">30 दिन के लिए लॉक खोलने का चार्ज</div>
+          <div class="charge-text-en">(The Unlock Charge For 30 Days.)</div>
+          <div class="charge-price">₹ 1,900 /-</div>
+        </div>
+        <div style="text-align: center; margin-top: 25px;">
+          <div class="qr-box">
+            <img src="paytm-png.jpeg" alt="Payment QR Code">
+          </div>
+          <div class="payment-logos-row">
+            <div class="payment-logo">💳 UPI</div>
+            <div class="payment-logo">📱 Paytm</div>
+            <div class="payment-logo">📲 PhonePe</div>
+            <div class="payment-logo">🟢 GPay</div>
+          </div>
+        </div>
+        <div style="text-align: center; margin-top: 30px;">
+          <button class="btn btn-green" onclick="navigateTo('page-payment-info')">Next: Payment Info ➔</button>
+          <br>
+          <a href="https://wa.me/919399051681?text=Hello%20Admin%2C%20maine%20Bombay%20Special%20Chart%20unlock%20payment%20kiya%20hai." target="_blank" rel="noopener" class="btn btn-whatsapp" style="font-size: 15px; padding: 10px 20px;">💬 Send Screenshot on WhatsApp</a>
+          <br>
+          <button class="btn btn-blue" onclick="navigateTo('page-remove-lock')" style="margin-top: 10px;">⬅ Back</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="page-payment-info" class="page">
+    <div class="yellow-container">
+      <div class="payment-info-container">
+        <div class="payment-info-heading">Payment Info.</div>
+        <form id="payment-info-form" onsubmit="submitPaymentInfo(event)">
+          <div class="form-group">
+            <label>Upload Payment Screenshot*</label>
+            <div class="file-upload-box">
+              <label for="paymentSlip" class="choose-file-btn">Choose File</label>
+              <input type="file" id="paymentSlip" accept="image/*" onchange="updateFileName(this)" required>
+              <span class="file-chosen-text" id="file-chosen-label">No file chosen</span>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Amount (रकम)*</label>
+            <input type="text" placeholder="XXXX" required>
+          </div>
+          <div class="form-group">
+            <label>Select Unlock Days (दिन को चुनें)*</label>
+            <div class="radio-stack">
+              <label><input type="radio" name="unlockDays" value="30" required> 30 Day</label>
+              <label><input type="radio" name="unlockDays" value="10"> 10 Day</label>
+              <label><input type="radio" name="unlockDays" value="3"> 3 Day</label>
+            </div>
+          </div>
+          <div style="text-align: center; display: flex; gap: 10px; justify-content: center;">
+            <button type="submit" class="btn btn-green">Submit</button>
+            <button type="button" class="btn btn-blue" onclick="navigateTo('page-charges')">⬅ Back</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== TIMER WITH PROGRESS RING ===== -->
+  <div id="page-timer" class="page">
+    <div class="yellow-container">
+      <div class="timer-container">
+        <div class="timer-instruction">After Verification is Complete Click On Submit Button</div>
+        <div class="timer-title">Please wait for verification</div>
+
+        <div class="timer-ring-wrapper">
+          <svg class="timer-ring-svg" viewBox="0 0 200 200">
+            <circle class="timer-ring-bg" cx="100" cy="100" r="90"></circle>
+            <circle class="timer-ring-progress" id="timerRingProgress" cx="100" cy="100" r="90"></circle>
+          </svg>
+          <div class="timer-ring-text" id="countdown-clock">02:00</div>
+          <div class="timer-ring-label">Verification</div>
+        </div>
+
+        <div class="timer-bar-wrapper">
+          <div class="timer-bar-bg">
+            <div class="timer-bar-fill" id="timerBarFill"></div>
+          </div>
+          <div class="timer-bar-text" id="timerBarText">100% — 120 seconds left</div>
+        </div>
+
+        <button type="button" class="btn btn-green" onclick="finishTimerSubmission()">Submit</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="page-success" class="page">
+    <div class="yellow-container" style="text-align: center; padding-top: 40px;">
+      <div style="background: #fff; padding: 30px 20px; border-radius: 14px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); max-width: 400px; margin: 0 auto;">
+        <div class="success-check-anim" style="font-size: 50px; color: #00a800; margin-bottom: 15px;">✔</div>
+        <div style="font-size: 18px; font-weight: bold; color: #0f4c5c; line-height: 1.6; margin-bottom: 20px;">
+          Thank you, apka खाता aur payment safal raha. Admin dwara check karne ke baad access chalu kar diya jayega.
+        </div>
+        <a href="https://wa.me/919399051681?text=Hello%20Admin%2C%20maine%20Bombay%20Special%20Chart%20ka%20khata%20aur%20payment%20submit%20kar%20diya%20hai." target="_blank" rel="noopener" class="btn btn-whatsapp" style="font-size: 15px; padding: 10px 22px; margin-bottom: 10px;">💬 Confirm on WhatsApp</a>
+        <br>
+        <button class="btn btn-green" onclick="navigateTo('page-chart')" style="padding: 10px 25px; font-size: 15px;">Return to Chart</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="help-popup" id="helpPopup">
+    <span class="help-popup-close" onclick="closeHelpPopup()">✕</span>
+    <div class="help-popup-title">👋 क्या आपको मदद चाहिए?</div>
+    <div class="help-popup-text">हमसे WhatsApp पर बात करें — तुरंत जवाब मिलेगा!</div>
+    <a href="https://wa.me/919399051681?text=Hello%20Admin%2C%20mujhe%20madad%20chahiye." target="_blank" rel="noopener" class="help-popup-btn">💬 WhatsApp पर बात करें</a>
+  </div>
+
+  <div id="live-toast" class="live-toast">
+    <div class="live-toast-title">🟢 LIVE • लाइव अपडेट 🔊</div>
+    <div id="live-toast-msg">जो गेम बॉम्बे स्पेशल चार्ट पर निकलता है वही अगले दिन कल्याण में गिरता है • अपना सब्सक्रिप्शन प्लान चुनें और सेवा का आनंद लें</div>
+  </div>
+
+  <button class="floating-top" id="floatingTop" onclick="scrollToTop()">⬆</button>
+
+  <a href="https://wa.me/919399051681?text=Hello%20Admin%2C%20mujhe%20Bombay%20Special%20Chart%20ke%20baare%20mein%20baat%20karni%20hai." target="_blank" rel="noopener" class="floating-wa">
+    <span class="online-dot"></span> 💬 WhatsApp
+  </a>
+
+  <div class="sticky-cta-bar">
+    <a href="https://wa.me/919399051681?text=Hello%20Admin%2C%20mujhe%20Bombay%20Special%20Chart%20ke%20baare%20mein%20jaankari%20chahiye." target="_blank" rel="noopener" class="sticky-wa">💬 WhatsApp</a>
+    <button class="sticky-create" onclick="navigateTo('page-remove-lock')">👤 Create Account</button>
+  </div>
+
+  <footer>
+    <div class="footer-rights-box">
+      BOMBAYSPECIALCHART.COM<br>
+      ALL RIGHTS RESERVED • (2023-2026)
+    </div>
+    <div class="footer-contact">
+      Contact Admin on WhatsApp<br>
+      <a href="https://wa.me/919399051681?text=Hello%20Admin%2C%20mujhe%20Bombay%20Special%20Chart%20ke%20baare%20mein%20jaankari%20chahiye." target="_blank" rel="noopener" class="footer-wa-link">
+        💬 +91 9399051681
+      </a>
+    </div>
+  </footer>
+
+  <script>
+    window.addEventListener("scroll", () => {
+      const bar = document.getElementById("scrollProgressBar");
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      bar.style.width = pct + "%";
+      const topBtn = document.getElementById("floatingTop");
+      if (scrollTop > 300) topBtn.classList.add("show");
+      else topBtn.classList.remove("show");
+    });
+
+    (function initOfferTimer() {
+      const el = document.getElementById("offerTimer");
+      let total = 2 * 60 * 60;
+      setInterval(() => {
+        total--;
+        if (total < 0) total = 2 * 60 * 60;
+        const h = Math.floor(total / 3600);
+        const m = Math.floor((total % 3600) / 60);
+        const s = total % 60;
+        el.textContent = `${h < 10 ? '0' : ''}${h}:${m < 10 ? '0' : ''}${m}:${s < 10 ? '0' : ''}${s}`;
+      }, 1000);
+    })();
+
+    function closeHelpPopup() {
+      document.getElementById("helpPopup").classList.remove("show");
+      localStorage.setItem("bombayHelpShown", "1");
     }
-  }
-});
+    (function initHelpPopup() {
+      if (localStorage.getItem("bombayHelpShown") === "1") return;
+      setTimeout(() => {
+        document.getElementById("helpPopup").classList.add("show");
+      }, 12000);
+    })();
 
-// Touch ke liye
-document.addEventListener('touchmove', (e) => {
-  if (!dodging) return;
-  const t = e.touches[0];
-  const rect = button.getBoundingClientRect();
-  const btnCenterX = rect.left + rect.width / 2;
-  const btnCenterY = rect.top + rect.height / 2;
-  const dist = Math.hypot(t.clientX - btnCenterX, t.clientY - btnCenterY);
-  if (dist < 90) {
-    dodge();
-    if (Math.random() < 0.3) {
-      speak(dodgeLines[Math.floor(Math.random() * dodgeLines.length)]);
+    function saveFormDraft() {
+      const name = document.getElementById("rlName").value;
+      const phone = document.getElementById("rlPhone").value;
+      localStorage.setItem("bombayFormName", name);
+      localStorage.setItem("bombayFormPhone", phone);
     }
-  }
-}, { passive: true });
+    (function loadFormDraft() {
+      const name = localStorage.getItem("bombayFormName");
+      const phone = localStorage.getItem("bombayFormPhone");
+      if (name) document.getElementById("rlName").value = name;
+      if (phone) document.getElementById("rlPhone").value = phone;
+    })();
 
-// Click attempt
-button.addEventListener('click', (e) => {
-  if (!dodging) return;
-  tries++;
-  triesEl.textContent = tries;
-  if (Math.random() < 0.05 || tries >= 15) {
-    dodging = false;
-    caught++;
-    caughtEl.textContent = caught;
-    button.textContent = '😱 Pakad Gaye!';
-    button.style.background = 'linear-gradient(135deg, #22c55e, #06b6d4)';
-    speak(catchLines[Math.floor(Math.random() * catchLines.length)]);
-    showWin();
-  } else {
-    dodge();
-    speak(dodgeLines[Math.floor(Math.random() * dodgeLines.length)]);
-  }
-});
+    function initRegisteredCounter() {
+      const counterEl = document.getElementById("reg-account-counter");
+      if (!counterEl) return;
+      const baseStart = 56000;
+      const startEpoch = new Date("2026-12-15T00:00:00Z").getTime();
+      const now = Date.now();
+      const elapsedSeconds = Math.max(0, Math.floor((now - startEpoch) / 1000));
+      let currentCount = baseStart + Math.floor(elapsedSeconds / 180);
+      function renderCount() { counterEl.textContent = currentCount.toLocaleString("en-IN"); }
+      renderCount();
+      setInterval(() => {
+        currentCount += Math.floor(Math.random() * 2) + 1;
+        renderCount();
+      }, 4500);
+    }
 
-function showWin() { winScreen.style.display = 'flex'; }
+    let selectedFemaleVoice = null;
+    function loadFemaleVoice() {
+      if (!("speechSynthesis" in window)) return;
+      const voices = window.speechSynthesis.getVoices();
+      if (!voices || voices.length === 0) return;
+      const hindiVoices = voices.filter(v => (v.lang || "").toLowerCase().startsWith("hi"));
+      const femaleKeywords = ["female", "woman", "girl", "lekha", "heera", "swara", "aditi", "priya", "neerja", "google हिन्दी", "google hindi"];
+      selectedFemaleVoice =
+        hindiVoices.find(v => femaleKeywords.some(k => (v.name || "").toLowerCase().includes(k))) ||
+        hindiVoices[0] ||
+        voices.find(v => femaleKeywords.some(k => (v.name || "").toLowerCase().includes(k))) ||
+        null;
+    }
 
-function resetGame() {
-  tries = 0;
-  caught = 0;
-  dodging = true;
-  triesEl.textContent = '0';
-  caughtEl.textContent = '0';
-  button.textContent = 'Mujhe Pakdo!';
-  button.style.background = 'linear-gradient(135deg, #ef4444, #f59e0b)';
-  winScreen.style.display = 'none';
-  const w = wrap.clientWidth;
-  const h = wrap.clientHeight;
-  button.style.left = (w / 2 - 80) + 'px';
-  button.style.top = (h / 2 - 30) + 'px';
-}
+    function speakHindiFemale(spokenText) {
+      if (!("speechSynthesis" in window)) return;
+      try {
+        loadFemaleVoice();
+        window.speechSynthesis.cancel();
 
-window.addEventListener('load', () => {
-  const w = wrap.clientWidth;
-  const h = wrap.clientHeight;
-  button.style.left = (w / 2 - 80) + 'px';
-  button.style.top = (h / 2 - 30) + 'px';
-  loadVoices();
-});
+        const parts = spokenText
+          .split(/[•।!?]|\.\s/)
+          .map(s => s.trim())
+          .filter(s => s.length > 0);
 
-window.addEventListener('resize', () => {
-  const w = wrap.clientWidth;
-  const h = wrap.clientHeight;
-  const rect = button.getBoundingClientRect();
-  if (rect.left > w - 100 || rect.top > h - 80) {
-    button.style.left = (w / 2 - 80) + 'px';
-    button.style.top = (h / 2 - 30) + 'px';
-  }
-});
-</script>
+        if (parts.length === 0) return;
+
+        let idx = 0;
+
+        function speakNext() {
+          if (idx >= parts.length) return;
+
+          const utter = new SpeechSynthesisUtterance(parts[idx]);
+          utter.lang = selectedFemaleVoice ? selectedFemaleVoice.lang : "hi-IN";
+          if (selectedFemaleVoice) utter.voice = selectedFemaleVoice;
+          utter.pitch = 1.25;
+          utter.rate = 0.78;
+          utter.volume = 1.0;
+
+          utter.onend = function () {
+            idx++;
+            setTimeout(speakNext, 600);
+          };
+
+          window.speechSynthesis.speak(utter);
+        }
+
+        speakNext();
+      } catch (err) {
+        console.warn("Voice synthesis unavailable:", err);
+      }
+    }
+
+    if ("speechSynthesis" in window) {
+      loadFemaleVoice();
+      window.speechSynthesis.onvoiceschanged = loadFemaleVoice;
+    }
+
+    let notificationTimer = null;
+    let toastHideTimer = null;
+    const defaultIntervalMs = 8000;
+
+    const notifNames = [
+      "राहुल शर्मा", "अमित वर्मा", "सुरेश पटेल", "विक्रम सिंह",
+      "दीपक यादव", "मनोज तिवारी", "राकेश कुमार", "अनिल साहू",
+      "प्रकाश गुप्ता", "संजय चौहान", "रोहित मीणा", "पंकज जोशी",
+      "नितिन अग्रवाल", "सुनील निषाद", "अजय ठाकुर", "करण राजपूत"
+    ];
+
+    const liveAnnouncements = [
+      { text: "जो गेम बॉम्बे स्पेशल चार्ट पर निकलता है वही अगले दिन कल्याण में गिरता है • अपना सब्सक्रिप्शन प्लान चुनें और सेवा का आनंद लें 🌟", speech: "जो गेम बॉम्बे स्पेशल चार्ट पर निकलता है वही अगले दिन कल्याण में गिरता है, अपना सब्सक्रिप्शन प्लान चुनें और सेवा का आनंद लें" },
+      { text: "अपना सब्सक्रिप्शन प्लान चुनें और सेवा का आनंद लें • आज का रिजल्ट देखने के लिए खाता बनायें ✨", speech: "अपना सब्सक्रिप्शन प्लान चुनें और सेवा का आनंद लें, आज का रिजल्ट देखने के लिए खाता बनायें" },
+      { text: "बधाई हो! आपका भुगतान बॉम्बे स्पेशल चार्ट पर प्राप्त हुआ 🎉", speech: "बधाई हो, आपका भुगतान बॉम्बे स्पेशल चार्ट पर प्राप्त हुआ" },
+      { text: "सदस्य ने 30 दिन का सब्सक्रिप्शन लिया और सेवा का आनंद लिया ✅", speech: "सदस्य ने 30 दिन का सब्सक्रिप्शन लिया और सेवा का आनंद लिया" },
+      { text: "सदस्य ने 3 दिन का सब्सक्रिप्शन लिया • खाता सक्रिय 🔑", speech: "सदस्य ने 3 दिन का सब्सक्रिप्शन लिया, आपका भुगतान बॉम्बे स्पेशल चार्ट पर प्राप्त हुआ" }
+    ];
+
+    function buildRandomLiveMessage() {
+      if (Math.random() < 0.48) {
+        return liveAnnouncements[Math.floor(Math.random() * liveAnnouncements.length)];
+      }
+      const name = notifNames[Math.floor(Math.random() * notifNames.length)];
+      const patterns = [
+        { text: `${name} ने 30 दिन का सब्सक्रिप्शन लिया • बधाई हो! भुगतान प्राप्त हुआ 🎉`, speech: `बधाई हो, ${name} का 30 दिन के सब्सक्रिप्शन का भुगतान बॉम्बे स्पेशल चार्ट पर प्राप्त हुआ` },
+        { text: `${name} ने 3 दिन का सब्सक्रिप्शन लिया • भुगतान बॉम्बे स्पेशल चार्ट पर प्राप्त हुआ ✅`, speech: `बधाई हो, ${name} ने 3 दिन का सब्सक्रिप्शन लिया, आपका भुगतान बॉम्बे स्पेशल चार्ट पर प्राप्त हुआ` },
+        { text: `${name} ने नया खाता बनाया और सेवा का आनंद लिया 🌟`, speech: `बधाई हो, ${name} ने नया खाता बनाया और सेवा का आनंद लिया` }
+      ];
+      return patterns[Math.floor(Math.random() * patterns.length)];
+    }
+
+    function triggerToast() {
+      const toastEl = document.getElementById("live-toast");
+      const msgEl = document.getElementById("live-toast-msg");
+      if (!toastEl || !msgEl) return;
+      const item = buildRandomLiveMessage();
+      msgEl.textContent = item.text;
+      toastEl.classList.add("show");
+      speakHindiFemale(item.speech);
+      if (toastHideTimer) clearTimeout(toastHideTimer);
+      toastHideTimer = setTimeout(() => { toastEl.classList.remove("show"); }, 4200);
+    }
+
+    function initLiveNotifications() {
+      if (notificationTimer) clearInterval(notificationTimer);
+      setTimeout(() => {
+        triggerToast();
+        notificationTimer = setInterval(triggerToast, defaultIntervalMs);
+      }, 2000);
+    }
+
+    const SHEET_ID = "1z7pEP9CAcp5xozZR_hPVzsEBEYrzQ8gbYusHpfWYBxQ";
+    const SHEET_NAME = "Sheet1";
+
+    function isMarketCloseStar(cell) {
+      const lp = (cell.leftPana || "").trim();
+      const jd = (cell.jodi || "").trim();
+      const rp = (cell.rightPana || "").trim();
+      const combined = (lp + jd + rp).toUpperCase();
+      return combined.includes("*") || combined === "X" || combined === "CLOSE";
+    }
+
+    function isRedCell(jodi, leftPana, rightPana) {
+      if (jodi.includes("*") || leftPana.includes("*") || rightPana.includes("*")) return true;
+      const clean = jodi.trim();
+      if (clean.length !== 2 || isNaN(clean)) return false;
+      const d1 = parseInt(clean[0], 10);
+      const d2 = parseInt(clean[1], 10);
+      return d1 === d2 || Math.abs(d1 - d2) === 5;
+    }
+
+    function formatVerticalPana(pana) {
+      const clean = (pana || "").trim();
+      if (!clean) return "";
+      return clean.split("").join("<br>");
+    }
+
+    function parseCSV(text) {
+      const rows = [];
+      let currentRow = [];
+      let currentVal = "";
+      let inQuotes = false;
+      for (let i = 0; i < text.length; i++) {
+        const char = text[i];
+        const nextChar = text[i + 1];
+        if (char === '"' && inQuotes && nextChar === '"') {
+          currentVal += '"';
+          i++;
+        } else if (char === '"') {
+          inQuotes = !inQuotes;
+        } else if (char === ',' && !inQuotes) {
+          currentRow.push(currentVal.trim());
+          currentVal = "";
+        } else if ((char === '\n' || (char === '\r' && nextChar === '\n')) && !inQuotes) {
+          if (char === '\r') i++;
+          currentRow.push(currentVal.trim());
+          rows.push(currentRow);
+          currentRow = [];
+          currentVal = "";
+        } else {
+          currentVal += char;
+        }
+      }
+      if (currentVal || currentRow.length > 0) {
+        currentRow.push(currentVal.trim());
+        rows.push(currentRow);
+      }
+      return rows;
+    }
+
+    async function fetchSheetCSV() {
+      const exportUrl = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/export?format=csv&gid=0&t=${Date.now()}`;
+      try {
+        const res = await fetch(exportUrl, { cache: "no-store" });
+        if (res.ok) {
+          const txt = await res.text();
+          if (txt && !txt.trim().startsWith("<!DOCTYPE html")) return txt;
+        }
+      } catch (e) { console.warn("Direct export failed, trying gviz fallback..."); }
+      const gvizUrl = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(SHEET_NAME)}&t=${Date.now()}`;
+      const res2 = await fetch(gvizUrl, { cache: "no-store" });
+      if (!res2.ok) throw new Error("Network response was not ok");
+      return await res2.text();
+    }
+
+    async function loadChartData() {
+      const tbody = document.getElementById("chart-body");
+      try {
+        const csvText = await fetchSheetCSV();
+        const rows = parseCSV(csvText);
+        const validRows = [];
+        for (let i = 1; i < rows.length; i++) {
+          const cols = rows[i];
+          const dateRange = cols[0] ? cols[0].trim() : "";
+          if (!dateRange || dateRange.toLowerCase() === "range") continue;
+          const days = [];
+          for (let day = 0; day < 6; day++) {
+            const baseIdx = 1 + day * 3;
+            days.push({
+              leftPana: (cols[baseIdx] || "").trim(),
+              jodi: (cols[baseIdx + 1] || "").trim(),
+              rightPana: (cols[baseIdx + 2] || "").trim()
+            });
+          }
+          validRows.push({ dateRange, days });
+        }
+        if (validRows.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="7" style="padding:20px; color:#cc0000;">No records found in Sheet1.</td></tr>`;
+          return;
+        }
+
+        let lastFilledRow = -1;
+        let lastFilledDay = -1;
+        for (let r = 0; r < validRows.length; r++) {
+          let rowHasData = false;
+          for (let d = 0; d < 6; d++) {
+            const cell = validRows[r].days[d];
+            if (cell.leftPana !== "" || cell.jodi !== "" || cell.rightPana !== "") rowHasData = true;
+          }
+          if (rowHasData) {
+            lastFilledRow = r;
+            for (let d = 5; d >= 0; d--) {
+              const cell = validRows[r].days[d];
+              if (cell.leftPana !== "" || cell.jodi !== "" || cell.rightPana !== "") {
+                lastFilledDay = d;
+                break;
+              }
+            }
+          }
+        }
+
+        let lockRow = -1;
+        let lockDay = -1;
+        if (lastFilledRow !== -1) {
+          if (lastFilledDay < 5 && lastFilledDay !== -1) {
+            lockRow = lastFilledRow;
+            lockDay = lastFilledDay + 1;
+          } else {
+            lockRow = lastFilledRow + 1;
+            lockDay = 0;
+          }
+        } else {
+          lockRow = 0;
+          lockDay = 0;
+        }
+
+        while (lockRow >= validRows.length) {
+          validRows.push({
+            dateRange: "NEXT<br>WEEK",
+            days: Array.from({ length: 6 }, () => ({ leftPana: "", jodi: "", rightPana: "" }))
+          });
+        }
+
+        let html = "";
+        for (let r = 0; r < validRows.length; r++) {
+          const rowObj = validRows[r];
+          const formattedDate = rowObj.dateRange.replace(/\s+to\s+/i, "<br>to<br>");
+          html += `<tr>`;
+          html += `<td class="date-cell">${formattedDate}</td>`;
+          for (let d = 0; d < 6; d++) {
+            const cell = rowObj.days[d];
+            const isAutoLockCell = (r === lockRow && d === lockDay);
+            const hasData = cell.leftPana !== "" || cell.jodi !== "" || cell.rightPana !== "";
+            if (hasData) {
+              if (isMarketCloseStar(cell)) {
+                html += `<td><div class="cell-container red star-cell"><div class="pana-left">*<br>*<br>*</div><div class="jodi-center">**</div><div class="pana-right">*<br>*<br>*</div></div></td>`;
+              } else {
+                const colorClass = isRedCell(cell.jodi, cell.leftPana, cell.rightPana) ? "red" : "blk";
+                html += `<td><div class="cell-container ${colorClass}"><div class="pana-left">${formatVerticalPana(cell.leftPana)}</div><div class="jodi-center">${cell.jodi}</div><div class="pana-right">${formatVerticalPana(cell.rightPana)}</div></div></td>`;
+              }
+            } else if (isAutoLockCell) {
+              html += `<td><span class="moving-lock" title="Create Account / खाता बनायें" onclick="navigateTo('page-remove-lock')">🔒</span></td>`;
+            } else {
+              html += `<td>-</td>`;
+            }
+          }
+          html += `</tr>`;
+        }
+        tbody.innerHTML = html;
+      } catch (error) {
+        console.error("Error fetching Google Sheet:", error);
+        tbody.innerHTML = `<tr><td colspan="7" style="padding: 20px; color: #cc0000; font-weight: bold;">Data load nahi ho paya. Kripya check karein ki Google Sheet "Anyone with the link can view" par set hai.</td></tr>`;
+      }
+    }
+
+    function updateFileName(input) {
+      const label = document.getElementById("file-chosen-label");
+      if (input.files && input.files.length > 0) label.textContent = input.files[0].name;
+      else label.textContent = "No file chosen";
+    }
+
+    function showPage(pageId) {
+      document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+      document.getElementById(pageId).classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function navigateTo(pageId) {
+      history.pushState({ page: pageId }, "", "#" + pageId);
+      showPage(pageId);
+    }
+
+    window.addEventListener("popstate", function(event) {
+      if (event.state && event.state.page) showPage(event.state.page);
+      else showPage("page-chart");
+    });
+
+    function scrollToBottom() { window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" }); }
+    function scrollToTop() { window.scrollTo({ top: 0, behavior: "smooth" }); }
+
+    function submitRemoveLock(e) {
+      e.preventDefault();
+      const nameVal = document.getElementById("rlName").value.trim();
+      const phoneVal = document.getElementById("rlPhone").value.trim();
+      const nameError = document.getElementById("nameError");
+      const phoneError = document.getElementById("phoneError");
+      let valid = true;
+
+      if (nameVal.length < 2) {
+        nameError.classList.add("show");
+        valid = false;
+      } else {
+        nameError.classList.remove("show");
+      }
+
+      if (!/^[6-9]\d{9}$/.test(phoneVal)) {
+        phoneError.classList.add("show");
+        valid = false;
+      } else {
+        phoneError.classList.remove("show");
+      }
+
+      if (!valid) return;
+      navigateTo('page-charges');
+    }
+
+    let countdownInterval = null;
+    function submitPaymentInfo(e) {
+      e.preventDefault();
+      navigateTo('page-timer');
+      startTimerWithRing();
+    }
+
+    function startTimerWithRing() {
+      let totalSeconds = 120;
+      const totalInitial = 120;
+      const clockDisplay = document.getElementById("countdown-clock");
+      const ringProgress = document.getElementById("timerRingProgress");
+      const barFill = document.getElementById("timerBarFill");
+      const barText = document.getElementById("timerBarText");
+
+      const circumference = 2 * Math.PI * 90;
+
+      if (countdownInterval) clearInterval(countdownInterval);
+
+      function updateTimerUI() {
+        const mins = Math.floor(totalSeconds / 60);
+        const secs = totalSeconds % 60;
+        clockDisplay.textContent = `${mins < 10 ? '0' : ''}${mins}:${secs < 10 ? '0' : ''}${secs}`;
+
+        const pct = totalSeconds / totalInitial;
+        const offset = circumference * (1 - pct);
+        ringProgress.style.strokeDashoffset = offset;
+
+        const pctDisplay = Math.round(pct * 100);
+        barFill.style.width = pctDisplay + "%";
+        barText.textContent = `${pctDisplay}% — ${totalSeconds} seconds left`;
+
+        if (totalSeconds <= 0) {
+          clearInterval(countdownInterval);
+          navigateTo('page-success');
+        }
+      }
+
+      updateTimerUI();
+
+      countdownInterval = setInterval(() => {
+        totalSeconds--;
+        updateTimerUI();
+      }, 1000);
+    }
+
+    function finishTimerSubmission() {
+      if (countdownInterval) clearInterval(countdownInterval);
+      navigateTo('page-success');
+    }
+
+    function toggleFaq(el) {
+      const item = el.parentElement;
+      item.classList.toggle("open");
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      history.replaceState({ page: "page-chart" }, "", "#page-chart");
+      initRegisteredCounter();
+      initLiveNotifications();
+      loadChartData();
+    });
+  </script>
 </body>
 </html>
